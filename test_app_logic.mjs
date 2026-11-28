@@ -1146,6 +1146,53 @@ try {
     `Bar: ${csvSyncTest.hasBar}, ZH: "${csvSyncTest.zhLinkText}", EN: "${csvSyncTest.enLinkText}", EN_NoZH: ${!csvSyncTest.enHasChinese}, Helpers: ${csvSyncTest.hasHelpers}`
   );
 
+  // =========================================================================
+  // TEST 14: CSV Image Sync & Catalog Auto-Image Resolution
+  // =========================================================================
+  console.log("\n--- TEST 14: CSV Image Export & Catalog Auto-Image Resolution ---");
+  const csvImageTest = await evalInPage(`
+    (() => {
+      const csvOut = window.buildPersonalCsvString();
+      const headerLine = csvOut.replace(/^\uFEFF/, "").split(/\\r?\\n/)[0] || "";
+      const hasImageHeader = headerLine.split(",").includes("Image");
+
+      const catWithImg = (window.popularCatalog || []).find((c) => c.imagePath && !window.gear.some((g) => g.name === c.name));
+      let catalogImgResolved = false;
+      let explicitImgPreserved = false;
+
+      if (catWithImg) {
+        const sampleCsv = [
+          "Category,Item Name,Brand,Description,Weight,Unit,Quantity,Pack Qty,Worn,Consumable,Price,Status,Provenance,ID",
+          \`\${catWithImg.category || "Packs & Essentials"},"\${catWithImg.name.replace(/"/g, '""')}",\${catWithImg.brand || "Brand"},Test,900,g,1,1,0,0,299,Owned,Catalog Test,test-cat-img-1\`
+        ].join("\\n");
+        window.parseAndImportCsvText(sampleCsv, { silent: true });
+        const imported = window.gear.find((g) => g.id === "test-cat-img-1");
+        catalogImgResolved = Boolean(imported && imported.imagePath === catWithImg.imagePath);
+      }
+
+      const explicitCsv = [
+        "Category,Item Name,Brand,Description,Weight,Unit,Quantity,Pack Qty,Worn,Consumable,Price,Status,Provenance,ID,Image",
+        "Personal Items,Custom Camera Rig,Sony,Camera,650,g,1,1,0,0,3500,Owned,Custom,test-explicit-img-1,https://example.com/sony-a7m4.jpg"
+      ].join("\\n");
+      window.parseAndImportCsvText(explicitCsv, { silent: true });
+      const explicitItem = window.gear.find((g) => g.id === "test-explicit-img-1");
+      explicitImgPreserved = Boolean(explicitItem && explicitItem.imagePath === "https://example.com/sony-a7m4.jpg");
+
+      return {
+        hasImageHeader,
+        catalogImgResolved,
+        explicitImgPreserved,
+        catName: catWithImg?.name || "none"
+      };
+    })()
+  `);
+
+  recordTest(
+    "CSV export includes Image column & import auto-resolves catalog images and preserves explicit Image URLs",
+    Boolean(csvImageTest.hasImageHeader && csvImageTest.catalogImgResolved && csvImageTest.explicitImgPreserved),
+    `Header: ${csvImageTest.hasImageHeader}, CatalogResolved (${csvImageTest.catName}): ${csvImageTest.catalogImgResolved}, ExplicitPreserved: ${csvImageTest.explicitImgPreserved}`
+  );
+
 } catch (err) {
   console.error("Test Suite Runtime Error:", err);
   process.exitCode = 1;
