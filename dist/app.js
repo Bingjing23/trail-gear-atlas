@@ -4607,6 +4607,9 @@ document.addEventListener("click", (e) => {
     const catItem = popularCatalog.find((c) => c.id === catId);
     if (catItem) {
       openGearModal(null);
+      if (currentViewMode === "wishlist" && elements.formGearStatus) {
+        elements.formGearStatus.value = "想买";
+      }
       elements.formGearName.value = catItem.name || "";
       elements.formGearBrand.value = catItem.brand || "";
       if (catItem.category && elements.formGearCategory) elements.formGearCategory.value = catItem.category;
