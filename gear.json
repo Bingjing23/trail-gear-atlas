@@ -2822,7 +2822,8 @@
       "658g trail weight including NP-FZ100 battery and memory card",
       "5-axis in-body image stabilization (5.5 stops) for handheld alpine shots",
       "Weather-sealed magnesium alloy chassis for rain and dust"
-    ]
+    ],
+    "imagePath": "images/personal-items-75.webp"
   },
   {
     "id": "personal-items-76",
@@ -2849,7 +2850,8 @@
       "540g compact constant-f/2.8 zoom pairs with A7M4 for 1,198g total kit",
       "0.18m minimum object distance at 28mm for trail flora close-ups",
       "Moisture-resistant seals and fluorine front coating"
-    ]
+    ],
+    "imagePath": "images/personal-items-76.webp"
   },
   {
     "id": "clothing-footwear-77",
@@ -2877,7 +2879,8 @@
       "UPF 15–20 breathable sun protection for high-output alpine trekking",
       "ActiveTemp™ moisture-wicking & odor-control treatment",
       "Thumbholes and fitted hood"
-    ]
+    ],
+    "imagePath": "images/clothing-footwear-77.webp"
   },
   {
     "id": "clothing-footwear-78",
@@ -2905,7 +2908,8 @@
       "High-visibility reflective trim for dawn/dusk trail starts",
       "TransAction™ moisture-wicking headband",
       "Mesh side panels for maximum ventilation"
-    ]
+    ],
+    "imagePath": "images/clothing-footwear-78.webp"
   },
   {
     "id": "clothing-footwear-79",
@@ -2933,6 +2937,63 @@
       "Quick-drying nylon/mesh panels",
       "TransAction™ wicking sweatband",
       "Packable crushable brim"
+    ],
+    "imagePath": "images/clothing-footwear-79.webp"
+  },
+  {
+    "id": "sleep-shelter-53",
+    "name": "山之泉 燕60 蛋巢防潮垫 (Mountain Spring Yan 60 IXPP Foam Pad)",
+    "brand": "山之泉 (Mountain Spring)",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "size": "200 x 60 x 1.6 cm",
+    "unitWeightG": 120,
+    "unitPriceCny": 136.96,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "Purchase screenshot IMG_5746.JPG",
+    "imagePath": "images/sleep-shelter-53.webp",
+    "summary": "120g 3-season ultralight IXPP closed-cell foam egg-crate sleeping pad (R-1.4, 200 x 60 x 1.6 cm), purchased for ¥136.96 CNY.",
+    "specs": {
+      "R-Value": "1.4",
+      "Weight": "120 g (±10%)",
+      "Dimensions": "200 x 60 x 1.6 cm",
+      "Packed Size": "60 x 15 x 8 cm",
+      "Material": "IXPP Closed-Cell Foam",
+      "Paid Price": "¥136.96 CNY"
+    },
+    "features": [
+      "120g ultra-lightweight IXPP egg-crate foam",
+      "Includes mesh storage sack & elastic straps",
+      "Zero puncture risk 3-season pad or winter base mat"
+    ]
+  },
+  {
+    "id": "clothing-footwear-80",
+    "name": "静星 ASTA GEAR 营地舒缓拖鞋 (草木绿 M)",
+    "brand": "ASTA GEAR (静星)",
+    "category": "Clothing & Footwear",
+    "itemType": "camp shoes",
+    "size": "M (33-37 · 24cm)",
+    "unitWeightG": 82,
+    "unitPriceCny": 48.1,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "Purchase screenshot IMG_5747.JPG",
+    "imagePath": "images/clothing-footwear-80.webp",
+    "summary": "82g ultralight camp recovery slippers in Grass Green (Size M, 24 cm / EU 33-37) with anti-slip TPU outsole and EVA footbed, purchased for ¥48.10 CNY.",
+    "specs": {
+      "Colour": "草木绿 (Grass Green)",
+      "Size": "M (EU 33-37 · 24 cm)",
+      "Weight": "82 g",
+      "Outsole": "Wear-resistant anti-slip TPU",
+      "Midsole": "High-resilience EVA",
+      "Paid Price": "¥48.10 CNY"
+    },
+    "features": [
+      "82g ultra-packable camp slippers",
+      "Anti-slip TPU outsole & cushioned EVA flat footbed",
+      "Drawcord heel/collar toggle"
     ]
   }
 ]

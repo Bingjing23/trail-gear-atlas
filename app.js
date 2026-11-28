@@ -666,7 +666,7 @@ const translations = {
     "modalGear.modeScraper": "<strong>方案 B</strong> 网址/规格智能抓取",
     "modalGear.modeManual": "<strong>手动新建</strong> 空白建档",
     "modalGear.catalogKicker": "热门品牌装备库秒级速填",
-    "modalGear.catalogBadge": "255+ 专业徒步装备库 (K2 · Paddy Pallin · Backpacking Light · Ultralight Gear)",
+    "modalGear.catalogBadge": "268+ 专业徒步装备库",
     "modalGear.catalogSearchPh": "输入品牌或型号（如 ULA Circuit, Portal 2, Mariposa, Lunar Solo, Evernew, Torrid...）",
     "modalGear.brandPillsLabel": "户外专卖推荐:",
     "modalGear.autofillBanner": "已从 <strong>{name}</strong> 自动回填！可在下方继续调整尺码、价格或实测备注。",
@@ -741,7 +741,7 @@ const translations = {
     "profile.exportCsvBaseline": "导出个人 CSV Baseline",
     "profile.importBackup": "导入装备库备份",
     "profile.startBlank": "清空建全新空白库",
-    "profile.loadCsvBaseline": "导入个人 CSV Baseline (80件)",
+    "profile.loadCsvBaseline": "导入个人 CSV Baseline (82件)",
     "profile.restoreStarter": "恢复推荐精选库 (82件)",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "个人装备档案 · {count} 件装备",
@@ -1033,7 +1033,7 @@ const translations = {
     "modalGear.modeScraper": "<strong>Mode B</strong> Smart Link / Specs",
     "modalGear.modeManual": "<strong>Manual</strong> Blank Form",
     "modalGear.catalogKicker": "POPULAR BRAND CATALOG QUICK-FILL",
-    "modalGear.catalogBadge": "255+ Pro Hiking Gear Catalog (K2 · Paddy Pallin · Backpacking Light · Ultralight Gear)",
+    "modalGear.catalogBadge": "268+ Pro Hiking Gear Catalog",
     "modalGear.catalogSearchPh": "Type brand or model (e.g. ULA Circuit, Portal 2, Mariposa, Lunar Solo, Evernew...)",
     "modalGear.brandPillsLabel": "Featured Retailers:",
     "modalGear.autofillBanner": "Autofilled from <strong>{name}</strong>! You can customize weight, price or notes below.",
@@ -1108,7 +1108,7 @@ const translations = {
     "profile.exportCsvBaseline": "Export Personal CSV Baseline",
     "profile.importBackup": "Import Gear Backup",
     "profile.startBlank": "Start Blank Kit (0 items)",
-    "profile.loadCsvBaseline": "Load Personal CSV Baseline (80 items)",
+    "profile.loadCsvBaseline": "Load Personal CSV Baseline (82 items)",
     "profile.restoreStarter": "Restore Starter Kit (82 items)",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "Personal Gear Profile · {count} items",
@@ -1358,6 +1358,7 @@ function getItemTypeDisplayName(type) {
   const map = {
     "camera": "相机",
     "camera lens": "相机镜头",
+    "camp shoes": "营地拖鞋",
     "neck gaiter": "魔术头巾",
     "sun hoody": "防晒连帽衫",
     "cap": "遮阳帽",
@@ -1565,7 +1566,7 @@ function isConsumable(item) {
   return consumableTypes.has(type);
 }
 
-const INVENTORY_STORAGE_KEY = "trail_gear_atlas_inventory_v11";
+const INVENTORY_STORAGE_KEY = "trail_gear_atlas_inventory_v12";
 const TRAILS_STORAGE_KEY = "trail_gear_atlas_trails_v10";
 const ACTIVE_TRAIL_KEY = "trail_gear_active_trail_id_v10";
 const VIEW_MODE_KEY = "trail_gear_view_mode_v9";
@@ -3106,7 +3107,7 @@ function render() {
               ${currentLang === "zh" ? "+ 添加第一件装备" : "+ Add First Gear Item"}
             </button>
             <button type="button" class="btn-secondary" id="btn-empty-load-personal-csv">
-              ${currentLang === "zh" ? "📋 载入个人 CSV Baseline (80件)" : "📋 Load Personal CSV Baseline (80 items)"}
+              ${currentLang === "zh" ? "📋 载入个人 CSV Baseline (82件)" : "📋 Load Personal CSV Baseline (82 items)"}
             </button>
             <button type="button" class="btn-secondary" id="btn-empty-load-curated">
               ${currentLang === "zh" ? "🎒 载入精选装备模板 (82件)" : "🎒 Load Curated Template (82 items)"}
@@ -3432,10 +3433,12 @@ function parseAndImportCsvText(text, { silent = false } = {}) {
     if (!existingItem) {
       const baselineMatch = defaultInventory.find((d) => (rawId && d.id === rawId) || (d.name || "").toLowerCase() === rawName.toLowerCase());
       if (baselineMatch) {
+        const isCnyBaseline = !Number.isFinite(baselineMatch.unitPriceAud) && Number.isFinite(baselineMatch.unitPriceCny);
         existingItem = {
           ...JSON.parse(JSON.stringify(baselineMatch)),
           unitWeightG: weightG !== null ? weightG : baselineMatch.unitWeightG,
-          unitPriceAud: Number.isFinite(rawPrice) ? rawPrice : baselineMatch.unitPriceAud,
+          unitPriceAud: isCnyBaseline ? null : (Number.isFinite(rawPrice) ? rawPrice : baselineMatch.unitPriceAud),
+          unitPriceCny: isCnyBaseline ? (Number.isFinite(rawPrice) ? rawPrice : baselineMatch.unitPriceCny) : baselineMatch.unitPriceCny,
           quantity: qty,
           status: rawStatus || baselineMatch.status,
           statusKey: normalizeStatus(rawStatus || baselineMatch.status),
@@ -4218,10 +4221,7 @@ function initCatalogSearch() {
 
     dropdown.innerHTML = matches.map((item) => {
       const weightDisplay = Number.isFinite(item.unitWeightG) ? formatWeight(item.unitWeightG) : "";
-      const priceDisplay = Number.isFinite(item.unitPriceAud) ? `A$${item.unitPriceAud.toFixed(2)}` : "";
-      const retailersDisplay = (item.retailers && item.retailers.length)
-        ? `<span class="catalog-suggestion-retailer" title="Available at: ${escapeHtml(item.retailers.join(', '))}">🏪 ${escapeHtml(item.retailers.join(' · '))}</span>`
-        : "";
+      const priceDisplay = Number.isFinite(item.unitPriceAud) ? `A$${item.unitPriceAud.toFixed(2)}` : (Number.isFinite(item.unitPriceCny) ? `¥${item.unitPriceCny.toFixed(2)}` : "");
       const thumb = item.imagePath
         ? `<img class="catalog-suggestion-thumb" src="${escapeHtml(item.imagePath)}" alt="${escapeHtml(item.name)}" onerror="this.style.display='none'" />`
         : `<div class="catalog-suggestion-thumb" style="display:grid;place-items:center;font-size:9px;color:#809080;">GEAR</div>`;
@@ -4236,7 +4236,6 @@ function initCatalogSearch() {
             <span>${escapeHtml(item.category || "")}</span>
             ${weightDisplay ? `<span class="catalog-suggestion-weight">⚖️ ${weightDisplay}</span>` : ""}
             ${priceDisplay ? `<span class="catalog-suggestion-price">${priceDisplay}</span>` : ""}
-            ${retailersDisplay}
           </div>
         </div>
       </div>`;
@@ -4300,9 +4299,6 @@ function initCatalogSearch() {
     const specsLines = Object.entries(item.specs || {}).map(([k, v]) => `${k}: ${v}`).join("\n");
     elements.formGearSpecs.value = specsLines;
     elements.formGearFeatures.value = (item.features || []).join("\n");
-    if (item.retailers && item.retailers.length && elements.formGearNotes) {
-      elements.formGearNotes.value = `Stocked at ${item.retailers.join(" & ")}`;
-    }
 
     dropdown.hidden = true;
     if (banner) {
@@ -4627,9 +4623,6 @@ document.addEventListener("click", (e) => {
       }
       if (catItem.features && elements.formGearFeatures) {
         elements.formGearFeatures.value = catItem.features.join("\n");
-      }
-      if (catItem.retailers && catItem.retailers.length && elements.formGearNotes) {
-        elements.formGearNotes.value = `Stocked at ${catItem.retailers.join(" & ")}`;
       }
       showToast(currentLang === "zh"
         ? `✨ 已从热门装备库速选 <strong>${escapeHtml(catItem.name)}</strong>！`

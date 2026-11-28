@@ -6591,7 +6591,8 @@
     ],
     "retailers": [
       "Digital Camera Retailers (AU)"
-    ]
+    ],
+    "imagePath": "images/personal-items-75.webp"
   },
   {
     "id": "cat-camera-tamron-28-75-g2",
@@ -6621,7 +6622,8 @@
     ],
     "retailers": [
       "Digital Camera Retailers (AU)"
-    ]
+    ],
+    "imagePath": "images/personal-items-76.webp"
   },
   {
     "id": "cat-pp-bpl-ulg-nemo-eclipse-all-season-rw",
@@ -6653,7 +6655,8 @@
       "Extra-plush 10.2 cm (4 in) loft with contoured cradling baffles",
       "Wide 64 cm RW footprint prevents elbows from slipping off",
       "Includes Vortex™ pump sack and Laylow™ micro-adjustable valve"
-    ]
+    ],
+    "imagePath": "images/cat-nemo-eclipse-rw.webp"
   },
   {
     "id": "cat-pp-bpl-nemo-tensor-all-season-rw",
@@ -6773,7 +6776,8 @@
     "retailers": [
       "K2 Base Camp",
       "Paddy Pallin"
-    ]
+    ],
+    "imagePath": "images/clothing-footwear-77.webp"
   },
   {
     "id": "cat-k2-clothing-footwear-78",
@@ -6805,7 +6809,8 @@
     "retailers": [
       "K2 Base Camp",
       "Paddy Pallin"
-    ]
+    ],
+    "imagePath": "images/clothing-footwear-78.webp"
   },
   {
     "id": "cat-k2-clothing-footwear-79",
@@ -6837,7 +6842,8 @@
     "retailers": [
       "K2 Base Camp",
       "Paddy Pallin"
-    ]
+    ],
+    "imagePath": "images/clothing-footwear-79.webp"
   },
   {
     "id": "cat-pp-k2-osprey-eja-pro-55",
@@ -6867,7 +6873,8 @@
       "Sub-1kg 55L women's ultralight pack with full AirSpeed ventilated frame",
       "Removable floating top lid sheds 80g with integrated FlapJacket cover",
       "Ultra-tough NanoFly UHMWPE-reinforced ripstop fabric"
-    ]
+    ],
+    "imagePath": "images/cat-osprey-eja-pro-55.webp"
   },
   {
     "id": "cat-pp-ulg-osprey-exos-pro-55",
@@ -6896,6 +6903,62 @@
       "942g framed 55L ultralight thru-hiking pack",
       "Removable lid with FlapJacket closure",
       "Dual-access stretch mesh side pockets & dual hipbelt pockets"
+    ]
+  },
+  {
+    "id": "cat-sleep-shelter-53",
+    "name": "山之泉 燕60 蛋巢防潮垫 (Mountain Spring Yan 60 IXPP Foam Pad)",
+    "brand": "山之泉 (Mountain Spring)",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "size": "200 x 60 x 1.6 cm",
+    "unitWeightG": 120,
+    "unitPriceCny": 136.96,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "Purchase screenshot IMG_5746.JPG",
+    "imagePath": "images/sleep-shelter-53.webp",
+    "summary": "120g 3-season ultralight IXPP closed-cell foam egg-crate sleeping pad (R-1.4, 200 x 60 x 1.6 cm), purchased for ¥136.96 CNY.",
+    "specs": {
+      "R-Value": "1.4",
+      "Weight": "120 g (±10%)",
+      "Dimensions": "200 x 60 x 1.6 cm",
+      "Packed Size": "60 x 15 x 8 cm",
+      "Material": "IXPP Closed-Cell Foam",
+      "Paid Price": "¥136.96 CNY"
+    },
+    "features": [
+      "120g ultra-lightweight IXPP egg-crate foam",
+      "Includes mesh storage sack & elastic straps",
+      "Zero puncture risk 3-season pad or winter base mat"
+    ]
+  },
+  {
+    "id": "cat-clothing-footwear-80",
+    "name": "静星 ASTA GEAR 营地舒缓拖鞋 (草木绿 M)",
+    "brand": "ASTA GEAR (静星)",
+    "category": "Clothing & Footwear",
+    "itemType": "camp shoes",
+    "size": "M (33-37 · 24cm)",
+    "unitWeightG": 82,
+    "unitPriceCny": 48.1,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "Purchase screenshot IMG_5747.JPG",
+    "imagePath": "images/clothing-footwear-80.webp",
+    "summary": "82g ultralight camp recovery slippers in Grass Green (Size M, 24 cm / EU 33-37) with anti-slip TPU outsole and EVA footbed, purchased for ¥48.10 CNY.",
+    "specs": {
+      "Colour": "草木绿 (Grass Green)",
+      "Size": "M (EU 33-37 · 24 cm)",
+      "Weight": "82 g",
+      "Outsole": "Wear-resistant anti-slip TPU",
+      "Midsole": "High-resilience EVA",
+      "Paid Price": "¥48.10 CNY"
+    },
+    "features": [
+      "82g ultra-packable camp slippers",
+      "Anti-slip TPU outsole & cushioned EVA flat footbed",
+      "Drawcord heel/collar toggle"
     ]
   }
 ]
