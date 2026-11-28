@@ -574,16 +574,17 @@ const translations = {
     "card.price": "价格",
 
     // Status Map (for dropdown & badges)
-    "status.in_use": "使用中 (现役)",
-    "status.wishlist": "✨ 想买 (心愿单)",
-    "status.owned": "已拥有",
-    "status.purchased": "已购入",
-    "status.gift": "礼品",
+    "status.in_use": "已拥有 / 现役",
+    "status.wishlist": "✨ 想买心愿",
+    "status.owned": "已拥有 / 现役",
+    "status.purchased": "已拥有 / 现役",
+    "status.gift": "已拥有 / 现役",
     "status.lost": "已丢失",
-    "status.selling": "准备出掉",
-    "status.returned": "已退货",
-    "status.older": "旧款 / 待确认",
-    "status.review": "需补充信息",
+    "status.selling": "已闲置 / 出掉",
+    "status.returned": "已闲置 / 出掉",
+    "status.retired": "已闲置 / 出掉",
+    "status.older": "已拥有 / 现役",
+    "status.review": "已拥有 / 现役",
 
     // Trail Log
     "log.kicker": "徒步纪事",
@@ -945,16 +946,17 @@ const translations = {
     "card.price": "PRICE",
 
     // Status Map
-    "status.in_use": "In Use (Active)",
+    "status.in_use": "Owned / In Use",
     "status.wishlist": "✨ Wishlist",
-    "status.owned": "Owned",
-    "status.purchased": "Purchased",
-    "status.gift": "Gift",
+    "status.owned": "Owned / In Use",
+    "status.purchased": "Owned / In Use",
+    "status.gift": "Owned / In Use",
     "status.lost": "Lost",
-    "status.selling": "To Sell",
-    "status.returned": "Returned",
-    "status.older": "Older Gear (Pending)",
-    "status.review": "Needs Details",
+    "status.selling": "Retired / Sold",
+    "status.returned": "Retired / Sold",
+    "status.retired": "Retired / Sold",
+    "status.older": "Owned / In Use",
+    "status.review": "Owned / In Use",
 
     // Trail Log
     "log.kicker": "EXPEDITION ARCHIVE",
@@ -1853,24 +1855,18 @@ function calculatePackMetrics(trail) {
 function normalizeStatus(status) {
   const text = String(status || "").toLowerCase().trim();
   if (text.includes("想买") || text.includes("wishlist") || text.includes("待购") || text.includes("心愿") || text.includes("计划购入")) return "wishlist";
-  if (text === "使用中" || text === "in use" || text === "active" || text === "in_use") return "in_use";
-  if (text.includes("卖掉") || text.includes("准备卖") || text.includes("for sale") || text.includes("selling") || text.includes("出二手")) return "selling";
-  if (text.includes("退货") || text.includes("returned") || text.includes("return")) return "returned";
   if (text.startsWith("lost") || text.includes("丢失") || text === "lost") return "lost";
-  if (text.startsWith("purchased") || text.includes("已购") || text.includes("已买")) return "purchased";
-  if (text.startsWith("gift") || text.includes("礼品") || text.includes("赠送")) return "gift";
-  if (text.startsWith("older") || text.includes("旧款") || text.includes("旧装备")) return "older";
-  if (text.startsWith("owned") || text.includes("已拥有") || text.includes("持有")) return "owned";
-  return "review";
+  if (text.includes("卖掉") || text.includes("准备卖") || text.includes("for sale") || text.includes("selling") || text.includes("出二手") || text.includes("退货") || text.includes("returned") || text.includes("return") || text.includes("retired") || text.includes("闲置")) return "retired";
+  return "owned";
 }
 
 function isInactiveStatus(statusKey) {
-  return ["lost", "selling", "returned"].includes(statusKey);
+  return ["lost", "retired", "selling", "returned"].includes(statusKey);
 }
 
 function statusClass(item) {
   const key = item.statusKey || normalizeStatus(item.status);
-  return ["in_use", "owned", "purchased", "gift", "lost", "selling", "returned", "older", "review", "wishlist"].includes(key) ? key : "review";
+  return ["owned", "wishlist", "lost", "retired"].includes(key) ? key : "owned";
 }
 
 function extractDomain(url) {
@@ -2285,16 +2281,10 @@ function openProductModal(item) {
           ${item.size ? `<span class="product-size-chip" title="${currentLang === "zh" ? "尺码 / 容量" : "Size / Capacity"}">📏 ${currentLang === "zh" ? "尺码" : "Size"}: ${escapeHtml(item.size)}</span>` : ""}
           ${isWishlist ? `<span class="modal-wishlist-chip">${t("modalProduct.prospectiveChip")}</span><button class="btn-modal-convert-owned" data-convert-id="${escapeHtml(item.id)}" type="button" title="${currentLang === "zh" ? "转为已拥有 / 现役装备" : "Convert to Owned / In Use kit"}">${t("modalProduct.markPurchased")}</button>` : ""}
           <select class="modal-status-select ${statusClass(item)}" data-modal-status-id="${escapeHtml(item.id)}" title="${currentLang === "zh" ? "点击切换状态" : "Click to change status"}">
-            <option value="想买" ${statusKey === "wishlist" ? "selected" : ""}>${t("status.wishlist")}</option>
-            <option value="使用中" ${statusKey === "in_use" ? "selected" : ""}>${t("status.in_use")}</option>
             <option value="Owned" ${statusKey === "owned" ? "selected" : ""}>${t("status.owned")}</option>
-            <option value="Purchased · in inventory" ${statusKey === "purchased" ? "selected" : ""}>${t("status.purchased")}</option>
-            <option value="Gift" ${statusKey === "gift" ? "selected" : ""}>${t("status.gift")}</option>
+            <option value="想买" ${statusKey === "wishlist" ? "selected" : ""}>${t("status.wishlist")}</option>
             <option value="lost" ${statusKey === "lost" ? "selected" : ""}>${t("status.lost")}</option>
-            <option value="不想要了准备卖掉" ${statusKey === "selling" ? "selected" : ""}>${t("status.selling")}</option>
-            <option value="退货" ${statusKey === "returned" ? "selected" : ""}>${t("status.returned")}</option>
-            <option value="Older gear · ownership to confirm" ${statusKey === "older" ? "selected" : ""}>${t("status.older")}</option>
-            <option value="Needs details" ${statusKey === "review" ? "selected" : ""}>${t("status.review")}</option>
+            <option value="已闲置" ${statusKey === "retired" ? "selected" : ""}>${t("status.retired")}</option>
           </select>
         </div>
         <div class="product-modal-brand">${escapeHtml(item.brand || (currentLang === "zh" ? "未记录品牌" : "Brand not recorded"))}</div>
@@ -2442,16 +2432,10 @@ function renderCard(item, category) {
     : "";
 
   const statusOpts = [
-    { val: "想买", key: "wishlist" },
-    { val: "使用中", key: "in_use" },
     { val: "Owned", key: "owned" },
-    { val: "Purchased · in inventory", key: "purchased" },
-    { val: "Gift", key: "gift" },
+    { val: "想买", key: "wishlist" },
     { val: "lost", key: "lost" },
-    { val: "不想要了准备卖掉", key: "selling" },
-    { val: "退货", key: "returned" },
-    { val: "Older gear · ownership to confirm", key: "older" },
-    { val: "Needs details", key: "review" },
+    { val: "已闲置", key: "retired" },
   ];
   const statusOptionsHtml = statusOpts.map((opt) => `
     <option value="${opt.val}" ${item.statusKey === opt.key ? "selected" : ""}>${t("status." + opt.key)}</option>
