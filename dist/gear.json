@@ -2850,5 +2850,89 @@
       "0.18m minimum object distance at 28mm for trail flora close-ups",
       "Moisture-resistant seals and fluorine front coating"
     ]
+  },
+  {
+    "id": "clothing-footwear-77",
+    "name": "Echo Women's Hooded Top, Pebble W XS",
+    "brand": "Outdoor Research",
+    "category": "Clothing & Footwear",
+    "itemType": "sun hoody",
+    "size": "W XS",
+    "unitWeightG": 112,
+    "unitPriceAud": 109.95,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "K2 Base Camp tax invoice 26-00029259",
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "112g ultralight breathable UPF sun hoody in Pebble (Women's XS), purchased at K2 Base Camp on 28 Nov 2026 ($109.95 AUD).",
+    "specs": {
+      "Colour": "Pebble",
+      "Size": "W XS",
+      "Weight": "112 g",
+      "Fabric": "100% Recycled Polyester AirVent™",
+      "Invoice": "K2 Base Camp #26-00029259 (28 Nov 2026)",
+      "Paid Price": "$109.95 AUD (incl. GST)"
+    },
+    "features": [
+      "UPF 15–20 breathable sun protection for high-output alpine trekking",
+      "ActiveTemp™ moisture-wicking & odor-control treatment",
+      "Thumbholes and fitted hood"
+    ]
+  },
+  {
+    "id": "clothing-footwear-78",
+    "name": "Reflective Swift Cap, Solid Titanium Reflective",
+    "brand": "Outdoor Research",
+    "category": "Clothing & Footwear",
+    "itemType": "cap",
+    "size": "One Size",
+    "unitWeightG": 71,
+    "unitPriceAud": 31.96,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "K2 Base Camp tax invoice 26-00029259",
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "71g breathable mesh-paneled running/hiking cap with 360° reflective detailing (Solid Titanium Reflective), purchased at K2 Base Camp on 28 Nov 2026 ($31.96 AUD after 20% discount).",
+    "specs": {
+      "Colour": "Solid Titanium Reflective",
+      "Size": "One Size",
+      "Weight": "71 g",
+      "UPF Rating": "UPF 40",
+      "Invoice": "K2 Base Camp #26-00029259 (28 Nov 2026)",
+      "Paid Price": "$31.96 AUD (incl. GST, 20% disc.)"
+    },
+    "features": [
+      "High-visibility reflective trim for dawn/dusk trail starts",
+      "TransAction™ moisture-wicking headband",
+      "Mesh side panels for maximum ventilation"
+    ]
+  },
+  {
+    "id": "clothing-footwear-79",
+    "name": "Swift Cap, Khaki / Dark Grey",
+    "brand": "Outdoor Research",
+    "category": "Clothing & Footwear",
+    "itemType": "cap",
+    "size": "One Size",
+    "unitWeightG": 71,
+    "unitPriceAud": 31.96,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "K2 Base Camp tax invoice 26-00029259",
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "71g classic ultralight ventilated trail cap (Khaki/Dark Grey), purchased at K2 Base Camp on 28 Nov 2026 ($31.96 AUD after 20% discount).",
+    "specs": {
+      "Colour": "Khaki / Dark Grey",
+      "Size": "One Size",
+      "Weight": "71 g",
+      "UPF Rating": "UPF 40",
+      "Invoice": "K2 Base Camp #26-00029259 (28 Nov 2026)",
+      "Paid Price": "$31.96 AUD (incl. GST, 20% disc.)"
+    },
+    "features": [
+      "Quick-drying nylon/mesh panels",
+      "TransAction™ wicking sweatband",
+      "Packable crushable brim"
+    ]
   }
 ]
