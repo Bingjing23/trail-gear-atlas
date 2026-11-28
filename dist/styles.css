@@ -5069,3 +5069,99 @@ body {
 .clickable-title:hover {
   color: var(--apple-blue);
 }
+
+/* Local CSV Sync Bar */
+.csv-sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1px solid var(--apple-border);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--apple-shadow-sm);
+}
+
+.csv-sync-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.csv-sync-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--apple-bg);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.csv-sync-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.csv-sync-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--apple-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.csv-sync-status {
+  font-size: 12px;
+  color: var(--apple-secondary);
+}
+
+.csv-sync-status.is-dirty {
+  color: #b25000;
+  font-weight: 600;
+}
+
+.csv-sync-status.is-synced {
+  color: #248a3d;
+  font-weight: 500;
+}
+
+.csv-sync-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.csv-sync-btn {
+  padding: 7px 14px !important;
+  font-size: 12.5px !important;
+}
+
+.csv-unlink-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--apple-border);
+  background: var(--apple-bg);
+  color: var(--apple-secondary);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  transition: all 0.16s ease;
+}
+
+.csv-unlink-btn:hover {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fecaca;
+}

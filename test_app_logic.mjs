@@ -1080,6 +1080,72 @@ try {
     `WeightPh: ${gearModalEn.weightPhClean}, PricePh: ${gearModalEn.pricePhClean}, BannerClean: ${gearModalEn.bannerClean} -> "${gearModalEn.bannerText}"`
   );
 
+  // =========================================================================
+  // TEST 13: Local CSV Sync Bar UI, Bilingual Switching & Helper Exposure
+  // =========================================================================
+  console.log("\n--- TEST 13: Local CSV Sync Bar UI & Bilingual Switching ---");
+  const csvSyncTest = await evalInPage(`
+    (() => {
+      const bar = document.querySelector("#csv-sync-bar");
+      const btnLink = document.querySelector("#btn-csv-link");
+      const btnSaveNew = document.querySelector("#btn-csv-save-new");
+      const btnUpdate = document.querySelector("#btn-csv-update");
+      const btnReload = document.querySelector("#btn-csv-reload");
+      const btnUnlink = document.querySelector("#btn-csv-unlink");
+      const filenameEl = document.querySelector("#csv-sync-filename");
+
+      const initialState = {
+        hasBar: Boolean(bar),
+        linkVisible: btnLink ? !btnLink.hidden : false,
+        saveNewVisible: btnSaveNew ? !btnSaveNew.hidden : false,
+        updateHidden: btnUpdate ? btnUpdate.hidden : false,
+        reloadHidden: btnReload ? btnReload.hidden : false,
+        unlinkHidden: btnUnlink ? btnUnlink.hidden : false,
+        zhLinkText: btnLink?.textContent?.trim() || "",
+        zhFilenameText: filenameEl?.textContent?.trim() || ""
+      };
+
+      window.applyLanguage("en");
+      const enLinkText = btnLink?.textContent?.trim() || "";
+      const enSaveNewText = btnSaveNew?.textContent?.trim() || "";
+      const enFilenameText = filenameEl?.textContent?.trim() || "";
+      const enHasChinese = /[\\u4e00-\\u9fa5]/.test(enLinkText + enSaveNewText + enFilenameText);
+
+      window.applyLanguage("zh");
+      const restoredZhText = btnLink?.textContent?.trim() || "";
+
+      return {
+        ...initialState,
+        enLinkText,
+        enSaveNewText,
+        enFilenameText,
+        enHasChinese,
+        restoredZhText,
+        hasHelpers:
+          typeof window.updateLinkedCsvFile === "function" &&
+          typeof window.renderCsvSyncBar === "function" &&
+          typeof window.linkAndImportLocalCsv === "function"
+      };
+    })()
+  `);
+
+  recordTest(
+    "CSV Sync Bar renders unlinked state, switches cleanly between ZH/EN, and exposes sync helpers",
+    Boolean(
+      csvSyncTest.hasBar &&
+      csvSyncTest.linkVisible &&
+      csvSyncTest.saveNewVisible &&
+      csvSyncTest.updateHidden &&
+      csvSyncTest.reloadHidden &&
+      csvSyncTest.unlinkHidden &&
+      !csvSyncTest.enHasChinese &&
+      csvSyncTest.enLinkText.length > 0 &&
+      csvSyncTest.restoredZhText === csvSyncTest.zhLinkText &&
+      csvSyncTest.hasHelpers
+    ),
+    `Bar: ${csvSyncTest.hasBar}, ZH: "${csvSyncTest.zhLinkText}", EN: "${csvSyncTest.enLinkText}", EN_NoZH: ${!csvSyncTest.enHasChinese}, Helpers: ${csvSyncTest.hasHelpers}`
+  );
+
 } catch (err) {
   console.error("Test Suite Runtime Error:", err);
   process.exitCode = 1;

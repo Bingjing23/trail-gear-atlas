@@ -408,6 +408,16 @@ const elements = {
   gearImagePreviewImg: document.querySelector("#gear-image-preview-img"),
   previewImageNote: document.querySelector("#preview-image-note"),
   btnRemovePreviewImage: document.querySelector("#btn-remove-preview-image"),
+
+  // Local CSV Sync Bar
+  csvSyncBar: document.querySelector("#csv-sync-bar"),
+  csvSyncFilename: document.querySelector("#csv-sync-filename"),
+  csvSyncStatus: document.querySelector("#csv-sync-status"),
+  btnCsvLink: document.querySelector("#btn-csv-link"),
+  btnCsvSaveNew: document.querySelector("#btn-csv-save-new"),
+  btnCsvUpdate: document.querySelector("#btn-csv-update"),
+  btnCsvReload: document.querySelector("#btn-csv-reload"),
+  btnCsvUnlink: document.querySelector("#btn-csv-unlink"),
 };
 
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -743,6 +753,10 @@ const translations = {
     "profile.startBlank": "清空建全新空白库",
     "profile.loadCsvBaseline": "导入个人 CSV Baseline (82件)",
     "profile.restoreStarter": "恢复推荐精选库 (82件)",
+    "csvSync.link": "📂 导入 / 绑定本地 CSV",
+    "csvSync.saveNew": "💾 另存并绑定新 CSV",
+    "csvSync.update": "🔄 Update 更新表格",
+    "csvSync.reload": "↻ 读取最新",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "个人装备档案 · {count} 件装备",
     "onboarding.title": "欢迎来到 Trail Gear Atlas",
@@ -1110,6 +1124,10 @@ const translations = {
     "profile.startBlank": "Start Blank Kit (0 items)",
     "profile.loadCsvBaseline": "Load Personal CSV Baseline (82 items)",
     "profile.restoreStarter": "Restore Starter Kit (82 items)",
+    "csvSync.link": "📂 Import / Link Local CSV",
+    "csvSync.saveNew": "💾 Save & Link New CSV",
+    "csvSync.update": "🔄 Update Spreadsheet",
+    "csvSync.reload": "↻ Reload File",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "Personal Gear Profile · {count} items",
     "onboarding.title": "Welcome to Trail Gear Atlas",
@@ -1490,6 +1508,10 @@ function applyLanguage(lang) {
   if (elements.exportModal?.classList.contains("open")) {
     openExportModal();
   }
+
+  if (typeof renderCsvSyncBar === "function") {
+    renderCsvSyncBar();
+  }
 }
 
 function formatWeight(value, opts = {}) {
@@ -1636,9 +1658,19 @@ function loadInventory(defaultData) {
   saveInventory();
 }
 
+let isHydratingFromCsv = false;
+let linkedCsvHandle = null;
+let linkedCsvName = localStorage.getItem("trail_gear_linked_csv_name_v1") || "";
+let linkedCsvPermission = "none";
+let csvSyncDirty = false;
+
 function saveInventory() {
   try {
     localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(gear));
+    if (!isHydratingFromCsv && (linkedCsvHandle || linkedCsvName)) {
+      csvSyncDirty = true;
+      if (typeof renderCsvSyncBar === "function") renderCsvSyncBar();
+    }
   } catch (error) {
     console.error("Failed to save inventory to localStorage", error);
   }
@@ -3333,7 +3365,7 @@ function parseCsvLine(line) {
   return result;
 }
 
-function parseAndImportCsvText(text, { silent = false } = {}) {
+function parseAndImportCsvText(text, { silent = false, replaceInventory = false } = {}) {
   const cleanText = String(text || "").replace(/^\uFEFF/, "");
   const lines = cleanText.split(/\r?\n/).filter((l) => l.trim().length > 0);
   if (lines.length < 2) {
@@ -3341,6 +3373,10 @@ function parseAndImportCsvText(text, { silent = false } = {}) {
       showToast(currentLang === "zh" ? "⚠️ 所选 CSV 表格为空或未包含数据行。" : "⚠️ The selected CSV file is empty or does not contain data rows.");
     }
     return { importedCount: 0, newItemsCreated: 0 };
+  }
+
+  if (replaceInventory) {
+    gear = [];
   }
 
   const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
@@ -3503,7 +3539,7 @@ function importLighterPackCsv(file) {
   reader.readAsText(file);
 }
 
-function exportPersonalBaselineCsv() {
+function buildPersonalCsvString() {
   const trail = getActiveTrail();
   const headers = ["Category", "Item Name", "Brand", "Description", "Weight", "Unit", "Quantity", "Pack Qty", "Worn", "Consumable", "Price", "Status", "Provenance", "ID"];
   const rows = [headers];
@@ -3536,19 +3572,292 @@ function exportPersonalBaselineCsv() {
     ]);
   }
 
-  const csvString = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\n") + "\n";
+  return "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\n") + "\n";
+}
+
+function exportPersonalBaselineCsv() {
+  const csvString = buildPersonalCsvString();
   const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `my-owned-gear-baseline-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = linkedCsvName || `my-owned-gear-baseline-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  csvSyncDirty = false;
+  renderCsvSyncBar();
   showToast(currentLang === "zh"
     ? `📊 已导出个人 CSV Baseline（共 <strong>${gear.length} 件装备</strong>），可直接用于表格查看或后续导入。`
     : `📊 Exported Personal CSV Baseline (<strong>${gear.length} items</strong>).`);
+}
+
+// =============================================================================
+// Persistent Local CSV File Handle Engine (File System Access API + IndexedDB)
+// =============================================================================
+const FS_IDB_NAME = "trail_gear_atlas_fs_db";
+const FS_IDB_STORE = "handles";
+const FS_HANDLE_KEY = "linkedCsvHandle";
+
+function openFsIdb() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined") {
+      reject(new Error("IndexedDB unavailable"));
+      return;
+    }
+    const req = indexedDB.open(FS_IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(FS_IDB_STORE)) {
+        db.createObjectStore(FS_IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveLinkedFileHandle(handle) {
+  if (!handle) return;
+  try {
+    const db = await openFsIdb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(FS_IDB_STORE, "readwrite");
+      tx.objectStore(FS_IDB_STORE).put(handle, FS_HANDLE_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    localStorage.setItem("trail_gear_linked_csv_name_v1", handle.name || "");
+  } catch (e) {
+    console.warn("Failed to persist FileSystemFileHandle", e);
+  }
+}
+
+async function loadLinkedFileHandle() {
+  try {
+    const db = await openFsIdb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(FS_IDB_STORE, "readonly");
+      const req = tx.objectStore(FS_IDB_STORE).get(FS_HANDLE_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function clearLinkedFileHandle() {
+  linkedCsvHandle = null;
+  linkedCsvName = "";
+  linkedCsvPermission = "none";
+  csvSyncDirty = false;
+  localStorage.removeItem("trail_gear_linked_csv_name_v1");
+  try {
+    const db = await openFsIdb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(FS_IDB_STORE, "readwrite");
+      tx.objectStore(FS_IDB_STORE).delete(FS_HANDLE_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {}
+  renderCsvSyncBar();
+}
+
+function renderCsvSyncBar() {
+  if (!elements.csvSyncBar) return;
+  const isZh = currentLang === "zh";
+  const hasHandle = Boolean(linkedCsvHandle || linkedCsvName);
+
+  if (!hasHandle) {
+    if (elements.csvSyncFilename) {
+      elements.csvSyncFilename.textContent = isZh ? "未绑定本地表格 (.csv)" : "No local spreadsheet linked (.csv)";
+    }
+    if (elements.csvSyncStatus) {
+      elements.csvSyncStatus.className = "csv-sync-status";
+      elements.csvSyncStatus.textContent = isZh
+        ? "首次选择本地 CSV 路径后，网页将记住该文件；修改装备后点击 Update 即可写回原表格"
+        : "Pick a local CSV once to remember its path; click Update after edits to write directly back";
+    }
+    if (elements.btnCsvLink) elements.btnCsvLink.hidden = false;
+    if (elements.btnCsvSaveNew) elements.btnCsvSaveNew.hidden = false;
+    if (elements.btnCsvUpdate) elements.btnCsvUpdate.hidden = true;
+    if (elements.btnCsvReload) elements.btnCsvReload.hidden = true;
+    if (elements.btnCsvUnlink) elements.btnCsvUnlink.hidden = true;
+    return;
+  }
+
+  const displayName = linkedCsvHandle?.name || linkedCsvName;
+  if (elements.csvSyncFilename) {
+    elements.csvSyncFilename.textContent = linkedCsvPermission === "prompt"
+      ? (isZh ? `已记住本地表格：${displayName}` : `Remembered local CSV: ${displayName}`)
+      : displayName;
+  }
+  if (elements.csvSyncStatus) {
+    if (linkedCsvPermission === "prompt") {
+      elements.csvSyncStatus.className = "csv-sync-status is-dirty";
+      elements.csvSyncStatus.textContent = isZh
+        ? "点击右侧「读取最新」即可直接读取该路径表格（无需重新选择路径）"
+        : "Click 'Reload File' to grant read/write access and load latest rows without re-picking";
+    } else if (csvSyncDirty) {
+      elements.csvSyncStatus.className = "csv-sync-status is-dirty";
+      elements.csvSyncStatus.textContent = isZh
+        ? "● 网页数据已修改 — 点击「Update 更新表格」写回本地文件"
+        : "● Unsaved changes — click 'Update Spreadsheet' to write back to disk";
+    } else {
+      elements.csvSyncStatus.className = "csv-sync-status is-synced";
+      elements.csvSyncStatus.textContent = isZh
+        ? "✓ 已与本地表格同步"
+        : "✓ Synced with local spreadsheet";
+    }
+  }
+
+  if (elements.btnCsvLink) elements.btnCsvLink.hidden = true;
+  if (elements.btnCsvSaveNew) elements.btnCsvSaveNew.hidden = true;
+  if (elements.btnCsvUpdate) {
+    elements.btnCsvUpdate.hidden = false;
+    elements.btnCsvUpdate.classList.toggle("btn-primary", csvSyncDirty || linkedCsvPermission !== "prompt");
+  }
+  if (elements.btnCsvReload) elements.btnCsvReload.hidden = !linkedCsvHandle;
+  if (elements.btnCsvUnlink) elements.btnCsvUnlink.hidden = false;
+}
+
+async function readAndApplyHandleCsv(handle, { silent = false } = {}) {
+  const file = await handle.getFile();
+  const text = await file.text();
+  isHydratingFromCsv = true;
+  try {
+    parseAndImportCsvText(text, { silent, replaceInventory: true });
+  } finally {
+    isHydratingFromCsv = false;
+  }
+  linkedCsvHandle = handle;
+  linkedCsvName = handle.name || file.name;
+  linkedCsvPermission = "granted";
+  csvSyncDirty = false;
+  renderCsvSyncBar();
+}
+
+async function linkAndImportLocalCsv() {
+  if (typeof window.showOpenFilePicker === "function") {
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{ description: "CSV Spreadsheet", accept: { "text/csv": [".csv"] } }],
+        multiple: false,
+      });
+      if (!handle) return;
+      await saveLinkedFileHandle(handle);
+      await readAndApplyHandleCsv(handle);
+      return;
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+      console.warn("showOpenFilePicker failed, falling back", err);
+    }
+  }
+  // Fallback for browsers without File System Access API
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".csv,text/csv";
+  input.onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    linkedCsvName = file.name;
+    localStorage.setItem("trail_gear_linked_csv_name_v1", file.name);
+    linkedCsvPermission = "granted";
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      isHydratingFromCsv = true;
+      try {
+        parseAndImportCsvText(ev.target.result, { replaceInventory: true });
+      } finally {
+        isHydratingFromCsv = false;
+      }
+      csvSyncDirty = false;
+      renderCsvSyncBar();
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+async function saveAndLinkNewLocalCsv() {
+  if (typeof window.showSaveFilePicker === "function") {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: linkedCsvName || "my-owned-gear-baseline.csv",
+        types: [{ description: "CSV Spreadsheet", accept: { "text/csv": [".csv"] } }],
+      });
+      if (!handle) return;
+      const writable = await handle.createWritable();
+      await writable.write(buildPersonalCsvString());
+      await writable.close();
+      linkedCsvHandle = handle;
+      linkedCsvName = handle.name;
+      linkedCsvPermission = "granted";
+      csvSyncDirty = false;
+      await saveLinkedFileHandle(handle);
+      renderCsvSyncBar();
+      showToast(currentLang === "zh"
+        ? `💾 已保存并绑定本地表格：<strong>${escapeHtml(handle.name)}</strong>`
+        : `💾 Saved & linked local CSV: <strong>${escapeHtml(handle.name)}</strong>`);
+      return;
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+      console.warn("showSaveFilePicker failed, falling back", err);
+    }
+  }
+  exportPersonalBaselineCsv();
+}
+
+async function updateLinkedCsvFile() {
+  if (linkedCsvHandle && typeof linkedCsvHandle.createWritable === "function") {
+    try {
+      let perm = await linkedCsvHandle.queryPermission({ mode: "readwrite" });
+      if (perm !== "granted") {
+        perm = await linkedCsvHandle.requestPermission({ mode: "readwrite" });
+      }
+      if (perm !== "granted") {
+        showToast(currentLang === "zh" ? "⚠️ 需要写入权限才能直接更新本地表格。" : "⚠️ Write permission is required to update the local file.");
+        return false;
+      }
+      const writable = await linkedCsvHandle.createWritable();
+      await writable.write(buildPersonalCsvString());
+      await writable.close();
+      linkedCsvPermission = "granted";
+      csvSyncDirty = false;
+      renderCsvSyncBar();
+      showToast(currentLang === "zh"
+        ? `✅ 已成功更新本地表格 <strong>${escapeHtml(linkedCsvHandle.name)}</strong>（共 ${gear.length} 件装备）！`
+        : `✅ Updated local spreadsheet <strong>${escapeHtml(linkedCsvHandle.name)}</strong> (${gear.length} items)!`);
+      return true;
+    } catch (err) {
+      console.error("Failed to write linked CSV file", err);
+      showToast(currentLang === "zh" ? "⚠️ 写入本地表格失败，已为您触发下载导出。" : "⚠️ Direct write failed; downloading CSV instead.");
+    }
+  }
+  exportPersonalBaselineCsv();
+  return true;
+}
+
+async function reloadLinkedCsvFile() {
+  if (!linkedCsvHandle) return;
+  try {
+    let perm = await linkedCsvHandle.queryPermission({ mode: "readwrite" });
+    if (perm !== "granted") {
+      perm = await linkedCsvHandle.requestPermission({ mode: "readwrite" });
+    }
+    if (perm !== "granted") {
+      perm = await linkedCsvHandle.requestPermission({ mode: "read" });
+    }
+    if (perm === "granted") {
+      await readAndApplyHandleCsv(linkedCsvHandle);
+    }
+  } catch (err) {
+    console.error("Failed to reload linked CSV", err);
+    showToast(currentLang === "zh" ? "⚠️ 无法读取该本地文件，请确认文件未被移动或删除。" : "⚠️ Could not read linked file. Verify it was not moved or deleted.");
+  }
 }
 
 async function loadPersonalCsvBaseline({ silent = false } = {}) {
@@ -4499,7 +4808,28 @@ async function init() {
     loadInventory(defaultInventory);
     loadTrails();
     if (!hasExistingV8Inventory && gear.length === 0) {
-      await loadPersonalCsvBaseline({ silent: true });
+      isHydratingFromCsv = true;
+      try {
+        await loadPersonalCsvBaseline({ silent: true });
+      } finally {
+        isHydratingFromCsv = false;
+      }
+    }
+    // Check IndexedDB for remembered local CSV file handle
+    const savedHandle = await loadLinkedFileHandle();
+    if (savedHandle) {
+      linkedCsvHandle = savedHandle;
+      linkedCsvName = savedHandle.name || linkedCsvName;
+      try {
+        const perm = await savedHandle.queryPermission({ mode: "read" });
+        if (perm === "granted") {
+          await readAndApplyHandleCsv(savedHandle, { silent: true });
+        } else {
+          linkedCsvPermission = "prompt";
+        }
+      } catch {
+        linkedCsvPermission = "prompt";
+      }
     }
     initGearEntryModes();
     initScraper();
@@ -5595,10 +5925,19 @@ elements.formGearImage?.addEventListener("input", (e) => {
   }
 });
 
+elements.btnCsvLink?.addEventListener("click", linkAndImportLocalCsv);
+elements.btnCsvSaveNew?.addEventListener("click", saveAndLinkNewLocalCsv);
+elements.btnCsvUpdate?.addEventListener("click", updateLinkedCsvFile);
+elements.btnCsvReload?.addEventListener("click", reloadLinkedCsvFile);
+elements.btnCsvUnlink?.addEventListener("click", clearLinkedFileHandle);
+
 window.exportLighterPackCsv = exportLighterPackCsv;
 window.importLighterPackCsv = importLighterPackCsv;
 window.exportPersonalBaselineCsv = exportPersonalBaselineCsv;
 window.loadPersonalCsvBaseline = loadPersonalCsvBaseline;
+window.updateLinkedCsvFile = updateLinkedCsvFile;
+window.renderCsvSyncBar = renderCsvSyncBar;
+window.linkAndImportLocalCsv = linkAndImportLocalCsv;
 window.exportFullBackupJson = exportFullBackupJson;
 window.importBackupOrCsvFile = importBackupOrCsvFile;
 window.getUserProfile = getUserProfile;
