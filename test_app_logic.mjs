@@ -189,8 +189,8 @@ try {
     })()
   `);
   recordTest(
-    "Personal CSV baseline (80 owned items) auto-imports with photos & zero wishlist/sample leakage",
-    Boolean(baselineCheck.count === 80 && !baselineCheck.hasWishlistLeak && baselineCheck.hasPhotos && baselineCheck.heroItems === "80"),
+    "Personal CSV baseline (82 owned items) auto-imports with photos & zero wishlist/sample leakage",
+    Boolean(baselineCheck.count === 82 && !baselineCheck.hasWishlistLeak && baselineCheck.hasPhotos && baselineCheck.heroItems === "82"),
     `Items: ${baselineCheck.count}, HeroItems: ${baselineCheck.heroItems}, Photos: ${baselineCheck.hasPhotos}, Leak: ${baselineCheck.hasWishlistLeak}`
   );
 
@@ -208,8 +208,8 @@ try {
   await new Promise((r) => setTimeout(r, 500));
   const restoredBaselineCount = await evalInPage("window.gear.length");
   recordTest(
-    "Blank slate shows Apple empty-state card & 'Load Personal CSV Baseline' restores all 80 owned items",
-    Boolean(emptyCardVisible && restoredBaselineCount === 80),
+    "Blank slate shows Apple empty-state card & 'Load Personal CSV Baseline' restores all 82 owned items",
+    Boolean(emptyCardVisible && restoredBaselineCount === 82),
     `EmptyCard: ${emptyCardVisible}, Restored: ${restoredBaselineCount}`
   );
 
@@ -503,7 +503,7 @@ try {
   const hasK2Badge = await evalInPage(`
     Boolean(document.querySelector("#catalog-suggestions .catalog-suggestion-retailer"))
   `);
-  recordTest("Retailer search 'K2 Base Camp' returns items with retailer badge", k2ResultsCount > 0 && hasK2Badge, `Count: ${k2ResultsCount}, Badge visible: ${hasK2Badge}`);
+  recordTest("Catalog search 'K2 Base Camp' returns items without displaying store badge in Add Gear", k2ResultsCount > 0 && !hasK2Badge, `Count: ${k2ResultsCount}, RetailerBadgeHidden: ${!hasK2Badge}`);
 
   // Click on the first suggestion to test autofill
   await evalInPage(`
@@ -518,7 +518,7 @@ try {
   const autofilledWeight = await evalInPage(`document.querySelector("#form-gear-weight").value`);
   const autofilledPrice = await evalInPage(`document.querySelector("#form-gear-price").value`);
   const autofilledNotes = await evalInPage(`document.querySelector("#form-gear-notes").value`);
-  recordTest("Selecting item autofills Name, Weight, Price & Retailer Note", Boolean(autofilledName && autofilledWeight && autofilledPrice && autofilledNotes.includes("Stocked at")), `Item: "${autofilledName}", Weight: ${autofilledWeight}g, Price: $${autofilledPrice}, Notes: "${autofilledNotes}"`);
+  recordTest("Selecting item autofills Name, Weight, Price without retailer note", Boolean(autofilledName && autofilledWeight && autofilledPrice && !autofilledNotes.includes("Stocked at")), `Item: "${autofilledName}", Weight: ${autofilledWeight}g, Price: $${autofilledPrice}`);
 
   // Capture modal screenshot with autofilled K2 / Paddy Pallin gear
   const modalScreenshot = await send("Page.captureScreenshot", { format: "png" });
@@ -544,9 +544,9 @@ try {
     document.querySelectorAll("#catalog-suggestions .catalog-suggestion-item").length
   `);
   const hasBplBadge = await evalInPage(`
-    Array.from(document.querySelectorAll("#catalog-suggestions .catalog-suggestion-retailer")).some(el => el.textContent.includes("Backpacking Light"))
+    Boolean(document.querySelector("#catalog-suggestions .catalog-suggestion-retailer"))
   `);
-  recordTest("Search 'Backpacking Light' returns ultralight items with BPL badge", bplResultsCount > 0 && hasBplBadge, `Count: ${bplResultsCount}, Badge visible: ${hasBplBadge}`);
+  recordTest("Search 'Backpacking Light' returns ultralight items without retailer badge", bplResultsCount > 0 && !hasBplBadge, `Count: ${bplResultsCount}, RetailerBadgeHidden: ${!hasBplBadge}`);
 
   // Search "ULA Circuit"
   await evalInPage(`
@@ -576,7 +576,7 @@ try {
   const ulaWeight = await evalInPage(`document.querySelector("#form-gear-weight").value`);
   const ulaPrice = await evalInPage(`document.querySelector("#form-gear-price").value`);
   const ulaNotes = await evalInPage(`document.querySelector("#form-gear-notes").value`);
-  recordTest("ULA Circuit autofills 1048g, $549 AUD & Backpacking Light note", ulaName.includes("Circuit") && ulaWeight === "1048" && ulaPrice === "549" && ulaNotes.includes("Backpacking Light"), `Name: "${ulaName}", W: ${ulaWeight}g, $: ${ulaPrice}, Notes: "${ulaNotes}"`);
+  recordTest("ULA Circuit autofills 1048g, $549 AUD without retailer note", ulaName.includes("Circuit") && ulaWeight === "1048" && ulaPrice === "549" && !ulaNotes.includes("Stocked at"), `Name: "${ulaName}", W: ${ulaWeight}g, $: ${ulaPrice}`);
 
   // Capture screenshot of Backpacking Light autofilled modal
   const bplScreenshot = await send("Page.captureScreenshot", { format: "png" });
@@ -731,7 +731,7 @@ try {
     document.querySelector("#catalog-suggestions .catalog-suggestion-retailer")?.textContent.trim()
   `);
 
-  recordTest("Popular catalog search matches Nemo Hornet Elite with Backpacking Light badge & $999.95 price", Boolean(catSuggestionTitle?.includes("Hornet 2P Elite") && catSuggestionPrice?.includes("999.95") && catSuggestionRetailer?.includes("Backpacking Light")), `Name: "${catSuggestionTitle}", Price: "${catSuggestionPrice}", Retailer: "${catSuggestionRetailer}"`);
+  recordTest("Popular catalog search matches Nemo Hornet Elite with $999.95 price and no retailer badge", Boolean(catSuggestionTitle?.includes("Hornet 2P Elite") && catSuggestionPrice?.includes("999.95") && !catSuggestionRetailer), `Name: "${catSuggestionTitle}", Price: "${catSuggestionPrice}"`);
 
   // Close gear modal
   await evalInPage(`document.querySelector("#modal-gear-close")?.click()`);
@@ -865,7 +865,7 @@ try {
 
       // 2. Clear to blank slate
       window.gear = [];
-      localStorage.setItem("trail_gear_atlas_inventory_v11", JSON.stringify([]));
+      localStorage.setItem("trail_gear_atlas_inventory_v12", JSON.stringify([]));
       window.render();
       const blankCount = window.gear.length;
 
