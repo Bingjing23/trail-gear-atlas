@@ -1731,6 +1731,10 @@ function saveTrails() {
     localStorage.setItem(TRAILS_STORAGE_KEY, JSON.stringify(trails));
     localStorage.setItem(STORAGE_KEY, JSON.stringify(trails));
     localStorage.setItem(ACTIVE_TRAIL_KEY, activeTrailId);
+    if (!isHydratingFromCsv && (linkedCsvHandle || linkedCsvName)) {
+      csvSyncDirty = true;
+      if (typeof renderCsvSyncBar === "function") renderCsvSyncBar();
+    }
   } catch (error) {
     console.error("Failed to save trails", error);
   }
@@ -3408,17 +3412,28 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
   const colProvenance = headers.findIndex((h) => h.includes("provenance") || h.includes("source"));
   const colId = headers.findIndex((h) => h === "id");
   const colImage = headers.findIndex((h) => h === "image" || h.includes("imagepath") || h.includes("photo"));
+  const colShared = headers.findIndex((h) => h === "shared");
+  const colTrailPacks = headers.findIndex((h) => h.includes("trailpack"));
 
   const trail = getActiveTrail();
   if (trail) {
     if (replaceInventory) {
-      trail.pack = {};
-      trail.worn = {};
+      if (colTrailPacks >= 0) {
+        for (const tr of trails) {
+          tr.pack = {};
+          tr.worn = {};
+          tr.shared = {};
+        }
+      } else {
+        trail.pack = {};
+        trail.worn = {};
+        trail.shared = {};
+      }
     } else {
       trail.pack = trail.pack || {};
       trail.worn = trail.worn || {};
+      trail.shared = trail.shared || {};
     }
-    trail.shared = trail.shared || {};
   }
 
   let importedCount = 0;
@@ -3450,6 +3465,9 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
     const rawStatus = colStatus >= 0 && row[colStatus] ? row[colStatus].trim() : "Owned";
     const rawProvenance = colProvenance >= 0 && row[colProvenance] ? row[colProvenance].trim() : "";
     const rawImage = colImage >= 0 && row[colImage] ? row[colImage].trim() : "";
+    const rawShared = colShared >= 0 && row[colShared] ? row[colShared].trim().toLowerCase() : "";
+    const isShared = rawShared === "1" || rawShared === "true" || rawShared === "yes" || rawShared === "shared";
+    const rawTrailPacks = colTrailPacks >= 0 && row[colTrailPacks] ? row[colTrailPacks].trim() : "";
 
     // Convert weight to grams
     let weightG = null;
@@ -3533,7 +3551,23 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
       }
     }
 
-    if (trail) {
+    if (rawTrailPacks) {
+      for (const entry of rawTrailPacks.split("|")) {
+        const parts = entry.split(":");
+        const trId = parts[0]?.trim();
+        const trQty = parseInt(parts[1] || "0", 10);
+        const flags = (parts[2] || "").toLowerCase();
+        const targetTrail = trails.find((tr) => tr.id === trId);
+        if (targetTrail && Number.isFinite(trQty) && trQty > 0) {
+          targetTrail.pack = targetTrail.pack || {};
+          targetTrail.worn = targetTrail.worn || {};
+          targetTrail.shared = targetTrail.shared || {};
+          targetTrail.pack[existingItem.id] = trQty;
+          if (flags.includes("w")) targetTrail.worn[existingItem.id] = true;
+          if (flags.includes("s")) targetTrail.shared[existingItem.id] = true;
+        }
+      }
+    } else if (trail) {
       if (packQty > 0) {
         trail.pack[existingItem.id] = hasPackQtyCol ? packQty : ((trail.pack[existingItem.id] || 0) + packQty);
         if (isWorn) {
@@ -3541,9 +3575,15 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
         } else if (hasPackQtyCol) {
           delete trail.worn[existingItem.id];
         }
+        if (isShared) {
+          trail.shared[existingItem.id] = true;
+        } else if (colShared >= 0) {
+          delete trail.shared[existingItem.id];
+        }
       } else if (hasPackQtyCol) {
         delete trail.pack[existingItem.id];
         delete trail.worn[existingItem.id];
+        delete trail.shared[existingItem.id];
       }
     }
 
@@ -3579,7 +3619,7 @@ function importLighterPackCsv(file) {
 
 function buildPersonalCsvString() {
   const trail = getActiveTrail();
-  const headers = ["Category", "Item Name", "Brand", "Description", "Weight", "Unit", "Quantity", "Pack Qty", "Worn", "Consumable", "Price", "Status", "Provenance", "ID", "Image"];
+  const headers = ["Category", "Item Name", "Brand", "Description", "Weight", "Unit", "Quantity", "Pack Qty", "Worn", "Shared", "Consumable", "Price", "Status", "Provenance", "ID", "Image", "Trail Packs"];
   const rows = [headers];
   const csvEscape = (v) => {
     if (v === null || v === undefined) return "";
@@ -3591,6 +3631,16 @@ function buildPersonalCsvString() {
     const isConsum = isConsumable(item) ? 1 : 0;
     const packQty = trail?.pack?.[item.id] || 0;
     const isWorn = trail?.worn?.[item.id] ? 1 : 0;
+    const isShared = trail?.shared?.[item.id] ? 1 : 0;
+    const trailPackStr = trails
+      .map((tr) => {
+        const q = tr?.pack?.[item.id] || 0;
+        if (q <= 0) return "";
+        const flags = `${tr?.worn?.[item.id] ? "w" : ""}${tr?.shared?.[item.id] ? "s" : ""}`;
+        return flags ? `${tr.id}:${q}:${flags}` : `${tr.id}:${q}`;
+      })
+      .filter(Boolean)
+      .join("|");
     const price = Number.isFinite(item.unitPriceAud) ? item.unitPriceAud : (Number.isFinite(item.unitPriceCny) ? item.unitPriceCny : "");
     rows.push([
       item.category || "Personal Items",
@@ -3602,12 +3652,14 @@ function buildPersonalCsvString() {
       Number.isFinite(item.quantity) ? item.quantity : 1,
       packQty,
       isWorn,
+      isShared,
       isConsum,
       price,
       item.status || "Owned",
       item.provenance || "",
       item.id || "",
       item.imagePath || "",
+      trailPackStr,
     ]);
   }
 
@@ -4861,15 +4913,15 @@ async function init() {
     if (!Array.isArray(data)) throw new Error("Invalid gear data");
     defaultInventory = data.map((item) => ({ ...item, statusKey: normalizeStatus(item.status) }));
     const hasExistingV8Inventory = localStorage.getItem(INVENTORY_STORAGE_KEY) !== null;
-    loadInventory(defaultInventory);
-    loadTrails();
-    if (!hasExistingV8Inventory && gear.length === 0) {
-      isHydratingFromCsv = true;
-      try {
+    isHydratingFromCsv = true;
+    try {
+      loadInventory(defaultInventory);
+      loadTrails();
+      if (!hasExistingV8Inventory && gear.length === 0) {
         loadMinimalStarterKit();
-      } finally {
-        isHydratingFromCsv = false;
       }
+    } finally {
+      isHydratingFromCsv = false;
     }
     // Check IndexedDB for remembered local CSV file handle
     const savedHandle = await loadLinkedFileHandle();
