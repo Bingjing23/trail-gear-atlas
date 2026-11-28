@@ -1114,6 +1114,10 @@ try {
       };
 
       window.applyLanguage("en");
+      document.querySelector("#tab-view-wishlist")?.click();
+      const wishlistBannerText = document.querySelector("#wishlist-hero-banner")?.innerText || "";
+      const wishlistHasChinese = /[\\u4e00-\\u9fa5]/.test(wishlistBannerText);
+      document.querySelector("#tab-view-owned")?.click();
       const enLinkText = btnLink?.textContent?.trim() || "";
       const enSaveNewText = btnSaveNew?.textContent?.trim() || "";
       const enFilenameText = filenameEl?.textContent?.trim() || "";
@@ -1128,6 +1132,7 @@ try {
         enSaveNewText,
         enFilenameText,
         enHasChinese,
+        wishlistHasChinese,
         restoredZhText,
         hasHelpers:
           typeof window.updateLinkedCsvFile === "function" &&
@@ -1147,6 +1152,7 @@ try {
       csvSyncTest.reloadHidden &&
       csvSyncTest.unlinkHidden &&
       !csvSyncTest.enHasChinese &&
+      !csvSyncTest.wishlistHasChinese &&
       csvSyncTest.enLinkText.length > 0 &&
       csvSyncTest.restoredZhText === csvSyncTest.zhLinkText &&
       csvSyncTest.hasHelpers

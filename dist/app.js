@@ -1514,6 +1514,11 @@ function applyLanguage(lang) {
   if (typeof renderCsvSyncBar === "function") {
     renderCsvSyncBar();
   }
+  const wishlistHeroDescEl = document.querySelector("#wishlist-hero-desc");
+  if (wishlistHeroDescEl) {
+    const tr = getActiveTrail();
+    wishlistHeroDescEl.innerHTML = t("wishlist.desc", { trail: escapeHtml(tr?.name || "Active Expedition") });
+  }
 }
 
 function formatWeight(value, opts = {}) {
@@ -3260,6 +3265,10 @@ function render() {
       const totalWishlistCost = wishlistAll.reduce((acc, g) => acc + (Number.isFinite(g.unitPriceAud) ? g.unitPriceAud : 0), 0);
 
       if (elements.wishlistActiveTrailName) elements.wishlistActiveTrailName.textContent = activeTrail?.name || "Active Expedition";
+      const wishlistHeroDescEl = document.querySelector("#wishlist-hero-desc");
+      if (wishlistHeroDescEl) {
+        wishlistHeroDescEl.innerHTML = t("wishlist.desc", { trail: escapeHtml(activeTrail?.name || "Active Expedition") });
+      }
       if (elements.statWishlistCount) elements.statWishlistCount.textContent = wishlistAll.length;
       if (elements.statWishlistWeight) elements.statWishlistWeight.textContent = `${new Intl.NumberFormat("en-AU").format(totalWishlistWeight)} g`;
       if (elements.statWishlistPacked) elements.statWishlistPacked.textContent = packedWishlistCount;
