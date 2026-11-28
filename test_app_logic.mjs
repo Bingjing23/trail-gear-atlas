@@ -189,8 +189,8 @@ try {
     })()
   `);
   recordTest(
-    "Personal CSV baseline (75 owned items) auto-imports with photos & zero wishlist/sample leakage",
-    Boolean(baselineCheck.count === 75 && !baselineCheck.hasWishlistLeak && baselineCheck.hasPhotos && baselineCheck.heroItems === "75"),
+    "Personal CSV baseline (77 owned items) auto-imports with photos & zero wishlist/sample leakage",
+    Boolean(baselineCheck.count === 77 && !baselineCheck.hasWishlistLeak && baselineCheck.hasPhotos && baselineCheck.heroItems === "77"),
     `Items: ${baselineCheck.count}, HeroItems: ${baselineCheck.heroItems}, Photos: ${baselineCheck.hasPhotos}, Leak: ${baselineCheck.hasWishlistLeak}`
   );
 
@@ -208,8 +208,8 @@ try {
   await new Promise((r) => setTimeout(r, 500));
   const restoredBaselineCount = await evalInPage("window.gear.length");
   recordTest(
-    "Blank slate shows Apple empty-state card & 'Load Personal CSV Baseline' restores all 75 owned items",
-    Boolean(emptyCardVisible && restoredBaselineCount === 75),
+    "Blank slate shows Apple empty-state card & 'Load Personal CSV Baseline' restores all 77 owned items",
+    Boolean(emptyCardVisible && restoredBaselineCount === 77),
     `EmptyCard: ${emptyCardVisible}, Restored: ${restoredBaselineCount}`
   );
 
@@ -865,7 +865,7 @@ try {
 
       // 2. Clear to blank slate
       window.gear = [];
-      localStorage.setItem("trail_gear_atlas_inventory_v8", JSON.stringify([]));
+      localStorage.setItem("trail_gear_atlas_inventory_v9", JSON.stringify([]));
       window.render();
       const blankCount = window.gear.length;
 
