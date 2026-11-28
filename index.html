@@ -162,6 +162,24 @@
             </div>
           </div>
 
+          <!-- Local CSV File Sync Bar (Persistent File Handle + Update) -->
+          <div class="csv-sync-bar" id="csv-sync-bar">
+            <div class="csv-sync-info">
+              <span class="csv-sync-icon" aria-hidden="true">📄</span>
+              <div class="csv-sync-text">
+                <strong id="csv-sync-filename">未绑定本地表格 (.csv)</strong>
+                <span id="csv-sync-status" class="csv-sync-status">首次选择本地 CSV 路径后，网页将记住该文件；修改装备后点击 Update 即可写回原表格</span>
+              </div>
+            </div>
+            <div class="csv-sync-actions">
+              <button type="button" class="btn-secondary csv-sync-btn" id="btn-csv-link" data-i18n="csvSync.link">📂 导入 / 绑定本地 CSV</button>
+              <button type="button" class="btn-secondary csv-sync-btn" id="btn-csv-save-new" data-i18n="csvSync.saveNew">💾 另存并绑定新 CSV</button>
+              <button type="button" class="btn-primary csv-sync-btn" id="btn-csv-update" hidden data-i18n="csvSync.update">🔄 Update 更新表格</button>
+              <button type="button" class="btn-secondary csv-sync-btn" id="btn-csv-reload" hidden data-i18n="csvSync.reload">↻ 读取最新</button>
+              <button type="button" class="csv-unlink-btn" id="btn-csv-unlink" hidden title="解除绑定" aria-label="Unlink local CSV">✕</button>
+            </div>
+          </div>
+
           <div class="toolbar" role="search">
             <label class="search-field" for="gear-search">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
