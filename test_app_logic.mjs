@@ -176,22 +176,30 @@ try {
   recordTest("Page initialized and core exports ready", initialized);
 
   // -------------------------------------------------------------
-  // TEST 0.1: Personal Owned CSV Baseline Import & Blank-Slate Roundtrip
+  // TEST 0.1: New-User Minimal Starter Kit (1 Tent + 1 Pack) & Blank-Slate Roundtrip
   // -------------------------------------------------------------
-  console.log("\n--- TEST 0.1: Personal Owned CSV Baseline Import & Blank-Slate Roundtrip ---");
+  console.log("\n--- TEST 0.1: New-User Minimal Starter Kit (1 Tent + 1 Pack) & Blank-Slate Roundtrip ---");
   const baselineCheck = await evalInPage(`
     (() => {
       const items = window.gear || [];
       const hasWishlistLeak = items.some(g => g.status === "想买" || g.id === "custom-sample-photo-01");
-      const hasPhotos = items.some(g => g.imagePath && (g.imagePath.startsWith("./images/") || g.imagePath.startsWith("images/")));
+      const hasPhotos = items.every(g => g.imagePath && (g.imagePath.startsWith("./images/") || g.imagePath.startsWith("images/")));
       const heroItems = document.querySelector("#hero-stat-items")?.textContent.trim();
-      return { count: items.length, hasWishlistLeak, hasPhotos, heroItems };
+      const ids = items.map(g => g.id).sort();
+      return { count: items.length, hasWishlistLeak, hasPhotos, heroItems, ids };
     })()
   `);
   recordTest(
-    "Personal CSV baseline (82 owned items) auto-imports with photos & zero wishlist/sample leakage",
-    Boolean(baselineCheck.count === 82 && !baselineCheck.hasWishlistLeak && baselineCheck.hasPhotos && baselineCheck.heroItems === "82"),
-    `Items: ${baselineCheck.count}, HeroItems: ${baselineCheck.heroItems}, Photos: ${baselineCheck.hasPhotos}, Leak: ${baselineCheck.hasWishlistLeak}`
+    "New visitor starts with minimal 2-item kit (1 tent + 1 backpack) with photos & zero leakage",
+    Boolean(
+      baselineCheck.count === 2 &&
+      baselineCheck.ids.includes("sleep-shelter-02") &&
+      baselineCheck.ids.includes("packs-essentials-11") &&
+      !baselineCheck.hasWishlistLeak &&
+      baselineCheck.hasPhotos &&
+      baselineCheck.heroItems === "2"
+    ),
+    `Items: ${baselineCheck.count} (${baselineCheck.ids.join(", ")}), HeroItems: ${baselineCheck.heroItems}, Photos: ${baselineCheck.hasPhotos}, Leak: ${baselineCheck.hasWishlistLeak}`
   );
 
   // Test Start Blank -> Empty Card -> Reload Personal CSV Baseline
