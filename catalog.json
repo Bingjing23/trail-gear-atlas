@@ -6838,5 +6838,64 @@
       "K2 Base Camp",
       "Paddy Pallin"
     ]
+  },
+  {
+    "id": "cat-pp-k2-osprey-eja-pro-55",
+    "brand": "Osprey",
+    "name": "Osprey Eja Pro 55 Women's Ultralight Backpack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 930,
+    "unitPriceAud": 499,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Osprey's flagship women's ultralight 55L thru-hiking pack (870g XS/S, 930g M/L). Sheds another 80g with removable floating lid and features AirSpeed ventilated mesh backpanel.",
+    "specs": {
+      "Volume": "55 L (M/L) / 52 L (XS/S)",
+      "Weight (M/L)": "930 g",
+      "Weight (XS/S)": "870 g",
+      "Stripped Weight (No Lid)": "850 g (M/L) / 790 g (XS/S)",
+      "Fit": "Women's Specific",
+      "Suspension": "AirSpeed Tensioned Mesh",
+      "Fabric": "NanoFly UHMWPE 100D x 200D Nylon",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "Sub-1kg 55L women's ultralight pack with full AirSpeed ventilated frame",
+      "Removable floating top lid sheds 80g with integrated FlapJacket cover",
+      "Ultra-tough NanoFly UHMWPE-reinforced ripstop fabric"
+    ]
+  },
+  {
+    "id": "cat-pp-ulg-osprey-exos-pro-55",
+    "brand": "Osprey",
+    "name": "Osprey Exos Pro 55 Men's Ultralight Backpack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 942,
+    "unitPriceAud": 489.99,
+    "retailers": [
+      "Paddy Pallin",
+      "Ultralight Gear",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Sub-1kg men's 55L ultralight pack (942g S/M, 982g L/XL) featuring AirSpeed suspension, NanoFly UHMWPE fabric, and removable 74g lid.",
+    "specs": {
+      "Volume": "55 L (S/M) / 58 L (L/XL)",
+      "Weight (S/M)": "942 g",
+      "Weight (L/XL)": "982 g",
+      "Suspension": "AirSpeed Tensioned Mesh",
+      "Fabric": "NanoFly UHMWPE 100D x 200D Nylon",
+      "Retailer Source": "Paddy Pallin / Ultralight Gear AU / K2 Base Camp"
+    },
+    "features": [
+      "942g framed 55L ultralight thru-hiking pack",
+      "Removable lid with FlapJacket closure",
+      "Dual-access stretch mesh side pockets & dual hipbelt pockets"
+    ]
   }
 ]
