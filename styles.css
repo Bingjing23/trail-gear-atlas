@@ -4433,7 +4433,7 @@ body {
 /* 3. Gear Collection Section (Apple Light Gray Surface) */
 .collection {
   background: var(--apple-bg);
-  padding: 52px 0 88px;
+  padding: 36px 0 88px;
 }
 
 .view-mode-tabs {
@@ -5059,4 +5059,13 @@ body {
 .gear-card.packed {
   border-color: rgba(0, 113, 227, 0.35);
   box-shadow: 0 4px 18px rgba(0, 113, 227, 0.08);
+}
+
+.clickable-title {
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.clickable-title:hover {
+  color: var(--apple-blue);
 }
