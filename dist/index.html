@@ -6,8 +6,9 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="A personal field guide to hiking gear, with recorded weights, prices, and ownership status." />
     <title>Trail Gear Atlas — A Personal Hiking Kit</title>
-    <link rel="stylesheet" href="./styles.css?v=20261129g" />
-    <script type="module" src="./app.js?v=20261129g"></script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css?v=20261129h" />
+    <script type="module" src="./app.js?v=20261129h"></script>
   </head>
   <body>
     <a class="skip-link" href="#collection">Skip to the gear collection</a>
@@ -15,7 +16,20 @@
     <header class="site-header">
       <div class="header-inner shell">
         <a class="wordmark" href="#top" aria-label="Trail Gear Atlas, back to top">
-          <span class="wordmark-mark" aria-hidden="true">T<span>G</span></span>
+          <span class="wordmark-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="36" height="36" fill="none">
+              <defs>
+                <linearGradient id="hdrTgBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#17342e"/>
+                  <stop offset="100%" stop-color="#275347"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#hdrTgBg)"/>
+              <circle cx="44" cy="19" r="4.2" fill="#e3a987"/>
+              <path d="M12 45 L26.5 23 L35.5 35.5 L41 28 L52 45" stroke="#f6f5ec" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 49 C24 44, 30 50, 38 44 C43 40.5, 47 43, 50 48" stroke="#e3a987" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
           <span class="wordmark-copy">TRAIL GEAR <em>ATLAS</em></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
