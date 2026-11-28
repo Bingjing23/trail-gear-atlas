@@ -384,8 +384,10 @@ const elements = {
   dropdownUserStats: document.querySelector("#dropdown-user-stats"),
   btnMenuEditName: document.querySelector("#btn-menu-edit-name"),
   btnMenuExportBackup: document.querySelector("#btn-menu-export-backup"),
+  btnMenuExportCsvBaseline: document.querySelector("#btn-menu-export-csv-baseline"),
   btnMenuImportBackup: document.querySelector("#btn-menu-import-backup"),
   btnMenuStartBlank: document.querySelector("#btn-menu-start-blank"),
+  btnMenuLoadPersonalCsv: document.querySelector("#btn-menu-load-personal-csv"),
   btnMenuRestoreStarter: document.querySelector("#btn-menu-restore-starter"),
   globalBackupFileInput: document.querySelector("#global-backup-file-input"),
 
@@ -735,8 +737,10 @@ const translations = {
     // User Profile & Onboarding
     "profile.editName": "修改称呼",
     "profile.exportBackup": "导出完整备份 (.json)",
+    "profile.exportCsvBaseline": "导出个人 CSV Baseline",
     "profile.importBackup": "导入装备库备份",
     "profile.startBlank": "清空建全新空白库",
+    "profile.loadCsvBaseline": "导入个人 CSV Baseline (75件)",
     "profile.restoreStarter": "恢复推荐精选库 (82件)",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "个人装备档案 · {count} 件装备",
@@ -1100,8 +1104,10 @@ const translations = {
     // User Profile & Onboarding
     "profile.editName": "Edit Nickname",
     "profile.exportBackup": "Export Full Backup (.json)",
+    "profile.exportCsvBaseline": "Export Personal CSV Baseline",
     "profile.importBackup": "Import Gear Backup",
     "profile.startBlank": "Start Blank Kit (0 items)",
+    "profile.loadCsvBaseline": "Load Personal CSV Baseline (75 items)",
     "profile.restoreStarter": "Restore Starter Kit (82 items)",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "Personal Gear Profile · {count} items",
@@ -1553,10 +1559,10 @@ function isConsumable(item) {
   return consumableTypes.has(type);
 }
 
-const INVENTORY_STORAGE_KEY = "trail_gear_atlas_inventory_v7";
-const TRAILS_STORAGE_KEY = "trail_gear_atlas_trails_v7";
-const ACTIVE_TRAIL_KEY = "trail_gear_active_trail_id_v7";
-const VIEW_MODE_KEY = "trail_gear_view_mode_v7";
+const INVENTORY_STORAGE_KEY = "trail_gear_atlas_inventory_v8";
+const TRAILS_STORAGE_KEY = "trail_gear_atlas_trails_v8";
+const ACTIVE_TRAIL_KEY = "trail_gear_active_trail_id_v8";
+const VIEW_MODE_KEY = "trail_gear_view_mode_v8";
 
 let defaultInventory = [];
 let gear = [];
@@ -3095,6 +3101,9 @@ function render() {
             <button type="button" class="btn-primary" id="btn-empty-add-gear">
               ${currentLang === "zh" ? "+ 添加第一件装备" : "+ Add First Gear Item"}
             </button>
+            <button type="button" class="btn-secondary" id="btn-empty-load-personal-csv">
+              ${currentLang === "zh" ? "📋 载入个人 CSV Baseline (75件)" : "📋 Load Personal CSV Baseline (75 items)"}
+            </button>
             <button type="button" class="btn-secondary" id="btn-empty-load-curated">
               ${currentLang === "zh" ? "🎒 载入精选装备模板 (82件)" : "🎒 Load Curated Template (82 items)"}
             </button>
@@ -3106,6 +3115,7 @@ function render() {
       `;
       elements.empty.hidden = false;
       elements.empty.querySelector("#btn-empty-add-gear")?.addEventListener("click", () => openGearModal(null));
+      elements.empty.querySelector("#btn-empty-load-personal-csv")?.addEventListener("click", () => loadPersonalCsvBaseline());
       elements.empty.querySelector("#btn-empty-load-curated")?.addEventListener("click", () => loadCuratedStarterKit());
       elements.empty.querySelector("#btn-empty-import")?.addEventListener("click", () => elements.globalBackupFileInput?.click());
     } else {
@@ -3318,133 +3328,236 @@ function parseCsvLine(line) {
   return result;
 }
 
+function parseAndImportCsvText(text, { silent = false } = {}) {
+  const cleanText = String(text || "").replace(/^\uFEFF/, "");
+  const lines = cleanText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) {
+    if (!silent) {
+      showToast(currentLang === "zh" ? "⚠️ 所选 CSV 表格为空或未包含数据行。" : "⚠️ The selected CSV file is empty or does not contain data rows.");
+    }
+    return { importedCount: 0, newItemsCreated: 0 };
+  }
+
+  const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+  const colCategory = headers.findIndex((h) => h.includes("cat"));
+  const colName = headers.findIndex((h) => h.includes("name") || h.includes("item"));
+  const colBrand = headers.findIndex((h) => h.includes("brand"));
+  const colDesc = headers.findIndex((h) => h.includes("desc"));
+  const colWeight = headers.findIndex((h) => h.includes("weight") || h.includes("wt"));
+  const colUnit = headers.findIndex((h) => h.includes("unit"));
+  const colQty = headers.findIndex((h) => h === "qty" || h === "quantity");
+  const colPackQty = headers.findIndex((h) => h.includes("packqty"));
+  const colWorn = headers.findIndex((h) => h.includes("worn"));
+  const colConsum = headers.findIndex((h) => h.includes("consum"));
+  const colPrice = headers.findIndex((h) => h.includes("price") || h.includes("cost"));
+  const colStatus = headers.findIndex((h) => h.includes("status"));
+  const colProvenance = headers.findIndex((h) => h.includes("provenance") || h.includes("source"));
+  const colId = headers.findIndex((h) => h === "id");
+
+  const trail = getActiveTrail();
+  if (trail) {
+    trail.pack = trail.pack || {};
+    trail.worn = trail.worn || {};
+    trail.shared = trail.shared || {};
+  }
+
+  let importedCount = 0;
+  let newItemsCreated = 0;
+
+  for (let i = 1; i < lines.length; i++) {
+    const row = parseCsvLine(lines[i]);
+    if (!row || row.length === 0 || !row.some((cell) => cell.length > 0)) continue;
+
+    const rawName = colName >= 0 && row[colName] ? row[colName].trim() : "";
+    if (!rawName) continue;
+
+    const rawId = colId >= 0 && row[colId] ? row[colId].trim() : "";
+    const rawCat = colCategory >= 0 && row[colCategory] ? row[colCategory].trim() : "";
+    const rawBrand = colBrand >= 0 && row[colBrand] ? row[colBrand].trim() : "";
+    const rawDesc = colDesc >= 0 && row[colDesc] ? row[colDesc].trim() : "";
+    const rawWeight = colWeight >= 0 && row[colWeight] ? parseFloat(row[colWeight].replace(/[^0-9.]/g, "")) : NaN;
+    const rawUnit = colUnit >= 0 && row[colUnit] ? row[colUnit].trim().toLowerCase() : (currentUnit === "imperial" ? "oz" : "g");
+    const rawQty = colQty >= 0 && row[colQty] ? parseInt(row[colQty], 10) : 1;
+    const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
+    const hasPackQtyCol = colPackQty >= 0;
+    const rawPackQty = hasPackQtyCol && row[colPackQty] ? parseInt(row[colPackQty], 10) : (hasPackQtyCol ? 0 : qty);
+    const packQty = Number.isFinite(rawPackQty) && rawPackQty > 0 ? rawPackQty : 0;
+    const rawWorn = colWorn >= 0 && row[colWorn] ? row[colWorn].trim().toLowerCase() : "";
+    const isWorn = rawWorn === "1" || rawWorn === "true" || rawWorn === "yes" || rawWorn === "worn";
+    const rawConsum = colConsum >= 0 && row[colConsum] ? row[colConsum].trim().toLowerCase() : "";
+    const isConsum = rawConsum === "1" || rawConsum === "true" || rawConsum === "yes" || rawConsum === "consumable";
+    const rawPrice = colPrice >= 0 && row[colPrice] ? parseFloat(row[colPrice].replace(/[^0-9.]/g, "")) : null;
+    const rawStatus = colStatus >= 0 && row[colStatus] ? row[colStatus].trim() : "Owned";
+    const rawProvenance = colProvenance >= 0 && row[colProvenance] ? row[colProvenance].trim() : "";
+
+    // Convert weight to grams
+    let weightG = null;
+    if (Number.isFinite(rawWeight)) {
+      if (rawUnit === "oz" || rawUnit === "ounce" || rawUnit === "ounces") {
+        weightG = Math.round(rawWeight * 28.349523);
+      } else if (rawUnit === "lb" || rawUnit === "lbs" || rawUnit === "pound" || rawUnit === "pounds") {
+        weightG = Math.round(rawWeight * 453.59237);
+      } else if (rawUnit === "kg") {
+        weightG = Math.round(rawWeight * 1000);
+      } else {
+        weightG = Math.round(rawWeight);
+      }
+    }
+
+    // Map Category to one of our standard 6 categories
+    let matchedCat = categories.find((c) => c.name.toLowerCase() === rawCat.toLowerCase());
+    if (!matchedCat) {
+      const lower = rawCat.toLowerCase();
+      if (lower.includes("sleep") || lower.includes("shelter") || lower.includes("tent") || lower.includes("bag")) {
+        matchedCat = categories[0];
+      } else if (lower.includes("pack") || lower.includes("pole") || lower.includes("light") || lower.includes("essential")) {
+        matchedCat = categories[1];
+      } else if (lower.includes("cook") || lower.includes("stove") || lower.includes("water") || lower.includes("hydration")) {
+        matchedCat = categories[2];
+      } else if (lower.includes("food") || lower.includes("meal") || lower.includes("snack") || isConsum) {
+        matchedCat = categories[3];
+      } else if (lower.includes("cloth") || lower.includes("wear") || lower.includes("shoe") || lower.includes("boot") || lower.includes("layer")) {
+        matchedCat = categories[4];
+      } else {
+        matchedCat = categories[5];
+      }
+    }
+
+    // Check if item already exists in inventory, or enrich from defaultInventory
+    let existingItem = gear.find((g) => (rawId && g.id === rawId) || (g.name || "").toLowerCase() === rawName.toLowerCase());
+    if (!existingItem) {
+      const baselineMatch = defaultInventory.find((d) => (rawId && d.id === rawId) || (d.name || "").toLowerCase() === rawName.toLowerCase());
+      if (baselineMatch) {
+        existingItem = {
+          ...JSON.parse(JSON.stringify(baselineMatch)),
+          unitWeightG: weightG !== null ? weightG : baselineMatch.unitWeightG,
+          unitPriceAud: Number.isFinite(rawPrice) ? rawPrice : baselineMatch.unitPriceAud,
+          quantity: qty,
+          status: rawStatus || baselineMatch.status,
+          statusKey: normalizeStatus(rawStatus || baselineMatch.status),
+        };
+      } else {
+        const newId = rawId || `imported-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        existingItem = {
+          id: newId,
+          name: rawName,
+          brand: rawBrand || rawDesc.split("·")[0]?.trim() || (currentLang === "zh" ? "导入装备" : "Imported Gear"),
+          category: matchedCat.name,
+          itemType: isConsum ? "trail meal" : "gear item",
+          unitWeightG: weightG,
+          unitPriceAud: Number.isFinite(rawPrice) ? rawPrice : null,
+          quantity: qty,
+          status: rawStatus || "Owned",
+          statusKey: normalizeStatus(rawStatus || "Owned"),
+          provenance: rawProvenance || "Imported from CSV",
+          summary: rawDesc || `Imported from CSV`,
+          notes: "Imported from CSV baseline.",
+          custom: true,
+        };
+      }
+      gear.push(existingItem);
+      newItemsCreated++;
+    }
+
+    if (trail && packQty > 0) {
+      trail.pack[existingItem.id] = (trail.pack[existingItem.id] || 0) + packQty;
+      if (isWorn) {
+        trail.worn[existingItem.id] = true;
+      }
+    }
+
+    importedCount++;
+  }
+
+  saveInventory();
+  saveTrails();
+  render();
+  updateInventoryStats();
+  updateUserProfileUI();
+  if (!silent) {
+    showToast(currentLang === "zh"
+      ? `📥 成功从 CSV 导入 <strong>${importedCount} 件装备</strong>（新增 ${newItemsCreated} 件）！`
+      : `📥 Successfully imported <strong>${importedCount} item(s)</strong> (${newItemsCreated} new) from CSV!`);
+  }
+  return { importedCount, newItemsCreated };
+}
+
 function importLighterPackCsv(file) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = (e) => {
     try {
-      const text = e.target.result;
-      const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-      if (lines.length < 2) {
-        showToast(currentLang === "zh" ? "⚠️ 所选 CSV 表格为空或未包含数据行。" : "⚠️ The selected CSV file is empty or does not contain data rows.");
-        return;
-      }
-
-      const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
-      const colCategory = headers.findIndex((h) => h.includes("cat"));
-      const colName = headers.findIndex((h) => h.includes("name") || h.includes("item"));
-      const colDesc = headers.findIndex((h) => h.includes("desc"));
-      const colWeight = headers.findIndex((h) => h.includes("weight") || h.includes("wt"));
-      const colUnit = headers.findIndex((h) => h.includes("unit"));
-      const colQty = headers.findIndex((h) => h.includes("qty") || h.includes("quant"));
-      const colWorn = headers.findIndex((h) => h.includes("worn"));
-      const colConsum = headers.findIndex((h) => h.includes("consum"));
-      const colPrice = headers.findIndex((h) => h.includes("price") || h.includes("cost"));
-
-      const trail = getActiveTrail();
-      if (!trail) return;
-      trail.pack = trail.pack || {};
-      trail.worn = trail.worn || {};
-      trail.shared = trail.shared || {};
-
-      let importedCount = 0;
-      let newItemsCreated = 0;
-
-      for (let i = 1; i < lines.length; i++) {
-        const row = parseCsvLine(lines[i]);
-        if (!row || row.length === 0 || !row.some((cell) => cell.length > 0)) continue;
-
-        const rawName = colName >= 0 && row[colName] ? row[colName].trim() : "";
-        if (!rawName) continue;
-
-        const rawCat = colCategory >= 0 && row[colCategory] ? row[colCategory].trim() : "";
-        const rawDesc = colDesc >= 0 && row[colDesc] ? row[colDesc].trim() : "";
-        const rawWeight = colWeight >= 0 && row[colWeight] ? parseFloat(row[colWeight].replace(/[^0-9.]/g, "")) : NaN;
-        const rawUnit = colUnit >= 0 && row[colUnit] ? row[colUnit].trim().toLowerCase() : (currentUnit === "imperial" ? "oz" : "g");
-        const rawQty = colQty >= 0 && row[colQty] ? parseInt(row[colQty], 10) : 1;
-        const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
-        const rawWorn = colWorn >= 0 && row[colWorn] ? row[colWorn].trim().toLowerCase() : "";
-        const isWorn = rawWorn === "1" || rawWorn === "true" || rawWorn === "yes" || rawWorn === "worn";
-        const rawConsum = colConsum >= 0 && row[colConsum] ? row[colConsum].trim().toLowerCase() : "";
-        const isConsum = rawConsum === "1" || rawConsum === "true" || rawConsum === "yes" || rawConsum === "consumable";
-        const rawPrice = colPrice >= 0 && row[colPrice] ? parseFloat(row[colPrice].replace(/[^0-9.]/g, "")) : null;
-
-        // Convert weight to grams
-        let weightG = null;
-        if (Number.isFinite(rawWeight)) {
-          if (rawUnit === "oz" || rawUnit === "ounce" || rawUnit === "ounces") {
-            weightG = Math.round(rawWeight * 28.349523);
-          } else if (rawUnit === "lb" || rawUnit === "lbs" || rawUnit === "pound" || rawUnit === "pounds") {
-            weightG = Math.round(rawWeight * 453.59237);
-          } else if (rawUnit === "kg") {
-            weightG = Math.round(rawWeight * 1000);
-          } else {
-            weightG = Math.round(rawWeight);
-          }
-        }
-
-        // Map Category to one of our standard 6 categories
-        let matchedCat = categories.find((c) => c.name.toLowerCase() === rawCat.toLowerCase());
-        if (!matchedCat) {
-          const lower = rawCat.toLowerCase();
-          if (lower.includes("sleep") || lower.includes("shelter") || lower.includes("tent") || lower.includes("bag")) {
-            matchedCat = categories[0];
-          } else if (lower.includes("pack") || lower.includes("pole") || lower.includes("light") || lower.includes("essential")) {
-            matchedCat = categories[1];
-          } else if (lower.includes("cook") || lower.includes("stove") || lower.includes("water") || lower.includes("hydration")) {
-            matchedCat = categories[2];
-          } else if (lower.includes("food") || lower.includes("meal") || lower.includes("snack") || isConsum) {
-            matchedCat = categories[3];
-          } else if (lower.includes("cloth") || lower.includes("wear") || lower.includes("shoe") || lower.includes("boot") || lower.includes("layer")) {
-            matchedCat = categories[4];
-          } else {
-            matchedCat = categories[5];
-          }
-        }
-
-        // Check if item already exists in inventory
-        let existingItem = gear.find((g) => (g.name || "").toLowerCase() === rawName.toLowerCase());
-        if (!existingItem) {
-          const newId = `imported-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-          existingItem = {
-            id: newId,
-            name: rawName,
-            brand: rawDesc.split("·")[0]?.trim() || (currentLang === "zh" ? "导入装备" : "Imported Gear"),
-            category: matchedCat.name,
-            itemType: isConsum ? "trail meal" : "gear item",
-            unitWeightG: weightG,
-            unitPriceAud: Number.isFinite(rawPrice) ? rawPrice : null,
-            status: "使用中",
-            statusKey: "in_use",
-            summary: rawDesc || `Imported from LighterPack CSV into ${trail.name}`,
-            notes: "Imported from LighterPack CSV file.",
-            custom: true,
-          };
-          gear.push(existingItem);
-          newItemsCreated++;
-        }
-
-        // Add to active trail pack
-        trail.pack[existingItem.id] = (trail.pack[existingItem.id] || 0) + qty;
-        if (isWorn) {
-          trail.worn[existingItem.id] = true;
-        }
-
-        importedCount++;
-      }
-
-      saveInventory();
-      saveTrails();
-      render();
-      showToast(currentLang === "zh"
-        ? `📥 成功从 LighterPack CSV 导入 <strong>${importedCount} 件装备</strong>（其中 ${newItemsCreated} 件为新自建）至 <strong>${escapeHtml(trail.name)}</strong>！`
-        : `📥 Successfully imported <strong>${importedCount} item(s)</strong> (${newItemsCreated} new to inventory) from LighterPack CSV into <strong>${escapeHtml(trail.name)}</strong>!`);
+      parseAndImportCsvText(e.target.result);
     } catch (err) {
       console.error("Failed to parse LighterPack CSV", err);
-      showToast(currentLang === "zh" ? "⚠️ 无法解析该 CSV 文件，请确保为有效的 LighterPack CSV 格式。" : "⚠️ Could not parse CSV file. Please make sure it is a valid LighterPack CSV format.");
+      showToast(currentLang === "zh" ? "⚠️ 无法解析该 CSV 文件，请确保为有效的 CSV 格式。" : "⚠️ Could not parse CSV file. Please make sure it is a valid CSV format.");
     }
   };
   reader.readAsText(file);
+}
+
+function exportPersonalBaselineCsv() {
+  const trail = getActiveTrail();
+  const headers = ["Category", "Item Name", "Brand", "Description", "Weight", "Unit", "Quantity", "Pack Qty", "Worn", "Consumable", "Price", "Status", "Provenance", "ID"];
+  const rows = [headers];
+  const csvEscape = (v) => {
+    if (v === null || v === undefined) return "";
+    const s = String(v);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+
+  for (const item of gear) {
+    const isConsum = isConsumable(item) ? 1 : 0;
+    const packQty = trail?.pack?.[item.id] || 0;
+    const isWorn = trail?.worn?.[item.id] ? 1 : 0;
+    const price = Number.isFinite(item.unitPriceAud) ? item.unitPriceAud : (Number.isFinite(item.unitPriceCny) ? item.unitPriceCny : "");
+    rows.push([
+      item.category || "Personal Items",
+      item.name || "",
+      item.brand || "",
+      item.summary || item.notes || "",
+      Number.isFinite(item.unitWeightG) ? item.unitWeightG : "",
+      "g",
+      Number.isFinite(item.quantity) ? item.quantity : 1,
+      packQty,
+      isWorn,
+      isConsum,
+      price,
+      item.status || "Owned",
+      item.provenance || "",
+      item.id || "",
+    ]);
+  }
+
+  const csvString = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\n") + "\n";
+  const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `my-owned-gear-baseline-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(currentLang === "zh"
+    ? `📊 已导出个人 CSV Baseline（共 <strong>${gear.length} 件装备</strong>），可直接用于表格查看或后续导入。`
+    : `📊 Exported Personal CSV Baseline (<strong>${gear.length} items</strong>).`);
+}
+
+async function loadPersonalCsvBaseline({ silent = false } = {}) {
+  try {
+    const res = await fetch("./my-owned-gear-baseline.csv", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const csvText = await res.text();
+    const result = parseAndImportCsvText(csvText, { silent });
+    return result;
+  } catch (err) {
+    console.error("Failed to load personal CSV baseline", err);
+    if (!silent) {
+      showToast(currentLang === "zh" ? "⚠️ 个人 CSV Baseline 载入失败。" : "⚠️ Failed to load personal CSV baseline.");
+    }
+    return { importedCount: 0, newItemsCreated: 0 };
+  }
 }
 
 // =============================================================================
@@ -4382,8 +4495,12 @@ async function init() {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("Invalid gear data");
     defaultInventory = data.map((item) => ({ ...item, statusKey: normalizeStatus(item.status) }));
+    const hasExistingV8Inventory = localStorage.getItem(INVENTORY_STORAGE_KEY) !== null;
     loadInventory(defaultInventory);
     loadTrails();
+    if (!hasExistingV8Inventory && gear.length === 0) {
+      await loadPersonalCsvBaseline({ silent: true });
+    }
     initGearEntryModes();
     initScraper();
     initCatalogSearch();
@@ -5306,6 +5423,18 @@ elements.btnMenuExportBackup?.addEventListener("click", () => {
   exportFullBackupJson();
 });
 
+// Export Personal CSV Baseline
+elements.btnMenuExportCsvBaseline?.addEventListener("click", () => {
+  if (elements.userProfileDropdown) elements.userProfileDropdown.hidden = true;
+  exportPersonalBaselineCsv();
+});
+
+// Load Personal CSV Baseline (75 owned items)
+elements.btnMenuLoadPersonalCsv?.addEventListener("click", () => {
+  if (elements.userProfileDropdown) elements.userProfileDropdown.hidden = true;
+  loadPersonalCsvBaseline();
+});
+
 // Import Full Backup or CSV
 elements.btnMenuImportBackup?.addEventListener("click", () => {
   if (elements.userProfileDropdown) elements.userProfileDropdown.hidden = true;
@@ -5468,6 +5597,8 @@ elements.formGearImage?.addEventListener("input", (e) => {
 
 window.exportLighterPackCsv = exportLighterPackCsv;
 window.importLighterPackCsv = importLighterPackCsv;
+window.exportPersonalBaselineCsv = exportPersonalBaselineCsv;
+window.loadPersonalCsvBaseline = loadPersonalCsvBaseline;
 window.exportFullBackupJson = exportFullBackupJson;
 window.importBackupOrCsvFile = importBackupOrCsvFile;
 window.getUserProfile = getUserProfile;

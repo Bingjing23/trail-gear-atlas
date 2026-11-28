@@ -17,6 +17,7 @@ const MIME_TYPES = {
   ".js": "application/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".csv": "text/csv; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
@@ -175,24 +176,42 @@ try {
   recordTest("Page initialized and core exports ready", initialized);
 
   // -------------------------------------------------------------
-  // TEST 0.1: Clean Slate Empty Initial State Verification
+  // TEST 0.1: Personal Owned CSV Baseline Import & Blank-Slate Roundtrip
   // -------------------------------------------------------------
-  console.log("\n--- TEST 0.1: Clean Slate Empty Initial State Verification ---");
-  const cleanGearCount = await evalInPage("window.gear.length");
-  const cleanBaseWeight = await evalInPage("window.calculatePackMetrics(window.getActiveTrail()).baseWeightG");
-  const cleanTotalWeight = await evalInPage("window.calculatePackMetrics(window.getActiveTrail()).totalPackWeightG");
-  const emptyCardVisible = await evalInPage("Boolean(document.querySelector('#empty-state:not([hidden]) .empty-state-card'))");
-  const initialStatusCount = await evalInPage("document.querySelector('#hero-stat-items')?.textContent.trim()");
-
+  console.log("\n--- TEST 0.1: Personal Owned CSV Baseline Import & Blank-Slate Roundtrip ---");
+  const baselineCheck = await evalInPage(`
+    (() => {
+      const items = window.gear || [];
+      const hasWishlistLeak = items.some(g => g.status === "想买" || g.id === "custom-sample-photo-01");
+      const hasPhotos = items.some(g => g.imagePath && (g.imagePath.startsWith("./images/") || g.imagePath.startsWith("images/")));
+      const heroItems = document.querySelector("#hero-stat-items")?.textContent.trim();
+      return { count: items.length, hasWishlistLeak, hasPhotos, heroItems };
+    })()
+  `);
   recordTest(
-    "New visitor opens to clean empty initial state (0 items, 0g base weight, clean slate card visible)",
-    Boolean(cleanGearCount === 0 && cleanBaseWeight === 0 && cleanTotalWeight === 0 && emptyCardVisible && initialStatusCount === "0"),
-    `Items: ${cleanGearCount}, BaseWeight: ${cleanBaseWeight}g, EmptyCard: ${emptyCardVisible}, HeroItems: ${initialStatusCount}`
+    "Personal CSV baseline (75 owned items) auto-imports with photos & zero wishlist/sample leakage",
+    Boolean(baselineCheck.count === 75 && !baselineCheck.hasWishlistLeak && baselineCheck.hasPhotos && baselineCheck.heroItems === "75"),
+    `Items: ${baselineCheck.count}, HeroItems: ${baselineCheck.heroItems}, Photos: ${baselineCheck.hasPhotos}, Leak: ${baselineCheck.hasWishlistLeak}`
   );
 
+  // Test Start Blank -> Empty Card -> Reload Personal CSV Baseline
+  await evalInPage(`
+    document.querySelector("#btn-user-profile")?.click();
+    document.querySelector("#btn-menu-start-blank")?.click();
+  `);
+  await new Promise((r) => setTimeout(r, 300));
+  const emptyCardVisible = await evalInPage("Boolean(window.gear.length === 0 && document.querySelector('#empty-state:not([hidden]) .empty-state-card'))");
   const emptyStateScreenshot = await send("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync(path.join(ARTIFACT_DIR, "empty-state-clean-slate-preview.png"), Buffer.from(emptyStateScreenshot.data, "base64"));
-  console.log(`[Screenshot] Saved Clean Slate Empty State preview to ${path.join(ARTIFACT_DIR, "empty-state-clean-slate-preview.png")}`);
+
+  await evalInPage(`document.querySelector("#btn-empty-load-personal-csv")?.click()`);
+  await new Promise((r) => setTimeout(r, 500));
+  const restoredBaselineCount = await evalInPage("window.gear.length");
+  recordTest(
+    "Blank slate shows Apple empty-state card & 'Load Personal CSV Baseline' restores all 75 owned items",
+    Boolean(emptyCardVisible && restoredBaselineCount === 75),
+    `EmptyCard: ${emptyCardVisible}, Restored: ${restoredBaselineCount}`
+  );
 
   // -------------------------------------------------------------
   // TEST 0: Non-blocking First Visit & User Onboarding
@@ -846,7 +865,7 @@ try {
 
       // 2. Clear to blank slate
       window.gear = [];
-      localStorage.setItem("trail_gear_atlas_inventory_v6", JSON.stringify([]));
+      localStorage.setItem("trail_gear_atlas_inventory_v8", JSON.stringify([]));
       window.render();
       const blankCount = window.gear.length;
 
