@@ -1183,22 +1183,25 @@ try {
         "Personal Items,Custom Camera Rig,Sony,Camera,650,g,1,1,0,0,3500,Owned,Custom,test-explicit-img-1,https://example.com/sony-a7m4.jpg"
       ].join("\\n");
       window.parseAndImportCsvText(explicitCsv, { silent: true });
+      window.parseAndImportCsvText(explicitCsv, { silent: true });
       const explicitItem = window.gear.find((g) => g.id === "test-explicit-img-1");
       explicitImgPreserved = Boolean(explicitItem && explicitItem.imagePath === "https://example.com/sony-a7m4.jpg");
+      const packQtyAfterDoubleImport = window.getActiveTrail()?.pack?.["test-explicit-img-1"] || 0;
 
       return {
         hasImageHeader,
         catalogImgResolved,
         explicitImgPreserved,
+        packQtyAfterDoubleImport,
         catName: catWithImg?.name || "none"
       };
     })()
   `);
 
   recordTest(
-    "CSV export includes Image column & import auto-resolves catalog images and preserves explicit Image URLs",
-    Boolean(csvImageTest.hasImageHeader && csvImageTest.catalogImgResolved && csvImageTest.explicitImgPreserved),
-    `Header: ${csvImageTest.hasImageHeader}, CatalogResolved (${csvImageTest.catName}): ${csvImageTest.catalogImgResolved}, ExplicitPreserved: ${csvImageTest.explicitImgPreserved}`
+    "CSV export includes Image column, import auto-resolves catalog images, preserves explicit URLs & does NOT accumulate pack qty",
+    Boolean(csvImageTest.hasImageHeader && csvImageTest.catalogImgResolved && csvImageTest.explicitImgPreserved && csvImageTest.packQtyAfterDoubleImport === 1),
+    `Header: ${csvImageTest.hasImageHeader}, CatalogResolved (${csvImageTest.catName}): ${csvImageTest.catalogImgResolved}, ExplicitPreserved: ${csvImageTest.explicitImgPreserved}, PackQtyAfter2xImport: ${csvImageTest.packQtyAfterDoubleImport}`
   );
 
 } catch (err) {

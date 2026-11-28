@@ -3411,8 +3411,13 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
 
   const trail = getActiveTrail();
   if (trail) {
-    trail.pack = trail.pack || {};
-    trail.worn = trail.worn || {};
+    if (replaceInventory) {
+      trail.pack = {};
+      trail.worn = {};
+    } else {
+      trail.pack = trail.pack || {};
+      trail.worn = trail.worn || {};
+    }
     trail.shared = trail.shared || {};
   }
 
@@ -3528,10 +3533,17 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
       }
     }
 
-    if (trail && packQty > 0) {
-      trail.pack[existingItem.id] = (trail.pack[existingItem.id] || 0) + packQty;
-      if (isWorn) {
-        trail.worn[existingItem.id] = true;
+    if (trail) {
+      if (packQty > 0) {
+        trail.pack[existingItem.id] = hasPackQtyCol ? packQty : ((trail.pack[existingItem.id] || 0) + packQty);
+        if (isWorn) {
+          trail.worn[existingItem.id] = true;
+        } else if (hasPackQtyCol) {
+          delete trail.worn[existingItem.id];
+        }
+      } else if (hasPackQtyCol) {
+        delete trail.pack[existingItem.id];
+        delete trail.worn[existingItem.id];
       }
     }
 
