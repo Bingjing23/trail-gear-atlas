@@ -2290,10 +2290,6 @@ function openProductModal(item) {
               <span class="modal-meta-k">${t("modalProduct.metaType")}</span>
               <strong class="modal-meta-v">${escapeHtml(getItemTypeDisplayName(item.itemType))}</strong>
             </div>
-            <div class="modal-meta-box">
-              <span class="modal-meta-k">${currentLang === "zh" ? "制造品牌" : "Brand"}</span>
-              <strong class="modal-meta-v">${escapeHtml(item.brand || (currentLang === "zh" ? "未记录品牌" : "Brand not recorded"))}</strong>
-            </div>
           </div>
 
           <div class="modal-pack-card" id="modal-pack-control-box">
