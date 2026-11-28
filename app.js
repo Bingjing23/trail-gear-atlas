@@ -2305,15 +2305,6 @@ function openProductModal(item) {
               ${renderModalPackControls(item, activeTrail)}
             </div>
           </div>
-
-          <div class="modal-item-manage-bar">
-            <button class="btn-manage-edit" data-edit-id="${escapeHtml(item.id)}" type="button" title="${currentLang === "zh" ? "编辑装备名称、重量、价格与规格" : "Edit gear name, weight, price, and specs"}">
-              <span class="manage-btn-icon">✏️</span> ${t("modalProduct.btnEdit")}
-            </button>
-            <button class="btn-manage-delete" data-delete-id="${escapeHtml(item.id)}" type="button" title="${currentLang === "zh" ? "从装备库中删除该物品" : "Remove this item from your inventory"}">
-              <span class="manage-btn-icon">🗑️</span> ${t("modalProduct.btnDelete")}
-            </button>
-          </div>
         </div>
 
         <div class="product-modal-main">
@@ -2323,6 +2314,15 @@ function openProductModal(item) {
           ${featuresMarkup}
           ${notesMarkup}
         </div>
+      </div>
+
+      <div class="modal-item-manage-bar">
+        <button class="btn-manage-edit" data-edit-id="${escapeHtml(item.id)}" type="button" title="${currentLang === "zh" ? "编辑装备名称、重量、价格与规格" : "Edit gear name, weight, price, and specs"}">
+          <span class="manage-btn-icon">✏️</span> ${t("modalProduct.btnEdit")}
+        </button>
+        <button class="btn-manage-delete" data-delete-id="${escapeHtml(item.id)}" type="button" title="${currentLang === "zh" ? "从装备库中删除该物品" : "Remove this item from your inventory"}">
+          <span class="manage-btn-icon">🗑️</span> ${t("modalProduct.btnDelete")}
+        </button>
       </div>
     </div>
   `;
