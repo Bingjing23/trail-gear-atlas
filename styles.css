@@ -5176,3 +5176,215 @@ body {
   color: #991b1b;
   border-color: #fecaca;
 }
+
+/* ==========================================================================
+   Artistic Alpine Minimalism & Tactile Micro-Interactions
+   ========================================================================== */
+
+/* 1. Subtle Topographic Contour Texture on Hero & Planner */
+.app-compact-hero,
+.trail-planner-section {
+  position: relative;
+}
+
+.app-compact-hero::before,
+.trail-planner-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260' fill='none' stroke='%2317342e' stroke-width='1'%3E%3Cpath d='M-20 40 C60 10, 140 85, 220 45 C300 5, 360 65, 440 30'/%3E%3Cpath d='M-20 85 C75 45, 130 120, 235 80 C320 48, 370 110, 440 75'/%3E%3Cpath d='M-20 135 C85 95, 150 165, 245 125 C330 92, 375 150, 440 120'/%3E%3Cpath d='M-20 185 C95 145, 160 215, 255 175 C340 142, 385 195, 440 165'/%3E%3Cpath d='M-20 235 C105 195, 170 255, 265 220 C345 190, 395 235, 440 210'/%3E%3C/svg%3E");
+  background-size: 420px 260px;
+}
+
+/* 2. Calm Card Hover & Progressive Disclosure */
+.gear-card .product-image {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gear-card:hover .product-image {
+  transform: scale(1.03);
+}
+.card-compare-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 52, 46, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  color: #5b6d5e;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.18s ease;
+  padding: 0;
+}
+.gear-card:hover .card-compare-btn,
+.card-compare-btn.is-active {
+  opacity: 1;
+}
+.card-compare-btn:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+  transform: scale(1.08);
+}
+.card-compare-btn.is-active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+
+/* 3. Pack-In Pulse Animation */
+@keyframes packPillBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); box-shadow: 0 0 0 4px rgba(35, 93, 57, 0.22); }
+  100% { transform: scale(1); }
+}
+.header-action.is-pulsing {
+  animation: packPillBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 4. Live Pack Weight Spectrum Bar */
+.pack-spectrum-wrap {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--apple-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--apple-shadow-sm);
+}
+.pack-spectrum-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.pack-spectrum-title {
+  font-weight: 600;
+  color: var(--apple-ink);
+}
+.pack-spectrum-hover {
+  color: var(--apple-secondary);
+  font-weight: 500;
+}
+.pack-spectrum-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #eaeef2;
+  gap: 2px;
+}
+.pack-spectrum-seg {
+  height: 100%;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+  cursor: pointer;
+}
+.pack-spectrum-seg:hover {
+  opacity: 0.82;
+}
+
+/* 5. Floating Side-by-Side Gear Compare Dock */
+.gear-compare-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 950;
+  width: min(94vw, 760px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(23, 52, 46, 0.14);
+  border-radius: 18px;
+  padding: 12px 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.gear-compare-bar[hidden] {
+  display: none !important;
+}
+.compare-items-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.compare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f7f5;
+  border: 1px solid #dbe4dd;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  max-width: 240px;
+}
+.compare-chip strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--apple-ink);
+}
+.compare-chip span {
+  color: var(--apple-secondary);
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.compare-chip button {
+  background: none;
+  border: none;
+  color: #8b9a8e;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 12px;
+}
+.compare-delta-pill {
+  background: #eaf5ec;
+  color: #1e5130;
+  border: 1px solid #c2dec8;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.compare-clear-btn {
+  background: #f3f4f6;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--apple-secondary);
+  cursor: pointer;
+}
+.compare-clear-btn:hover {
+  background: #e5e7eb;
+  color: var(--apple-ink);
+}
+
+/* 6. Trail Elevation Silhouette on Trail Cards */
+.trail-card {
+  position: relative;
+  overflow: hidden;
+}
+.trail-silhouette-svg {
+  width: 100%;
+  height: 36px;
+  margin: 4px 0 8px;
+  display: block;
+  opacity: 0.72;
+}
