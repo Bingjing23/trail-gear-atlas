@@ -6622,5 +6622,93 @@
     "retailers": [
       "Digital Camera Retailers (AU)"
     ]
+  },
+  {
+    "id": "cat-pp-bpl-ulg-nemo-eclipse-all-season-rw",
+    "brand": "NEMO Equipment",
+    "name": "NEMO Eclipse All-Season Insulated Sleeping Pad (Regular Wide / RW)",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "unitWeightG": 560,
+    "unitPriceAud": 299.95,
+    "retailers": [
+      "Paddy Pallin",
+      "Backpacking Light",
+      "Ultralight Gear"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "NEMO's plush 10.2 cm (4 in) contoured all-season sleeping pad in Regular Wide (183 x 64 cm). Dual-layer suspended Thermal Mirror™ film achieves an ASTM R-6.2 rating at 560g minimum weight (650g packed).",
+    "specs": {
+      "Size": "Regular Wide (RW)",
+      "R-Value": "6.2 (ASTM F3340)",
+      "Minimum Weight": "560 g",
+      "Packed Weight": "650 g",
+      "Dimensions": "183 x 64 cm",
+      "Thickness": "10.2 cm (4.0 in)",
+      "Insulation": "Dual-layer suspended Thermal Mirror™ film",
+      "Retailer Source": "Paddy Pallin / Backpacking Light / Ultralight Gear AU"
+    },
+    "features": [
+      "R-6.2 four-season insulation with silent dual-layer Thermal Mirror™ film",
+      "Extra-plush 10.2 cm (4 in) loft with contoured cradling baffles",
+      "Wide 64 cm RW footprint prevents elbows from slipping off",
+      "Includes Vortex™ pump sack and Laylow™ micro-adjustable valve"
+    ]
+  },
+  {
+    "id": "cat-pp-bpl-nemo-tensor-all-season-rw",
+    "brand": "NEMO Equipment",
+    "name": "NEMO Tensor All-Season Ultralight Insulated Pad (Regular Wide / RW)",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "unitWeightG": 530,
+    "unitPriceAud": 379.95,
+    "retailers": [
+      "Paddy Pallin",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "Ultralight 4-season NEMO Tensor All-Season in Regular Wide (183 x 64 cm) with R-5.4 Thermal Mirror™ insulation and 20D/40D nylon construction.",
+    "specs": {
+      "Size": "Regular Wide (RW)",
+      "R-Value": "5.4 (ASTM F3340)",
+      "Minimum Weight": "530 g",
+      "Packed Weight": "620 g",
+      "Dimensions": "183 x 64 cm",
+      "Thickness": "8.9 cm (3.5 in)",
+      "Retailer Source": "Paddy Pallin / Backpacking Light"
+    },
+    "features": [
+      "Quiet Spaceframe™ baffles with zero crinkling noise",
+      "20D top / 40D bottom bluesign® nylon for puncture durability",
+      "Includes Vortex™ pump sack"
+    ]
+  },
+  {
+    "id": "cat-pp-bpl-nemo-tensor-extreme-rw",
+    "brand": "NEMO Equipment",
+    "name": "NEMO Tensor Extreme Conditions Insulated Pad (Regular Wide / RW)",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "unitWeightG": 625,
+    "unitPriceAud": 419.95,
+    "retailers": [
+      "Paddy Pallin",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "Expedition-grade R-8.5 ultralight winter sleeping pad in Regular Wide (183 x 64 cm) with four suspended layers of Thermal Mirror™ film.",
+    "specs": {
+      "Size": "Regular Wide (RW)",
+      "R-Value": "8.5 (ASTM F3340)",
+      "Minimum Weight": "625 g",
+      "Dimensions": "183 x 64 cm",
+      "Thickness": "8.9 cm (3.5 in)",
+      "Retailer Source": "Paddy Pallin / Backpacking Light"
+    },
+    "features": [
+      "Class-leading R-8.5 warmth-to-weight ratio for snow & alpine winter",
+      "4 layers of suspended Thermal Mirror™ film"
+    ]
   }
 ]
