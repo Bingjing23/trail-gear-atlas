@@ -2097,6 +2097,18 @@ function renderRValueCallout(item) {
   `;
 }
 
+let modalPackTrailId = null;
+
+function renderModalTrailPills(item) {
+  return trails.map((tr) => {
+    const qty = tr.pack?.[item.id] || 0;
+    const isSel = tr.id === (modalPackTrailId || activeTrailId);
+    const cls = `modal-trail-pill${qty > 0 ? " is-packed" : ""}${isSel ? " is-selected" : ""}`;
+    const badge = qty > 0 ? `✓ ${escapeHtml(tr.name)} · ${qty}` : escapeHtml(tr.name);
+    return `<button type="button" class="${cls}" data-modal-trail-id="${escapeHtml(tr.id)}">${badge}</button>`;
+  }).join("");
+}
+
 function renderModalPackControls(item, trail) {
   if (!trail) return `<p class="modal-no-trail">${currentLang === "zh" ? "尚未选择活动路线。" : "No active expedition selected."}</p>`;
   const packedQty = trail.pack?.[item.id] || 0;
@@ -2112,39 +2124,44 @@ function renderModalPackControls(item, trail) {
           <span class="modal-packed-weight">${currentLang === "zh" ? `小计 ${formatWeight(lineWeight)}` : `${formatWeight(lineWeight)} total`}</span>
         </div>
         <div class="modal-stepper-wrap">
-          <button class="btn-modal-minus" data-id="${escapeHtml(item.id)}" type="button" aria-label="${currentLang === "zh" ? "减少打包数量" : "Decrease quantity"}" title="${currentLang === "zh" ? "减少打包数量" : "Decrease packed quantity"}">−</button>
+          <button class="btn-modal-minus" data-id="${escapeHtml(item.id)}" data-trail-id="${escapeHtml(trail.id)}" type="button" aria-label="${currentLang === "zh" ? "减少打包数量" : "Decrease quantity"}" title="${currentLang === "zh" ? "减少打包数量" : "Decrease packed quantity"}">−</button>
           <div class="modal-stepper-center">
-            <input type="number" class="modal-qty-input" data-id="${escapeHtml(item.id)}" value="${packedQty}" min="1" max="99" aria-label="${currentLang === "zh" ? "打包数量" : "Packed quantity"} for ${escapeHtml(item.name || item.itemType)}" />
+            <input type="number" class="modal-qty-input" data-id="${escapeHtml(item.id)}" data-trail-id="${escapeHtml(trail.id)}" value="${packedQty}" min="1" max="99" aria-label="${currentLang === "zh" ? "打包数量" : "Packed quantity"} for ${escapeHtml(item.name || item.itemType)}" />
             <span class="modal-stepper-unit">${currentLang === "zh" ? "件在包内" : "in pack"}</span>
           </div>
-          <button class="btn-modal-plus" data-id="${escapeHtml(item.id)}" type="button" aria-label="${currentLang === "zh" ? "增加打包数量" : "Increase quantity"}" title="${currentLang === "zh" ? "增加打包数量" : "Increase packed quantity"}">+</button>
+          <button class="btn-modal-plus" data-id="${escapeHtml(item.id)}" data-trail-id="${escapeHtml(trail.id)}" type="button" aria-label="${currentLang === "zh" ? "增加打包数量" : "Increase quantity"}" title="${currentLang === "zh" ? "增加打包数量" : "Increase packed quantity"}">+</button>
         </div>
-        <button class="btn-modal-remove" data-id="${escapeHtml(item.id)}" type="button">${currentLang === "zh" ? "从当前路线背包中移除" : "Remove from active pack"}</button>
+        <button class="btn-modal-remove" data-id="${escapeHtml(item.id)}" data-trail-id="${escapeHtml(trail.id)}" type="button">${currentLang === "zh" ? "从当前路线背包中移除" : "Remove from active pack"}</button>
       </div>
     `;
   }
 
   return `
-    <button class="btn-modal-pack" data-id="${escapeHtml(item.id)}" type="button">
+    <button class="btn-modal-pack" data-id="${escapeHtml(item.id)}" data-trail-id="${escapeHtml(trail.id)}" type="button">
       ${t("card.packAdd", { trail: escapeHtml(trail.name) })}
     </button>
   `;
 }
 
 function refreshModalPackControls(itemId) {
-  const container = document.querySelector("#modal-pack-control-box .modal-pack-control-inner");
-  if (!container) return;
+  const box = document.querySelector("#modal-pack-control-box");
+  if (!box) return;
   const item = gear.find((g) => g.id === itemId);
-  const trail = getActiveTrail();
-  if (item && trail) {
-    container.innerHTML = renderModalPackControls(item, trail);
-  }
+  const trail = trails.find((t) => t.id === modalPackTrailId) || getActiveTrail();
+  if (!item || !trail) return;
+  const pillsEl = box.querySelector(".modal-trail-pills");
+  if (pillsEl) pillsEl.innerHTML = renderModalTrailPills(item);
+  const trailNameEl = box.querySelector(".modal-pack-trail-name");
+  if (trailNameEl) trailNameEl.textContent = trail.name;
+  const inner = box.querySelector(".modal-pack-control-inner");
+  if (inner) inner.innerHTML = renderModalPackControls(item, trail);
 }
 
 function openProductModal(item) {
   if (!elements.productModal || !elements.productModalContent) return;
   currentProductModalItemId = item.id;
   const activeTrail = getActiveTrail();
+  modalPackTrailId = activeTrail?.id || trails[0]?.id || null;
   const category = categories.find((c) => c.name === item.category) || { color: "#17342e", name: item.category };
   const weight = Number.isFinite(item.unitWeightG) ? item.unitWeightG : null;
   const hasPrice = Number.isFinite(item.unitPriceAud) || Number.isFinite(item.unitPriceCny);
@@ -2315,6 +2332,7 @@ function openProductModal(item) {
               <span class="modal-pack-trail-tag">${t("modalProduct.packTag")}</span>
               <strong class="modal-pack-trail-name">${escapeHtml(activeTrail?.name || (currentLang === "zh" ? "活动路线" : "Active Trail"))}</strong>
             </div>
+            <div class="modal-trail-pills">${renderModalTrailPills(item)}</div>
             <div class="modal-pack-control-inner">
               ${renderModalPackControls(item, activeTrail)}
             </div>
@@ -4934,6 +4952,17 @@ function setImagePreview(src, noteText) {
 function openGearModal(item = null, defaultStatus = null) {
   if (!elements.gearModal || !elements.gearForm) return;
   elements.gearForm.reset();
+  const autoPackWrap = document.querySelector("#form-gear-autopack-wrap");
+  const autoPackLabel = document.querySelector("#form-gear-autopack-label");
+  if (autoPackWrap) {
+    autoPackWrap.hidden = Boolean(item);
+    const activeTr = getActiveTrail();
+    if (autoPackLabel && activeTr) {
+      autoPackLabel.textContent = currentLang === "zh"
+        ? `保存并直接加入当前路线背包（${activeTr.name}）`
+        : `Save & immediately pack for ${activeTr.name}`;
+    }
+  }
   if (item) {
     if (elements.gearEntryModes) elements.gearEntryModes.hidden = true;
     if (elements.catalogQuickfillBox) elements.catalogQuickfillBox.hidden = true;
@@ -5398,11 +5427,18 @@ document.addEventListener("click", (e) => {
     return;
   }
 
+  const modalTrailPill = e.target.closest(".modal-trail-pill");
+  if (modalTrailPill && currentProductModalItemId) {
+    modalPackTrailId = modalTrailPill.dataset.modalTrailId;
+    refreshModalPackControls(currentProductModalItemId);
+    return;
+  }
+
   // 0c. Modal pack button
   const modalPackBtn = e.target.closest(".btn-modal-pack");
   if (modalPackBtn) {
     const itemId = modalPackBtn.dataset.id;
-    const trail = getActiveTrail();
+    const trail = trails.find((t) => t.id === modalPackBtn.dataset.trailId) || getActiveTrail();
     if (trail) {
       trail.pack = trail.pack || {};
       trail.pack[itemId] = 1;
@@ -5419,7 +5455,7 @@ document.addEventListener("click", (e) => {
   const modalPlusBtn = e.target.closest(".btn-modal-plus");
   if (modalPlusBtn) {
     const itemId = modalPlusBtn.dataset.id;
-    const trail = getActiveTrail();
+    const trail = trails.find((t) => t.id === modalPlusBtn.dataset.trailId) || getActiveTrail();
     if (trail) {
       trail.pack = trail.pack || {};
       trail.pack[itemId] = (trail.pack[itemId] || 0) + 1;
@@ -5434,7 +5470,7 @@ document.addEventListener("click", (e) => {
   const modalMinusBtn = e.target.closest(".btn-modal-minus");
   if (modalMinusBtn) {
     const itemId = modalMinusBtn.dataset.id;
-    const trail = getActiveTrail();
+    const trail = trails.find((t) => t.id === modalMinusBtn.dataset.trailId) || getActiveTrail();
     if (trail && trail.pack?.[itemId]) {
       trail.pack[itemId] -= 1;
       if (trail.pack[itemId] <= 0) {
@@ -5453,7 +5489,7 @@ document.addEventListener("click", (e) => {
   const modalRemoveBtn = e.target.closest(".btn-modal-remove");
   if (modalRemoveBtn) {
     const itemId = modalRemoveBtn.dataset.id;
-    const trail = getActiveTrail();
+    const trail = trails.find((t) => t.id === modalRemoveBtn.dataset.trailId) || getActiveTrail();
     if (trail && trail.pack?.[itemId]) {
       delete trail.pack[itemId];
       saveTrails();
@@ -5869,6 +5905,16 @@ elements.gearForm?.addEventListener("submit", (e) => {
       targetItem.totalPriceAud = priceVal;
     }
     gear.unshift(targetItem);
+
+    const autoPackCb = document.querySelector("#form-gear-autopack");
+    if (autoPackCb?.checked) {
+      const activeTr = getActiveTrail();
+      if (activeTr) {
+        activeTr.pack = activeTr.pack || {};
+        activeTr.pack[targetItem.id] = 1;
+        saveTrails();
+      }
+    }
 
     // Switch view mode if needed so user immediately sees newly added item
     if (targetItem.statusKey === "wishlist" && currentViewMode === "owned") {

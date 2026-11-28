@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="A personal field guide to hiking gear, with recorded weights, prices, and ownership status." />
     <title>Trail Gear Atlas — A Personal Hiking Kit</title>
-    <link rel="stylesheet" href="./styles.css?v=20261129e" />
-    <script type="module" src="./app.js?v=20261129e"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261129f" />
+    <script type="module" src="./app.js?v=20261129f"></script>
   </head>
   <body>
     <a class="skip-link" href="#collection">Skip to the gear collection</a>
@@ -445,6 +445,7 @@
               <textarea id="form-trail-notes" rows="3" data-i18n-placeholder="modalTrail.notesPh" placeholder="地形路况、天气预警、垭口海拔、行前备忘等..."></textarea>
             </div>
           </div>
+
           <div class="modal-actions">
             <button class="btn-secondary" type="button" id="modal-trail-cancel" data-i18n="modalTrail.cancel">取消</button>
             <button class="btn-primary" type="submit" id="btn-submit-trail" data-i18n="modalTrail.submit">保存并开始打包 ↓</button>
@@ -717,6 +718,11 @@
               <textarea id="form-gear-notes" rows="2" data-i18n-placeholder="modalGear.notesPh" placeholder="尺码体感、严寒天气表现、专卖店信息等..."></textarea>
             </div>
           </div>
+
+          <label class="form-autopack-row" id="form-gear-autopack-wrap">
+            <input type="checkbox" id="form-gear-autopack" />
+            <span id="form-gear-autopack-label">保存并直接加入当前路线背包</span>
+          </label>
 
           <div class="modal-actions">
             <button class="btn-secondary" type="button" id="modal-gear-cancel" data-i18n="modalGear.cancel">取消</button>
