@@ -5493,5 +5493,1074 @@
       "Zero stretch UHMWPE core keeps shelter ridge lines and tarps drum-tight through overnight rain",
       "High-abrasion polyester sheath grips linelocs and knots tightly without slipping"
     ]
+  },
+  {
+    "id": "cat-pp-k2-mont-epoch-2",
+    "brand": "Mont",
+    "name": "Mont Epoch 2 Person 4-Season Expedition Tent",
+    "category": "Sleep & Shelter",
+    "itemType": "tent",
+    "unitWeightG": 3950,
+    "unitPriceAud": 1399.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/mont-epoch-2-person-tent.html",
+    "summary": "Four-season double-wall expedition tent engineered for severe alpine snow loads and exposed Australian high-country ridges.",
+    "specs": {
+      "Capacity": "2 Person",
+      "Season": "4-Season Expedition",
+      "Minimum Weight": "3750 g",
+      "Packed Weight": "3950 g",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "External pole sleeves for rapid pitching in high winds",
+      "Dual vestibules for winter gear & stove storage",
+      "Heavy-duty 40D nylon ripstop fly"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-mont-moondance-1fn",
+    "brand": "Mont",
+    "name": "Mont Moondance 1FN Ultralight Tent",
+    "category": "Sleep & Shelter",
+    "itemType": "tent",
+    "unitWeightG": 1730,
+    "unitPriceAud": 849.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/mont-moondance-1fn-tent.html",
+    "summary": "Australian-designed freestanding 1-person full-nylon inner hiking tent built for cool, windy Tasmanian and alpine conditions.",
+    "specs": {
+      "Capacity": "1 Person",
+      "Season": "3-4 Season Full Nylon",
+      "Packed Weight": "1730 g",
+      "Poles": "DAC Featherlite NSL",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "Full breathable nylon inner blocks spindrift and cold drafts",
+      "Freestanding hubbed DAC pole geometry",
+      "3000mm waterhead floor"
+    ]
+  },
+  {
+    "id": "cat-pp-mont-zero-ul",
+    "brand": "Mont",
+    "name": "Mont Zero Ultralight Down Sleeping Bag",
+    "category": "Sleep & Shelter",
+    "itemType": "sleep bag",
+    "unitWeightG": 298,
+    "unitPriceAud": 599.95,
+    "retailers": [
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/mont-zero-ultralight-sleeping-bag.html",
+    "summary": "Featherweight 850+ loft Australian summer/fastpacking down sleeping bag weighing under 300g.",
+    "specs": {
+      "Fill Power": "850+ Loft Hydrophobic Down",
+      "Comfort Rating": "10°C",
+      "Weight": "298 g",
+      "Shell": "7D Ultralight Nylon",
+      "Retailer Source": "Paddy Pallin"
+    },
+    "features": [
+      "Sub-300g ultralight summer shelter companion",
+      "Hydrophobic DWR-treated goose down",
+      "Ultra-compact stuff sack"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-mont-brindabella-700",
+    "brand": "Mont",
+    "name": "Mont Brindabella XT 700 -12°C Down Sleeping Bag",
+    "category": "Sleep & Shelter",
+    "itemType": "sleep bag",
+    "unitWeightG": 1330,
+    "unitPriceAud": 949.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/mont-brindabella-700-xt-sleeping-bag.html",
+    "summary": "4-season Australian alpine down sleeping bag with 700g of 785+ loft water-resistant down and Hydronaute XT shell.",
+    "specs": {
+      "Fill Power": "785+ Loft Down",
+      "Fill Weight": "700 g",
+      "Limit Rating": "-12°C",
+      "Total Weight": "1330 g",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "Hydronaute XT waterproof-breathable shell",
+      "3D draft collar and trapezoidal footbox",
+      "Designed for Australian winter snow camping"
+    ]
+  },
+  {
+    "id": "cat-ulg-mont-kiandra-300",
+    "brand": "Mont",
+    "name": "Mont Kiandra 300 5°C Down Quilt",
+    "category": "Sleep & Shelter",
+    "itemType": "quilt",
+    "unitWeightG": 540,
+    "unitPriceAud": 569.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Lightweight 300g 850+ loft down quilt crafted by Mont for minimalist 3-season Australian bushwalking.",
+    "specs": {
+      "Fill Power": "850+ Loft Down",
+      "Fill Weight": "300 g",
+      "Temperature Rating": "5°C to 0°C",
+      "Weight": "540 g",
+      "Retailer Source": "Ultralight Gear Australia / Paddy Pallin"
+    },
+    "features": [
+      "Convertible footbox with drawcord closure",
+      "Pad attachment straps included",
+      "10D ultralight breathable shell"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-osprey-exos-58",
+    "brand": "Osprey",
+    "name": "Osprey Exos 58 Ventilated Ultralight Backpack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 1310,
+    "unitPriceAud": 449.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Long-distance ultralight pack combining AirSpeed tensioned mesh ventilation with 58L multi-day volume.",
+    "specs": {
+      "Volume": "58 L",
+      "Weight": "1310 g",
+      "Suspension": "AirSpeed Trampoline Mesh",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "Removable floating lid with FlapJacket cover",
+      "Dual-access stretch mesh side pockets",
+      "Stow-on-the-Go trekking pole attachment"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-osprey-atmos-65",
+    "brand": "Osprey",
+    "name": "Osprey Atmos AG 65 Men's Backpack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 2090,
+    "unitPriceAud": 549.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Flagship AntiGravity 3D suspended-mesh multi-day expedition pack built for carrying heavy winter or long-haul loads comfortably.",
+    "specs": {
+      "Volume": "65 L",
+      "Weight": "2090 g",
+      "Suspension": "AntiGravity (AG) 3D Mesh",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "Integrated waterproof raincover",
+      "Fit-on-the-Fly adjustable hipbelt & torso",
+      "Dual zippered front panel pockets"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-osprey-aura-65",
+    "brand": "Osprey",
+    "name": "Osprey Aura AG 65 Women's Backpack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 2010,
+    "unitPriceAud": 549.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Women's-specific AntiGravity 65L trekking pack offering exceptional load transfer and ventilated back comfort.",
+    "specs": {
+      "Volume": "65 L",
+      "Weight": "2010 g",
+      "Fit": "Women's Specific",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "AntiGravity continuous backpanel-to-hipbelt mesh",
+      "Included raincover",
+      "Curved torso and shoulder harness geometry"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-osprey-eja-48",
+    "brand": "Osprey",
+    "name": "Osprey Eja 48 Women's Ultralight Backpack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 1210,
+    "unitPriceAud": 419.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Women's ultralight thru-hiking pack featuring AirSpeed ventilation and removable top lid.",
+    "specs": {
+      "Volume": "48 L",
+      "Weight": "1210 g",
+      "Fit": "Women's Specific",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "AirSpeed ventilated suspension",
+      "FlapJacket lidless closure system",
+      "Recycled high-tenacity ripstop nylon"
+    ]
+  },
+  {
+    "id": "cat-k2-oneplanet-hotsauce-50",
+    "brand": "One Planet",
+    "name": "One Planet Hot Sauce 50L Bushwalking Pack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 1200,
+    "unitPriceAud": 499.95,
+    "retailers": [
+      "K2 Base Camp",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "Australian-made lightweight roll-top bushwalking pack combining durable Waterloc/nylon construction with Exact Fit harness.",
+    "specs": {
+      "Volume": "50 L",
+      "Weight": "1200 g",
+      "Harness": "Exact Fit Mid Lite",
+      "Origin": "Melbourne, Australia",
+      "Retailer Source": "K2 Base Camp / Paddy Pallin"
+    },
+    "features": [
+      "Roll-top weather-resistant main compartment",
+      "Removable single internal stay",
+      "Built in Melbourne for rugged scrub"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-thermarest-ridgerest",
+    "brand": "Therm-a-Rest",
+    "name": "Therm-a-Rest RidgeRest SOLite Foam Pad (Regular)",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "unitWeightG": 400,
+    "unitPriceAud": 99.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Virtually indestructible closed-cell foam pad with aluminized ThermaCapture surface for year-round reliability.",
+    "specs": {
+      "R-Value": "2.1",
+      "Weight": "400 g",
+      "Dimensions": "183 x 51 x 1.5 cm",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "Zero puncture risk",
+      "Heat-reflecting ThermaCapture coating",
+      "Ideal winter base layer beneath air pads"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-thermarest-xlite-max",
+    "brand": "Therm-a-Rest",
+    "name": "Therm-a-Rest NeoAir XLite NXT MAX Rectangular Pad",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "unitWeightG": 510,
+    "unitPriceAud": 429.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Full-rectangular wide version of the quiet NeoAir XLite NXT with R-4.5 warmth and 7.6 cm thickness.",
+    "specs": {
+      "R-Value": "4.5 (ASTM F3340)",
+      "Weight": "510 g",
+      "Shape": "Rectangular Regular Wide",
+      "Thickness": "7.6 cm",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "83% quieter internal Triangular Core Matrix",
+      "WingLock high-flow valve",
+      "Full shoulder-to-foot rectangular coverage"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-sts-spark-3",
+    "brand": "Sea to Summit",
+    "name": "Sea to Summit Spark III -2°C Ultralight Down Bag",
+    "category": "Sleep & Shelter",
+    "itemType": "sleep bag",
+    "unitWeightG": 665,
+    "unitPriceAud": 749.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "850+ loft RDS Ultra-Dry down 3-season mummy bag delivering sub-freezing warmth in a 665g package.",
+    "specs": {
+      "Fill Power": "850+ RDS Ultra-Dry Down",
+      "Limit Rating": "-2°C",
+      "Comfort Rating": "4°C",
+      "Weight": "665 g",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "10D nylon shell & 7D lining",
+      "Vertical chest baffles prevent down shift",
+      "Packs down to compact 4.5L volume"
+    ]
+  },
+  {
+    "id": "cat-ulg-sts-ember-7",
+    "brand": "Sea to Summit",
+    "name": "Sea to Summit Ember 7°C Ultralight Down Quilt",
+    "category": "Sleep & Shelter",
+    "itemType": "quilt",
+    "unitWeightG": 464,
+    "unitPriceAud": 499.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Versatile 850+ loft Ultra-Dry down quilt for warm-to-mild 3-season fastpacking and summer alpine nights.",
+    "specs": {
+      "Fill Power": "850+ Ultra-Dry Down",
+      "Temperature Rating": "7°C",
+      "Weight": "464 g",
+      "Retailer Source": "Ultralight Gear Australia / Paddy Pallin"
+    },
+    "features": [
+      "Snap and drawcord convertible footbox",
+      "Secure pad-strap attachment system",
+      "Water-repellent down treatment"
+    ]
+  },
+  {
+    "id": "cat-ulg-sts-ember-m1",
+    "brand": "Sea to Summit",
+    "name": "Sea to Summit Ember -1°C Ultralight Down Quilt",
+    "category": "Sleep & Shelter",
+    "itemType": "quilt",
+    "unitWeightG": 609,
+    "unitPriceAud": 599.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "3-season sub-zero capable 850+ loft down quilt with contoured cut and snap-closure footbox.",
+    "specs": {
+      "Fill Power": "850+ Ultra-Dry Down",
+      "Temperature Rating": "-1°C",
+      "Weight": "609 g",
+      "Retailer Source": "Ultralight Gear Australia / Paddy Pallin"
+    },
+    "features": [
+      "Box-wall baffle construction for zero cold spots",
+      "Ultralight 10D shell",
+      "Pairs with any R-4+ sleeping pad"
+    ]
+  },
+  {
+    "id": "cat-ulg-k2-exped-ultra-65r",
+    "brand": "Exped",
+    "name": "Exped Ultra 6.5R Mummy Insulated Sleeping Pad",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "unitWeightG": 425,
+    "unitPriceAud": 329.95,
+    "retailers": [
+      "Ultralight Gear",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Ultra-high R-value 4-season insulated air mat using reflective film and vertical baffles at just 425g.",
+    "specs": {
+      "R-Value": "6.5",
+      "Weight": "425 g",
+      "Thickness": "7 cm",
+      "Retailer Source": "Ultralight Gear Australia / K2 Base Camp"
+    },
+    "features": [
+      "True winter insulation under 450g",
+      "Schnozzel Pumpbag included",
+      "Recycled 20D ripstop polyester shell"
+    ]
+  },
+  {
+    "id": "cat-k2-exped-ultra-0",
+    "brand": "Exped",
+    "name": "Exped Ultra 0°C Ultralight Down Sleeping Bag",
+    "category": "Sleep & Shelter",
+    "itemType": "sleep bag",
+    "unitWeightG": 530,
+    "unitPriceAud": 699.95,
+    "retailers": [
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "Minimalist 850+ fill-power RDS down sleeping bag engineered for sub-600g 3-season expeditions.",
+    "specs": {
+      "Fill Power": "850+ RDS Goose Down",
+      "Fill Weight": "275 g",
+      "Limit Rating": "0°C",
+      "Weight": "530 g",
+      "Retailer Source": "K2 Base Camp"
+    },
+    "features": [
+      "Recycled 10D shell fabric",
+      "Anatomical 3D footbox",
+      "Proportional differential cut"
+    ]
+  },
+  {
+    "id": "cat-k2-exped-sitpad-flex",
+    "brand": "Exped",
+    "name": "Exped SitPad Flex Closed-Cell Seat",
+    "category": "Personal Items",
+    "itemType": "sit pad",
+    "unitWeightG": 50,
+    "unitPriceAud": 42.95,
+    "retailers": [
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "50g accordion-fold closed-cell foam sit pad for dry, warm trail breaks on wet rocks or snow.",
+    "specs": {
+      "Weight": "50 g",
+      "Thickness": "1.6 cm",
+      "Retailer Source": "K2 Base Camp"
+    },
+    "features": [
+      "Accordion fold packs flat against pack back",
+      "Waterproof closed-cell EVA foam"
+    ]
+  },
+  {
+    "id": "cat-k2-exped-repair-kit",
+    "brand": "Exped",
+    "name": "Exped Mat Field Repair Kit",
+    "category": "Packs & Essentials",
+    "itemType": "repair kit",
+    "unitWeightG": 45,
+    "unitPriceAud": 39.95,
+    "retailers": [
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "Complete emergency sleeping mat puncture repair kit with textile adhesive and transparent TPU patches.",
+    "specs": {
+      "Weight": "45 g",
+      "Retailer Source": "K2 Base Camp"
+    },
+    "features": [
+      "Compatible with Exped and TPU air mats",
+      "Includes alcohol prep pads and adhesive"
+    ]
+  },
+  {
+    "id": "cat-k2-pp-msr-dragonfly",
+    "brand": "MSR",
+    "name": "MSR DragonFly Multi-Fuel Expedition Stove",
+    "category": "Cooking & Hydration",
+    "itemType": "stove",
+    "unitWeightG": 395,
+    "unitPriceAud": 369.95,
+    "retailers": [
+      "K2 Base Camp",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "Precision simmer-capable multi-fuel liquid stove burning shellite, kerosene, unleaded, and diesel worldwide.",
+    "specs": {
+      "Minimum Weight": "395 g",
+      "Packed Weight": "510 g",
+      "Fuel": "Multi-Fuel Liquid",
+      "Retailer Source": "K2 Base Camp / Paddy Pallin"
+    },
+    "features": [
+      "Dual-valve flame control for true simmering",
+      "Shaker Jet self-cleaning needle",
+      "Stable 3-leg pot support for group pots"
+    ]
+  },
+  {
+    "id": "cat-pp-k2-msr-xgk-ex",
+    "brand": "MSR",
+    "name": "MSR XGK EX Extreme-Condition Stove",
+    "category": "Cooking & Hydration",
+    "itemType": "stove",
+    "unitWeightG": 384,
+    "unitPriceAud": 449.95,
+    "retailers": [
+      "Paddy Pallin",
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Expedition-standard liquid fuel stove trusted for high-altitude snow melting and sub-zero reliability.",
+    "specs": {
+      "Minimum Weight": "384 g",
+      "Packed Weight": "489 g",
+      "Fuel": "Multi-Fuel Liquid",
+      "Retailer Source": "Paddy Pallin / K2 Base Camp"
+    },
+    "features": [
+      "Flexible fuel line packs compactly inside 1.5L pot",
+      "Boils 1L in 2.8 minutes",
+      "Field-maintainable Shaker Jet"
+    ]
+  },
+  {
+    "id": "cat-k2-pp-msr-switch",
+    "brand": "MSR",
+    "name": "MSR Switch Compact Stove System",
+    "category": "Cooking & Hydration",
+    "itemType": "stove",
+    "unitWeightG": 392,
+    "unitPriceAud": 249.95,
+    "retailers": [
+      "K2 Base Camp",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "All-in-one regulated canister stove system with patented hemispherical pot bottom for fast wind-resistant boiling.",
+    "specs": {
+      "System Weight": "392 g",
+      "Pot Volume": "1.0 L",
+      "Regulator": "Pressure Regulated",
+      "Retailer Source": "K2 Base Camp / Paddy Pallin"
+    },
+    "features": [
+      "Piezo igniter & integrated pressure regulator",
+      "Flip-out pot supports allow use with standard cookware",
+      "Entire kit nests a 110g fuel canister"
+    ]
+  },
+  {
+    "id": "cat-k2-pp-msr-trailshot",
+    "brand": "MSR",
+    "name": "MSR TrailShot Pocket Microfilter",
+    "category": "Cooking & Hydration",
+    "itemType": "water filter",
+    "unitWeightG": 142,
+    "unitPriceAud": 164.95,
+    "retailers": [
+      "K2 Base Camp",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.k2.com.au/",
+    "summary": "One-handed squeeze microfilter for drinking directly from shallow alpine streams or filling bottles fast.",
+    "specs": {
+      "Weight": "142 g",
+      "Pore Size": "0.2 Micron Hollow Fiber",
+      "Flow Rate": "1 L / min",
+      "Retailer Source": "K2 Base Camp / Paddy Pallin"
+    },
+    "features": [
+      "Reaches shallow puddles without dirty reservoirs",
+      "2,000L cartridge lifespan",
+      "Shake-to-clean field maintenance"
+    ]
+  },
+  {
+    "id": "cat-pp-rab-mythic-ultra-180",
+    "brand": "Rab",
+    "name": "Rab Mythic Ultra 180 0°C Titanium-Lined Down Bag",
+    "category": "Sleep & Shelter",
+    "itemType": "sleep bag",
+    "unitWeightG": 400,
+    "unitPriceAud": 949.95,
+    "retailers": [
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Groundbreaking 400g 900FP European goose down bag with Thermo Ionic Lining Technology (TILT) heat reflection.",
+    "specs": {
+      "Fill Power": "900FP Hydrophobic Down",
+      "Limit Rating": "0°C",
+      "Weight": "400 g",
+      "Shell": "7D Ripstop Nylon + TILT",
+      "Retailer Source": "Paddy Pallin"
+    },
+    "features": [
+      "Titanium-coated inner fibers reflect radiant body heat",
+      "Weight-saving trapezoid baffles",
+      "Ultra-light 7D Atmos fabrics"
+    ]
+  },
+  {
+    "id": "cat-pp-rab-neutrino-400",
+    "brand": "Rab",
+    "name": "Rab Neutrino 400 -7°C Pertex Quantum Pro Down Bag",
+    "category": "Sleep & Shelter",
+    "itemType": "sleep bag",
+    "unitWeightG": 775,
+    "unitPriceAud": 829.95,
+    "retailers": [
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.paddypallin.com.au/",
+    "summary": "Weather-resistant alpine down bag with Pertex Quantum Pro outer and 800FP hydrophobic goose down.",
+    "specs": {
+      "Fill Power": "800FP Hydrophobic Down",
+      "Fill Weight": "400 g",
+      "Limit Rating": "-7°C",
+      "Weight": "775 g",
+      "Retailer Source": "Paddy Pallin"
+    },
+    "features": [
+      "Chevron baffle design minimizes down migration",
+      "Pertex Quantum Pro resists tent condensation",
+      "Hand-filled in Derbyshire, UK"
+    ]
+  },
+  {
+    "id": "cat-ulg-zpacks-duplex-zip",
+    "brand": "Zpacks",
+    "name": "Zpacks Duplex Zip DCF 2P Ultralight Tent",
+    "category": "Sleep & Shelter",
+    "itemType": "tent",
+    "unitWeightG": 577,
+    "unitPriceAud": 1399.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Iconic 577g 2-person Dyneema Composite Fabric trekking-pole shelter updated with zippered vestibule storm doors.",
+    "specs": {
+      "Capacity": "2 Person",
+      "Material": "0.55 oz/sqyd Dyneema (DCF)",
+      "Weight": "577 g",
+      "Pitch": "2 Trekking Poles",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Zippered storm doors for fast, secure single-handed closure",
+      "100% waterproof DCF with zero sag when wet",
+      "Dual doors & bathtub floor"
+    ]
+  },
+  {
+    "id": "cat-ulg-zpacks-plex-solo",
+    "brand": "Zpacks",
+    "name": "Zpacks Plex Solo DCF 1P Ultralight Tent",
+    "category": "Sleep & Shelter",
+    "itemType": "tent",
+    "unitWeightG": 395,
+    "unitPriceAud": 1199.95,
+    "retailers": [
+      "Ultralight Gear"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Single-pole 395g Dyneema Composite Fabric solo shelter engineered for thru-hiking base-weight minimalism.",
+    "specs": {
+      "Capacity": "1 Person",
+      "Material": "0.55 oz/sqyd Dyneema (DCF)",
+      "Weight": "395 g",
+      "Pitch": "1 Trekking Pole (132 cm)",
+      "Retailer Source": "Ultralight Gear Australia"
+    },
+    "features": [
+      "Under 400g full bug-proof double-door shelter",
+      "High 20cm bathtub floor",
+      "Factory taped seams"
+    ]
+  },
+  {
+    "id": "cat-ulg-hmg-quilt-40",
+    "brand": "Hyperlite Mountain Gear",
+    "name": "Hyperlite Mountain Gear 40°F (4°C) Ultralight Quilt",
+    "category": "Sleep & Shelter",
+    "itemType": "quilt",
+    "unitWeightG": 408,
+    "unitPriceAud": 774.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "1000FP/950FP DWR down ultralight quilt with 7D nylon shell and waterproof footbox cap.",
+    "specs": {
+      "Temperature Rating": "4°C (40°F)",
+      "Weight": "408 g (Regular)",
+      "Shell": "7D Ripstop Nylon",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Dyneema-reinforced pad-attachment snaps",
+      "Draft-blocking contoured collar",
+      "Ultra-packable 408g construction"
+    ]
+  },
+  {
+    "id": "cat-ulg-hmg-quilt-20",
+    "brand": "Hyperlite Mountain Gear",
+    "name": "Hyperlite Mountain Gear 20°F (-6°C) Ultralight Quilt",
+    "category": "Sleep & Shelter",
+    "itemType": "quilt",
+    "unitWeightG": 570,
+    "unitPriceAud": 949.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Sub-freezing 3-season ultralight down quilt weighing just 570g with DWR-treated goose down.",
+    "specs": {
+      "Temperature Rating": "-6°C (20°F)",
+      "Weight": "570 g (Regular)",
+      "Shell": "7D Ripstop Nylon",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Sub-600g 3-season cold weather warmth",
+      "Waterproof footbox exterior resists tent-wall condensation"
+    ]
+  },
+  {
+    "id": "cat-ulg-bpl-hmg-unbound-40",
+    "brand": "Hyperlite Mountain Gear",
+    "name": "Hyperlite Mountain Gear Unbound 40 Ultralight Pack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 853,
+    "unitPriceAud": 699.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Thru-hiking DCH50/DCH150 Dyneema pack featuring a bottom trash/snack pocket and removable hipbelt/stay.",
+    "specs": {
+      "Volume": "40 L + 9 L external",
+      "Weight": "853 g",
+      "Material": "DCH50 & DCH150 Dyneema",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Bottom stretch pocket for easy on-the-move snacking",
+      "Daisy chains and side stretch mesh",
+      "Waterproof Dyneema composite body"
+    ]
+  },
+  {
+    "id": "cat-ulg-bpl-durston-xmid-pro2",
+    "brand": "Durston Gear",
+    "name": "Durston Gear X-Mid Pro 2 DCF Ultralight Tent",
+    "category": "Sleep & Shelter",
+    "itemType": "tent",
+    "unitWeightG": 545,
+    "unitPriceAud": 1249.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Dan Durston's 545g Dyneema X-Mid 2P shelter combining patented rectangular geometry with effortless 4-stake pitching.",
+    "specs": {
+      "Capacity": "2 Person",
+      "Material": "Dyneema Composite Fabric (DCF)",
+      "Weight": "545 g",
+      "Floor Width": "117 cm",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Only 4 stakes required for stormworthy pitch",
+      "Dual doors & magnetic door toggles",
+      "Zero-sag Dyneema canopy"
+    ]
+  },
+  {
+    "id": "cat-ulg-bpl-durston-kakwa-55",
+    "brand": "Durston Gear",
+    "name": "Durston Gear Kakwa 55 Ultra 200X Pack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 895,
+    "unitPriceAud": 549.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Ultralight 55L Challenge Ultra 200X pack with inverted-U aluminum frame and shoulder-strap pockets.",
+    "specs": {
+      "Volume": "55 L",
+      "Weight": "895 g (Medium)",
+      "Material": "Challenge Ultra 200X",
+      "Max Load": "20 kg",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Ultra 200X waterproof abrasion-resistant fabric",
+      "Dual shoulder strap stretch pockets",
+      "Load lifters and hollow U-frame"
+    ]
+  },
+  {
+    "id": "cat-bpl-ulg-gg-mariposa-60",
+    "brand": "Gossamer Gear",
+    "name": "Gossamer Gear Mariposa 60 Ultralight Pack",
+    "category": "Packs & Essentials",
+    "itemType": "backpack",
+    "unitWeightG": 924,
+    "unitPriceAud": 549.95,
+    "retailers": [
+      "Backpacking Light",
+      "Ultralight Gear"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "Classic multi-day ultralight 60L pack with 7 external pockets and removable sit-pad backpanel.",
+    "specs": {
+      "Volume": "60 L",
+      "Weight": "924 g (Medium)",
+      "Material": "100D & 200D Robic Nylon",
+      "Retailer Source": "Backpacking Light / Ultralight Gear Australia"
+    },
+    "features": [
+      "Asymmetric long side pocket fits tent or poles",
+      "Removable sit-pad doubles as camp seat",
+      "Padded ergonomic shoulder straps"
+    ]
+  },
+  {
+    "id": "cat-bpl-ulg-gg-thinlight",
+    "brand": "Gossamer Gear",
+    "name": "Gossamer Gear Thinlight Foam Pad 1/8\"",
+    "category": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "unitWeightG": 75,
+    "unitPriceAud": 49.95,
+    "retailers": [
+      "Backpacking Light",
+      "Ultralight Gear"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "Multi-use 75g 3mm Evazote foam pad that protects inflatable mats, adds R-0.5 warmth, and serves as a pack frame.",
+    "specs": {
+      "Weight": "75 g",
+      "Thickness": "3 mm (1/8 in)",
+      "R-Value": "0.5",
+      "Retailer Source": "Backpacking Light / Ultralight Gear Australia"
+    },
+    "features": [
+      "Prevents air mat slipping on tent floors",
+      "Puncture shield against thorns and sharp granite",
+      "Folds into a minimalist pack frame"
+    ]
+  },
+  {
+    "id": "cat-bpl-ulg-katabatic-palisade",
+    "brand": "Katabatic Gear",
+    "name": "Katabatic Gear Palisade 30°F (-1°C) Down Quilt",
+    "category": "Sleep & Shelter",
+    "itemType": "quilt",
+    "unitWeightG": 510,
+    "unitPriceAud": 749.95,
+    "retailers": [
+      "Backpacking Light",
+      "Ultralight Gear"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "Gold-standard 900FP down quilt with differential cut, overstuffed collar, and rock-solid pad cord attachment.",
+    "specs": {
+      "Fill Power": "900FP Goose Down",
+      "Temperature Rating": "-1°C (30°F)",
+      "Weight": "510 g (Regular)",
+      "Shell": "Pertex Quantum Ripstop",
+      "Retailer Source": "Backpacking Light / Ultralight Gear Australia"
+    },
+    "features": [
+      "Industry-leading cord-clip pad attachment eliminates drafts",
+      "Differential cut preserves loft when knees bend"
+    ]
+  },
+  {
+    "id": "cat-bpl-ulg-toaks-750-bail",
+    "brand": "Toaks",
+    "name": "Toaks Titanium 750ml Pot with Bail Handle",
+    "category": "Cooking & Hydration",
+    "itemType": "cookpot",
+    "unitWeightG": 110,
+    "unitPriceAud": 69.95,
+    "retailers": [
+      "Backpacking Light",
+      "Ultralight Gear"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "Versatile 750ml Grade-1 titanium solo cookpot with removable bail handle and lockable lid.",
+    "specs": {
+      "Volume": "750 ml",
+      "Weight": "110 g (with lid & bail)",
+      "Material": "Grade-1 Titanium",
+      "Retailer Source": "Backpacking Light / Ultralight Gear Australia"
+    },
+    "features": [
+      "Nests a 110g gas canister + micro stove inside",
+      "Graduation marks in ml and oz",
+      "Mesh storage sack included"
+    ]
+  },
+  {
+    "id": "cat-bpl-pp-toaks-long-spoon",
+    "brand": "Toaks",
+    "name": "Toaks Titanium Long Handle Spoon (Polished Bowl)",
+    "category": "Cooking & Hydration",
+    "itemType": "utensil",
+    "unitWeightG": 18,
+    "unitPriceAud": 24.95,
+    "retailers": [
+      "Backpacking Light",
+      "Ultralight Gear",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "215mm long-handled titanium spoon with smooth polished bowl to reach deep freeze-dried meal pouches cleanly.",
+    "specs": {
+      "Weight": "18 g",
+      "Length": "215 mm",
+      "Material": "Titanium",
+      "Retailer Source": "Backpacking Light / Ultralight Gear / Paddy Pallin"
+    },
+    "features": [
+      "Keeps knuckles clean inside meal bags",
+      "Polished eating bowl feels smooth on lips"
+    ]
+  },
+  {
+    "id": "cat-bpl-ulg-evernew-750",
+    "brand": "Evernew",
+    "name": "Evernew Titanium Ultralight Pasta Pot 750ml",
+    "category": "Cooking & Hydration",
+    "itemType": "cookpot",
+    "unitWeightG": 95,
+    "unitPriceAud": 99.95,
+    "retailers": [
+      "Backpacking Light",
+      "Ultralight Gear"
+    ],
+    "websiteUrl": "https://www.backpackinglight.com.au/",
+    "summary": "Japanese-crafted 0.3mm ultra-thin titanium 750ml pot featuring strainer lid holes and silicone-coated handles.",
+    "specs": {
+      "Volume": "750 ml",
+      "Weight": "95 g",
+      "Material": "0.3mm Japanese Titanium",
+      "Retailer Source": "Backpacking Light / Ultralight Gear Australia"
+    },
+    "features": [
+      "Integrated strainer lid & pour spout",
+      "Hand-pressed in Japan for maximum strength-to-weight"
+    ]
+  },
+  {
+    "id": "cat-ulg-bpl-pp-platypus-quickdraw",
+    "brand": "Platypus",
+    "name": "Platypus QuickDraw Microfilter System 1L",
+    "category": "Cooking & Hydration",
+    "itemType": "water filter",
+    "unitWeightG": 95,
+    "unitPriceAud": 99.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light",
+      "Paddy Pallin"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Fast-flowing 3 L/min hollow-fiber water filter with dual clean/dirty threads compatible with SmartWater bottles & CNOC bags.",
+    "specs": {
+      "Filter Weight": "63 g (95 g with 1L reservoir)",
+      "Flow Rate": "Up to 3 L / min",
+      "Pore Size": "0.2 Micron",
+      "Retailer Source": "Ultralight Gear / Backpacking Light / Paddy Pallin"
+    },
+    "features": [
+      "Easy integrity check after freezing temperatures",
+      "Shake-to-clean or backflush without syringes"
+    ]
+  },
+  {
+    "id": "cat-ulg-bpl-nitecore-nu25ul",
+    "brand": "Nitecore",
+    "name": "Nitecore NU25 UL 400 lm Ultralight Headlamp",
+    "category": "Packs & Essentials",
+    "itemType": "headlamp",
+    "unitWeightG": 45,
+    "unitPriceAud": 79.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "USB-C rechargeable 400-lumen dual-beam ultralight headlamp with shock-cord headband at just 45g.",
+    "specs": {
+      "Output": "400 Lumens",
+      "Weight": "45 g",
+      "Battery": "650mAh USB-C Rechargeable",
+      "Waterproof": "IP66",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Spot, flood, and red-light modes",
+      "Minimalist reflective shock-cord headband",
+      "Lockout mode prevents accidental battery drain"
+    ]
+  },
+  {
+    "id": "cat-ulg-bpl-nitecore-nb10000",
+    "brand": "Nitecore",
+    "name": "Nitecore NB10000 Gen 3 Carbon Fiber Power Bank",
+    "category": "Packs & Essentials",
+    "itemType": "power bank",
+    "unitWeightG": 150,
+    "unitPriceAud": 119.95,
+    "retailers": [
+      "Ultralight Gear",
+      "Backpacking Light"
+    ],
+    "websiteUrl": "https://www.ultralightgear.com.au/",
+    "summary": "Thru-hiker benchmark 10,000mAh dual USB-C carbon fiber power bank weighing only 150g.",
+    "specs": {
+      "Capacity": "10,000 mAh (38.5Wh)",
+      "Weight": "150 g",
+      "Ports": "Dual USB-C (22.5W)",
+      "Waterproof": "IPX5",
+      "Retailer Source": "Ultralight Gear Australia / Backpacking Light"
+    },
+    "features": [
+      "Lightweight carbon-fiber unibody shell",
+      "Low-current mode for watches & headlamps",
+      "Airline carry-on compliant"
+    ]
   }
 ]
