@@ -5493,7 +5493,23 @@ body {
   color: #ffffff;
 }
 
-/* Auto-pack checkbox row in Add Gear modal */
+/* Website Logo Mark */
+.wordmark-mark {
+  width: 36px !important;
+  height: 36px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(23, 52, 46, 0.16);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wordmark:hover .wordmark-mark {
+  transform: scale(1.05);
+}
 .form-autopack-row {
   display: flex;
   align-items: center;
