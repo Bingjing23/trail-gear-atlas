@@ -4499,6 +4499,42 @@ function switchEntryMode(mode) {
   }
 }
 
+function initScrollSpyAndTransitions() {
+  if (typeof IntersectionObserver !== "function") return;
+  const navLinks = Array.from(document.querySelectorAll(".desktop-nav a[href^='#']"));
+  const sectionIds = ["collection", "trail-planner", "trail-log"];
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  if (!sections.length || !navLinks.length) return;
+
+  const setActiveNav = (id) => {
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`);
+    });
+  };
+  setActiveNav("collection");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]?.target?.id) {
+        setActiveNav(visible[0].target.id);
+      }
+    },
+    { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+  );
+  sections.forEach((sec) => observer.observe(sec));
+
+  document.querySelectorAll(".view-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (elements.sections) {
+        elements.sections.classList.remove("view-fade-enter");
+        void elements.sections.offsetWidth;
+        elements.sections.classList.add("view-fade-enter");
+      }
+    });
+  });
+}
+
 function initGearEntryModes() {
   [elements.tabModeCatalog, elements.tabModeScraper, elements.tabModeManual].forEach((tab) => {
     if (!tab) return;
@@ -5095,6 +5131,7 @@ async function init() {
       }
     }
     initGearEntryModes();
+    initScrollSpyAndTransitions();
     initScraper();
     initCatalogSearch();
     loadPopularCatalog().catch(() => {});
