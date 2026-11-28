@@ -1622,6 +1622,9 @@ function loadInventory(defaultData) {
           if (isCustom) {
             customItems.push({
               ...item,
+              imagePath: item.imagePath || findKnownGearMeta(item.id, item.name)?.imagePath || null,
+              imageSourceUrl: item.imageSourceUrl || findKnownGearMeta(item.id, item.name)?.imageSourceUrl || null,
+              websiteUrl: item.websiteUrl || findKnownGearMeta(item.id, item.name)?.websiteUrl || null,
               isCustom: true,
               statusKey: normalizeStatus(item.status)
             });
@@ -3365,6 +3368,20 @@ function parseCsvLine(line) {
   return result;
 }
 
+function findKnownGearMeta(rawId, rawName) {
+  const nameLower = (rawName || "").trim().toLowerCase();
+  const pool = [...defaultInventory, ...popularCatalog];
+  if (rawId) {
+    const byId = pool.find((d) => d.id === rawId && (d.imagePath || d.websiteUrl || d.imageSourceUrl));
+    if (byId) return byId;
+  }
+  if (nameLower) {
+    const byName = pool.find((d) => (d.name || "").trim().toLowerCase() === nameLower && (d.imagePath || d.websiteUrl || d.imageSourceUrl));
+    if (byName) return byName;
+  }
+  return null;
+}
+
 function parseAndImportCsvText(text, { silent = false, replaceInventory = false } = {}) {
   const cleanText = String(text || "").replace(/^\uFEFF/, "");
   const lines = cleanText.split(/\r?\n/).filter((l) => l.trim().length > 0);
@@ -3394,6 +3411,7 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
   const colStatus = headers.findIndex((h) => h.includes("status"));
   const colProvenance = headers.findIndex((h) => h.includes("provenance") || h.includes("source"));
   const colId = headers.findIndex((h) => h === "id");
+  const colImage = headers.findIndex((h) => h === "image" || h.includes("imagepath") || h.includes("photo"));
 
   const trail = getActiveTrail();
   if (trail) {
@@ -3430,6 +3448,7 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
     const rawPrice = colPrice >= 0 && row[colPrice] ? parseFloat(row[colPrice].replace(/[^0-9.]/g, "")) : null;
     const rawStatus = colStatus >= 0 && row[colStatus] ? row[colStatus].trim() : "Owned";
     const rawProvenance = colProvenance >= 0 && row[colProvenance] ? row[colProvenance].trim() : "";
+    const rawImage = colImage >= 0 && row[colImage] ? row[colImage].trim() : "";
 
     // Convert weight to grams
     let weightG = null;
@@ -3480,26 +3499,37 @@ function parseAndImportCsvText(text, { silent = false, replaceInventory = false 
           statusKey: normalizeStatus(rawStatus || baselineMatch.status),
         };
       } else {
+        const knownMeta = findKnownGearMeta(rawId, rawName);
         const newId = rawId || `imported-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
         existingItem = {
           id: newId,
           name: rawName,
-          brand: rawBrand || rawDesc.split("·")[0]?.trim() || (currentLang === "zh" ? "导入装备" : "Imported Gear"),
+          brand: rawBrand || rawDesc.split("·")[0]?.trim() || knownMeta?.brand || (currentLang === "zh" ? "导入装备" : "Imported Gear"),
           category: matchedCat.name,
-          itemType: isConsum ? "trail meal" : "gear item",
+          itemType: isConsum ? "trail meal" : (knownMeta?.itemType || "gear item"),
           unitWeightG: weightG,
           unitPriceAud: Number.isFinite(rawPrice) ? rawPrice : null,
           quantity: qty,
           status: rawStatus || "Owned",
           statusKey: normalizeStatus(rawStatus || "Owned"),
           provenance: rawProvenance || "Imported from CSV",
-          summary: rawDesc || `Imported from CSV`,
-          notes: "Imported from CSV baseline.",
+          summary: rawDesc || knownMeta?.summary || `Imported from CSV`,
+          notes: knownMeta?.notes || "Imported from CSV baseline.",
+          imagePath: rawImage || knownMeta?.imagePath || null,
+          imageSourceUrl: knownMeta?.imageSourceUrl || null,
+          websiteUrl: knownMeta?.websiteUrl || null,
           custom: true,
         };
       }
       gear.push(existingItem);
       newItemsCreated++;
+    } else if (!existingItem.imagePath) {
+      const knownMeta = findKnownGearMeta(rawId, rawName);
+      if (rawImage || knownMeta?.imagePath) {
+        existingItem.imagePath = rawImage || knownMeta.imagePath;
+        existingItem.imageSourceUrl = existingItem.imageSourceUrl || knownMeta?.imageSourceUrl || null;
+        existingItem.websiteUrl = existingItem.websiteUrl || knownMeta?.websiteUrl || null;
+      }
     }
 
     if (trail && packQty > 0) {
@@ -3541,7 +3571,7 @@ function importLighterPackCsv(file) {
 
 function buildPersonalCsvString() {
   const trail = getActiveTrail();
-  const headers = ["Category", "Item Name", "Brand", "Description", "Weight", "Unit", "Quantity", "Pack Qty", "Worn", "Consumable", "Price", "Status", "Provenance", "ID"];
+  const headers = ["Category", "Item Name", "Brand", "Description", "Weight", "Unit", "Quantity", "Pack Qty", "Worn", "Consumable", "Price", "Status", "Provenance", "ID", "Image"];
   const rows = [headers];
   const csvEscape = (v) => {
     if (v === null || v === undefined) return "";
@@ -3569,6 +3599,7 @@ function buildPersonalCsvString() {
       item.status || "Owned",
       item.provenance || "",
       item.id || "",
+      item.imagePath || "",
     ]);
   }
 
@@ -4799,7 +4830,10 @@ function resetInventory() {
 
 async function init() {
   try {
-    const response = await fetch("./gear.json", { cache: "no-store" });
+    const [response] = await Promise.all([
+      fetch("./gear.json", { cache: "no-store" }),
+      loadPopularCatalog().catch(() => [])
+    ]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("Invalid gear data");
@@ -5958,8 +5992,12 @@ window.openExportModal = openExportModal;
 window.closeExportModal = closeExportModal;
 window.openGearModal = openGearModal;
 window.closeGearModal = closeGearModal;
-window.popularCatalog = popularCatalog;
+Object.defineProperty(window, "popularCatalog", {
+  get: () => popularCatalog
+});
 window.loadCuratedStarterKit = loadCuratedStarterKit;
+window.buildPersonalCsvString = buildPersonalCsvString;
+window.parseAndImportCsvText = parseAndImportCsvText;
 
 Object.defineProperty(window, "gear", {
   get: () => gear,
