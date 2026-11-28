@@ -5456,3 +5456,64 @@ body {
   display: block;
   opacity: 0.72;
 }
+
+/* Multi-Trail Pack Pills inside Product Modal */
+.modal-trail-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.modal-trail-pill {
+  border: 1px solid #d4ded6;
+  background: #f5f8f5;
+  color: #465849;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.modal-trail-pill:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+.modal-trail-pill.is-packed {
+  background: #eaf5ec;
+  border-color: #9ec9a7;
+  color: #1e5130;
+}
+.modal-trail-pill.is-selected {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+
+/* Auto-pack checkbox row in Add Gear modal */
+.form-autopack-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  background: #f4f8f5;
+  border: 1px solid #d9e5dc;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--forest);
+  cursor: pointer;
+}
+.form-autopack-row[hidden] {
+  display: none !important;
+}
+.form-autopack-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
