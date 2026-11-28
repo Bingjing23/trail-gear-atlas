@@ -1162,7 +1162,8 @@ try {
     (() => {
       const csvOut = window.buildPersonalCsvString();
       const headerLine = csvOut.replace(/^\uFEFF/, "").split(/\\r?\\n/)[0] || "";
-      const hasImageHeader = headerLine.split(",").includes("Image");
+      const headerCols = headerLine.split(",");
+      const hasImageHeader = headerCols.includes("Image") && headerCols.includes("Shared") && headerCols.includes("Trail Packs");
 
       const catWithImg = (window.popularCatalog || []).find((c) => c.imagePath && !window.gear.some((g) => g.name === c.name));
       let catalogImgResolved = false;
