@@ -741,7 +741,7 @@ const translations = {
     "profile.exportCsvBaseline": "导出个人 CSV Baseline",
     "profile.importBackup": "导入装备库备份",
     "profile.startBlank": "清空建全新空白库",
-    "profile.loadCsvBaseline": "导入个人 CSV Baseline (77件)",
+    "profile.loadCsvBaseline": "导入个人 CSV Baseline (80件)",
     "profile.restoreStarter": "恢复推荐精选库 (82件)",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "个人装备档案 · {count} 件装备",
@@ -1108,7 +1108,7 @@ const translations = {
     "profile.exportCsvBaseline": "Export Personal CSV Baseline",
     "profile.importBackup": "Import Gear Backup",
     "profile.startBlank": "Start Blank Kit (0 items)",
-    "profile.loadCsvBaseline": "Load Personal CSV Baseline (77 items)",
+    "profile.loadCsvBaseline": "Load Personal CSV Baseline (80 items)",
     "profile.restoreStarter": "Restore Starter Kit (82 items)",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "Personal Gear Profile · {count} items",
@@ -1358,6 +1358,9 @@ function getItemTypeDisplayName(type) {
   const map = {
     "camera": "相机",
     "camera lens": "相机镜头",
+    "neck gaiter": "魔术头巾",
+    "sun hoody": "防晒连帽衫",
+    "cap": "遮阳帽",
     "tent": "帐篷 / 庇护所",
     "shelter": "天幕 / 庇护所",
     "tarp": "天幕 / 庇护所",
@@ -1562,7 +1565,7 @@ function isConsumable(item) {
   return consumableTypes.has(type);
 }
 
-const INVENTORY_STORAGE_KEY = "trail_gear_atlas_inventory_v9";
+const INVENTORY_STORAGE_KEY = "trail_gear_atlas_inventory_v11";
 const TRAILS_STORAGE_KEY = "trail_gear_atlas_trails_v10";
 const ACTIVE_TRAIL_KEY = "trail_gear_active_trail_id_v10";
 const VIEW_MODE_KEY = "trail_gear_view_mode_v9";
@@ -3103,7 +3106,7 @@ function render() {
               ${currentLang === "zh" ? "+ 添加第一件装备" : "+ Add First Gear Item"}
             </button>
             <button type="button" class="btn-secondary" id="btn-empty-load-personal-csv">
-              ${currentLang === "zh" ? "📋 载入个人 CSV Baseline (77件)" : "📋 Load Personal CSV Baseline (77 items)"}
+              ${currentLang === "zh" ? "📋 载入个人 CSV Baseline (80件)" : "📋 Load Personal CSV Baseline (80 items)"}
             </button>
             <button type="button" class="btn-secondary" id="btn-empty-load-curated">
               ${currentLang === "zh" ? "🎒 载入精选装备模板 (82件)" : "🎒 Load Curated Template (82 items)"}
