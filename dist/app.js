@@ -2452,6 +2452,7 @@ function renderCard(item, category) {
         ${verifyBadge}
       </div>
       <div class="card-top-actions">
+        <button class="card-compare-btn ${compareIds.includes(item.id) ? "is-active" : ""}" data-compare-id="${escapeHtml(item.id)}" type="button" title="${currentLang === "zh" ? "对比两件装备重量与价格" : "Compare weight & price"}">⚖️</button>
         <span class="status ${statusClass(item)}">${escapeHtml(t("status." + (item.statusKey || "owned")))}</span>
       </div>
     </div>
@@ -2687,6 +2688,138 @@ function renderCategoryProgressBar(metrics) {
   }
 }
 
+let compareIds = [];
+let lastAnimatedPackWeightG = null;
+
+function toggleCompareItem(itemId) {
+  if (!itemId) return;
+  if (compareIds.includes(itemId)) {
+    compareIds = compareIds.filter((id) => id !== itemId);
+  } else {
+    if (compareIds.length >= 2) compareIds.shift();
+    compareIds.push(itemId);
+  }
+  render();
+  renderCompareBar();
+}
+
+function renderCompareBar() {
+  const bar = document.querySelector("#gear-compare-bar");
+  if (!bar) return;
+  const items = compareIds.map((id) => gear.find((g) => g.id === id)).filter(Boolean);
+  if (items.length === 0) {
+    bar.hidden = true;
+    bar.innerHTML = "";
+    return;
+  }
+  bar.hidden = false;
+  let deltaHtml = "";
+  if (items.length === 2) {
+    const [a, b] = items;
+    const wA = Number.isFinite(a.unitWeightG) ? a.unitWeightG : 0;
+    const wB = Number.isFinite(b.unitWeightG) ? b.unitWeightG : 0;
+    const diffG = wB - wA;
+    const sign = diffG > 0 ? "+" : "";
+    const wtDiff = `${sign}${diffG} g`;
+    const pA = Number.isFinite(a.unitPriceAud) ? a.unitPriceAud : null;
+    const pB = Number.isFinite(b.unitPriceAud) ? b.unitPriceAud : null;
+    const pDiff = (pA !== null && pB !== null) ? ` · ${pB - pA >= 0 ? "+" : "-"}$${Math.abs(pB - pA).toFixed(0)}` : "";
+    deltaHtml = `<span class="compare-delta-pill">${currentLang === "zh" ? "差异" : "Delta"}: ${wtDiff}${pDiff}</span>`;
+  } else {
+    deltaHtml = `<span style="font-size:12px;color:#64748b;">${currentLang === "zh" ? "再选 1 件即可对比" : "Select 1 more to compare"}</span>`;
+  }
+  bar.innerHTML = `
+    <div class="compare-items-wrap">
+      ${items.map((it) => `
+        <div class="compare-chip">
+          <strong>${escapeHtml(it.name)}</strong>
+          <span>${Number.isFinite(it.unitWeightG) ? formatWeight(it.unitWeightG) : "—"}</span>
+          <button type="button" data-compare-remove="${escapeHtml(it.id)}" aria-label="Remove">✕</button>
+        </div>
+      `).join("")}
+      ${deltaHtml}
+    </div>
+    <button type="button" class="compare-clear-btn" id="btn-compare-clear">${currentLang === "zh" ? "清空对比" : "Clear"}</button>
+  `;
+}
+
+function animateCounterText(el, targetNum, formatFn) {
+  if (!el || !Number.isFinite(targetNum)) return;
+  const startNum = Number(el.dataset.animVal ?? targetNum);
+  el.dataset.animVal = String(targetNum);
+  if (startNum === targetNum || typeof requestAnimationFrame !== "function") {
+    el.textContent = formatFn(targetNum);
+    return;
+  }
+  const startTime = performance.now();
+  const duration = 240;
+  function step(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const cur = startNum + (targetNum - startNum) * eased;
+    el.textContent = formatFn(cur);
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = formatFn(targetNum);
+  }
+  requestAnimationFrame(step);
+}
+
+function triggerPackPulse() {
+  const pill = elements.headerPackPill;
+  if (!pill) return;
+  pill.classList.remove("is-pulsing");
+  void pill.offsetWidth;
+  pill.classList.add("is-pulsing");
+}
+
+function renderLivePackSpectrum(metrics) {
+  const wrap = document.querySelector("#pack-spectrum-wrap");
+  const bar = document.querySelector("#pack-spectrum-bar");
+  const titleEl = document.querySelector("#pack-spectrum-title");
+  const hoverEl = document.querySelector("#pack-spectrum-hover");
+  if (!wrap || !bar) return;
+
+  const entries = categories
+    .map((cat) => ({ cat, wt: metrics.byCategory?.[cat.name] || 0 }))
+    .filter((e) => e.wt > 0);
+  const total = entries.reduce((sum, e) => sum + e.wt, 0);
+  if (total <= 0) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  if (titleEl) titleEl.textContent = currentLang === "zh" ? "负重结构光谱" : "Pack Weight Spectrum";
+  if (hoverEl) hoverEl.textContent = currentLang === "zh" ? "悬停色块查看分类占比" : "Hover segments for breakdown";
+
+  bar.innerHTML = entries.map((e) => {
+    const pct = ((e.wt / total) * 100).toFixed(1);
+    const label = getCategoryDisplayName(e.cat.name);
+    return `<div class="pack-spectrum-seg" style="width:${pct}%;background:${e.cat.color};" data-spec-label="${escapeHtml(label)}" data-spec-wt="${escapeHtml(formatWeight(e.wt))}" data-spec-pct="${pct}%" title="${escapeHtml(label)}: ${escapeHtml(formatWeight(e.wt))} (${pct}%)"></div>`;
+  }).join("");
+
+  bar.querySelectorAll(".pack-spectrum-seg").forEach((seg) => {
+    seg.addEventListener("mouseenter", () => {
+      if (hoverEl) hoverEl.textContent = `${seg.dataset.specLabel} · ${seg.dataset.specWt} (${seg.dataset.specPct})`;
+    });
+  });
+}
+
+function trailSilhouetteSvg(tr) {
+  const name = (tr?.name || "").toLowerCase();
+  let pathD = "M0 30 L28 22 L56 26 L92 10 L128 19 L164 8 L200 20 L236 14 L270 28 L300 24";
+  if (name.includes("overland")) {
+    pathD = "M0 28 L35 16 L70 21 L110 7 L148 18 L185 10 L225 22 L265 13 L300 27";
+  } else if (name.includes("milford")) {
+    pathD = "M0 30 L40 26 L82 19 L126 6 L160 15 L198 11 L242 23 L300 29";
+  } else if (name.includes("tongariro")) {
+    pathD = "M0 31 L48 25 L95 14 L138 5 L168 13 L210 9 L255 24 L300 30";
+  }
+  return `<svg class="trail-silhouette-svg" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${pathD} L300 36 L0 36 Z" fill="rgba(23, 52, 46, 0.06)"/>
+    <path d="${pathD}" fill="none" stroke="rgba(23, 52, 46, 0.32)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
 function renderPlanner() {
   const trail = getActiveTrail();
   if (!trail) return;
@@ -2727,6 +2860,12 @@ function renderPlanner() {
   // 3. Weight Dashboard (5 Ultralight Metrics)
   const metrics = calculatePackMetrics(trail);
   const isImp = currentUnit === "imperial";
+  renderLivePackSpectrum(metrics);
+
+  if (lastAnimatedPackWeightG !== null && lastAnimatedPackWeightG !== metrics.totalPackWeightG) {
+    triggerPackPulse();
+  }
+  lastAnimatedPackWeightG = metrics.totalPackWeightG;
 
   if (elements.metricTotalG) {
     const totalLb = metrics.totalPackWeightG / 453.59237;
@@ -2741,11 +2880,11 @@ function renderPlanner() {
 
     // 1. Pack Carried Load
     if (isImp) {
-      elements.metricTotalG.textContent = totalLb.toFixed(2);
+      animateCounterText(elements.metricTotalG, totalLb, (v) => v.toFixed(2));
       if (elements.metricTotalUnit) elements.metricTotalUnit.textContent = "lb";
       elements.metricTotalKg.textContent = t("metric.carried.sub", { wt: `${totalOz.toFixed(1)} oz` });
     } else {
-      elements.metricTotalG.textContent = new Intl.NumberFormat("en-AU").format(metrics.totalPackWeightG);
+      animateCounterText(elements.metricTotalG, metrics.totalPackWeightG, (v) => new Intl.NumberFormat("en-AU").format(Math.round(v)));
       if (elements.metricTotalUnit) elements.metricTotalUnit.textContent = "g";
       if (metrics.wishlistItemsCount > 0) {
         elements.metricTotalKg.innerHTML = t("metric.carried.wishSub", {
@@ -3052,6 +3191,7 @@ function renderTrailLog() {
       </div>
       <h3>${escapeHtml(tr.name)}</h3>
       <div class="trail-card-region">📍 ${escapeHtml(tr.destination || (currentLang === "zh" ? "探险路线" : "Expedition route"))}</div>
+      ${trailSilhouetteSvg(tr)}
       
       <div class="trail-card-metrics">
         <div class="trail-card-metric">
@@ -5050,6 +5190,26 @@ document.addEventListener("change", (e) => {
 
 document.addEventListener("click", (e) => {
   // Quick fill from empty state catalog suggestion
+  const compareBtn = e.target.closest(".card-compare-btn");
+  if (compareBtn) {
+    e.stopPropagation();
+    toggleCompareItem(compareBtn.dataset.compareId);
+    return;
+  }
+
+  const compareRemove = e.target.closest("[data-compare-remove]");
+  if (compareRemove) {
+    toggleCompareItem(compareRemove.dataset.compareRemove);
+    return;
+  }
+
+  if (e.target.closest("#btn-compare-clear")) {
+    compareIds = [];
+    render();
+    renderCompareBar();
+    return;
+  }
+
   const quickFillBtn = e.target.closest(".btn-empty-quickfill");
   if (quickFillBtn) {
     const catId = quickFillBtn.dataset.catId;
