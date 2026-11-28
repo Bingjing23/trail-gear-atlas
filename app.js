@@ -754,7 +754,7 @@ const translations = {
     "profile.loadCsvBaseline": "导入个人 CSV Baseline (82件)",
     "profile.restoreStarter": "恢复推荐精选库 (82件)",
     "csvSync.link": "📂 导入 / 绑定本地 CSV",
-    "csvSync.saveNew": "💾 另存并绑定新 CSV",
+    "csvSync.saveNew": "💾 新建并绑定 CSV",
     "csvSync.update": "🔄 Update 更新表格",
     "csvSync.reload": "↻ 读取最新",
     "profile.greeting": "Hi, {name} 👋",
@@ -1125,7 +1125,7 @@ const translations = {
     "profile.loadCsvBaseline": "Load Personal CSV Baseline (82 items)",
     "profile.restoreStarter": "Restore Starter Kit (82 items)",
     "csvSync.link": "📂 Import / Link Local CSV",
-    "csvSync.saveNew": "💾 Save & Link New CSV",
+    "csvSync.saveNew": "💾 Create & Link New CSV",
     "csvSync.update": "🔄 Update Spreadsheet",
     "csvSync.reload": "↻ Reload File",
     "profile.greeting": "Hi, {name} 👋",
@@ -4828,6 +4828,20 @@ function resetInventory() {
   }
 }
 
+function loadMinimalStarterKit() {
+  // New visitors start with 1 tent + 1 backpack; everything else is empty
+  const starterIds = ["sleep-shelter-02", "packs-essentials-11"];
+  const starterItems = starterIds
+    .map((id) => defaultInventory.find((item) => item.id === id))
+    .filter(Boolean)
+    .map((item) => ({
+      ...JSON.parse(JSON.stringify(item)),
+      statusKey: normalizeStatus(item.status),
+    }));
+  gear = starterItems;
+  saveInventory();
+}
+
 async function init() {
   try {
     const [response] = await Promise.all([
@@ -4844,7 +4858,7 @@ async function init() {
     if (!hasExistingV8Inventory && gear.length === 0) {
       isHydratingFromCsv = true;
       try {
-        await loadPersonalCsvBaseline({ silent: true });
+        loadMinimalStarterKit();
       } finally {
         isHydratingFromCsv = false;
       }
