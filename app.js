@@ -123,9 +123,22 @@ const defaultTrails = [
     destination: "Fiordland National Park, New Zealand",
     distanceKm: 53.5,
     durationDays: 4,
-    date: "Target: November 2026 (Next Destination)",
+    date: "2026 (Planned)",
     status: "planned",
-    notes: "New Zealand's premier Great Walk. 4 days / 3 nights hut-to-hut across Mackinnon Pass (1,154m). High rainfall zone; waterproof gear is non-negotiable.",
+    notes: "2026 NZ Great Walk plan. 4 days / 3 nights hut-to-hut across Mackinnon Pass (1,154m). High rainfall zone; waterproof gear is non-negotiable.",
+    pack: {},
+    worn: {},
+    shared: {},
+  },
+  {
+    id: "tongariro-northern-circuit",
+    name: "Tongariro Northern Circuit",
+    destination: "Tongariro National Park, New Zealand",
+    distanceKm: 44.9,
+    durationDays: 3,
+    date: "2026 (Planned)",
+    status: "planned",
+    notes: "2026 NZ Great Walk plan circling Mount Ngauruhoe. Exposed alpine volcanic terrain, high wind, and dramatic temperature swings.",
     pack: {},
     worn: {},
     shared: {},
@@ -136,22 +149,10 @@ const defaultTrails = [
     destination: "Cradle Mountain-Lake St Clair, Tasmania",
     distanceKm: 65.0,
     durationDays: 6,
-    date: "Target: March 2027",
-    status: "planned",
-    notes: "Iconic alpine Tasmanian wilderness. Self-sufficient expedition through glacially carved valleys, ancient rainforests and button grass plains.",
-    pack: {},
-    worn: {},
-    shared: {},
-  },
-  {
-    id: "mount-barney",
-    name: "Mount Barney East Peak",
-    destination: "Mount Barney National Park, Queensland",
-    distanceKm: 16.0,
-    durationDays: 1,
-    date: "Completed · October 2026",
+    date: "2025-12-04 (Completed)",
     status: "completed",
-    notes: "Demanding Class 5 rock scramble up South Ridge. Super lightweight alpine day-pack setup was essential for agility.",
+    actualStartWeightKg: 18,
+    notes: "Started 4 Dec 2025 (Completed). Starting pack weight was 18.0 kg — baseline reference for 2026 lightweight upgrades on Milford Track & Tongariro.",
     pack: {},
     worn: {},
     shared: {},
@@ -1562,8 +1563,8 @@ function isConsumable(item) {
 }
 
 const INVENTORY_STORAGE_KEY = "trail_gear_atlas_inventory_v9";
-const TRAILS_STORAGE_KEY = "trail_gear_atlas_trails_v9";
-const ACTIVE_TRAIL_KEY = "trail_gear_active_trail_id_v9";
+const TRAILS_STORAGE_KEY = "trail_gear_atlas_trails_v10";
+const ACTIVE_TRAIL_KEY = "trail_gear_active_trail_id_v10";
 const VIEW_MODE_KEY = "trail_gear_view_mode_v9";
 
 let defaultInventory = [];
@@ -3009,7 +3010,7 @@ function renderTrailLog() {
         </div>
         <div class="trail-card-metric">
           <span>${t("log.packLoad")}</span>
-          <strong>${metrics.totalWeightKg.toFixed(2)} kg</strong>
+          <strong>${metrics.totalPackWeightG > 0 ? `${metrics.totalWeightKg.toFixed(2)} kg` : (Number.isFinite(tr.actualStartWeightKg) ? `${Number(tr.actualStartWeightKg).toFixed(1)} kg` : `${metrics.totalWeightKg.toFixed(2)} kg`)}</strong>
         </div>
       </div>
 
