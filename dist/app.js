@@ -2395,9 +2395,7 @@ function renderCard(item, category) {
         ${verifyBadge}
       </div>
       <div class="card-top-actions">
-        <select class="status-quick-select ${statusClass(item)}" data-status-id="${escapeHtml(item.id)}" title="${currentLang === "zh" ? "点击切换状态" : "Click to change status"}">
-          ${statusOptionsHtml}
-        </select>
+        <span class="status ${statusClass(item)}">${escapeHtml(t("status." + (item.statusKey || "owned")))}</span>
       </div>
     </div>
     <div class="card-brand">${escapeHtml(item.brand || "Brand not recorded")}</div>

@@ -21,9 +21,7 @@
         <nav class="desktop-nav" aria-label="Main navigation">
           <a href="#collection" data-i18n="nav.explore">探索装备</a>
           <a href="#trail-planner" data-i18n="nav.planner">背包规划与负重</a>
-          <a href="#wishlist" id="nav-wishlist" data-i18n="nav.wishlist">✨ 心愿单与测重</a>
           <a href="#trail-log" data-i18n="nav.log">路线日志</a>
-          <a href="#about" data-i18n="nav.about">关于本清单</a>
         </nav>
         <div class="header-trail-controls">
           <div class="lang-toggle-pill" role="group" aria-label="Language selector">
@@ -68,9 +66,6 @@
               </button>
               <button class="profile-dropdown-item" id="btn-menu-load-personal-csv" type="button">
                 <span>📋</span> <span data-i18n="profile.loadCsvBaseline">导入个人 CSV Baseline (75件)</span>
-              </button>
-              <button class="profile-dropdown-item" id="btn-menu-restore-starter" type="button">
-                <span>🎒</span> <span data-i18n="profile.restoreStarter">恢复推荐精选库 (82件)</span>
               </button>
             </div>
           </div>
@@ -164,14 +159,6 @@
             <div class="wishlist-hero-actions">
               <button class="btn-primary btn-add-wishlist" id="btn-add-wishlist-gear" type="button" data-i18n="wishlist.btnAdd">+ 添加想买装备</button>
               <button class="btn-secondary" id="btn-view-owned-kit" type="button" data-i18n="wishlist.btnBack">← 返回我的装备库</button>
-            </div>
-          </div>
-
-          <div class="collection-heading" id="collection-heading-main-wrap">
-            <div class="collection-heading-main">
-              <span class="section-kicker" id="collection-kicker" data-i18n="collection.kicker">全套装备总览</span>
-              <h2 id="collection-title" data-i18n="collection.title">山野行囊细目</h2>
-              <p id="collection-desc" data-i18n="collection.desc">按系统浏览、搜索单品，或对比整套装备的克重与入手开销。</p>
             </div>
           </div>
 
@@ -333,7 +320,6 @@
                 </div>
               </div>
               <div class="packed-header-actions">
-                <a class="btn-primary" href="#collection" data-i18n="packed.browse">在下方挑选添加 ↓</a>
                 <button class="btn-secondary" id="btn-export-csv" type="button" data-i18n="packed.exportCsv" title="Export pack to standard LighterPack CSV format">
                   📥 导出 LighterPack CSV
                 </button>
@@ -370,16 +356,6 @@
           </div>
 
           <div class="trail-cards-grid" id="trail-log-grid"></div>
-        </div>
-      </section>
-
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div class="shell about-inner">
-          <div><span class="section-kicker" data-i18n="about.kicker">关于本清单</span><h2 id="about-title" data-i18n="about.title">一份不断演进的装备档案</h2></div>
-          <div class="about-copy">
-            <p data-i18n="about.p1">本清单汇总了真实的户外徒步装备、采购凭证与购买截图。发票价格以包含消费税的澳币金额记录；国内电商截图按人民币记录，币种之间不做折算。装备重量为标称或实测重量，在家使用电子秤复测后会持续校准更新。</p>
-            <p data-i18n="about.p2">产品展示图尽可能呈现对应型号，实际颜色或年份版本可能与实物稍有差异。缺失细节的装备仍保留展示，以便后续补齐档案。早期淘汰或遗失的装备单独标注区分。凭证仅记录购买事实，并不代表消耗品仍在背包中。</p>
-          </div>
         </div>
       </section>
     </main>
