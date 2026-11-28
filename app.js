@@ -3078,27 +3078,27 @@ function render() {
   if (items.length === 0 && elements.empty) {
     if (gear.length === 0) {
       elements.empty.innerHTML = `
-        <div class="empty-state-card" style="padding:44px 24px; text-align:center; max-width:620px; margin:24px auto; background:#ffffff; border:1.5px dashed #b8c9bc; border-radius:18px; box-shadow:0 4px 20px rgba(0,0,0,0.03);">
-          <div style="font-size:46px; line-height:1; margin-bottom:14px;">🎒</div>
-          <span class="empty-badge" style="display:inline-block; padding:4px 12px; background:#eaf5ec; color:#235d39; border-radius:999px; font-size:12px; font-weight:700; margin-bottom:12px;">
+        <div class="empty-state-card">
+          <div class="empty-state-icon">🎒</div>
+          <span class="empty-badge">
             ${currentLang === "zh" ? "全新空白装备库" : "Clean Slate Ready"}
           </span>
-          <h3 style="font-size:22px; font-weight:800; color:#17342e; margin:0 0 10px; letter-spacing:-0.02em;">
+          <h3>
             ${currentLang === "zh" ? "您的专属徒步装备库目前为空" : "Your Expedition Gear Kit is Currently Empty"}
           </h3>
-          <p style="font-size:14px; color:#556658; line-height:1.6; margin:0 auto 24px; max-width:480px;">
+          <p>
             ${currentLang === "zh"
               ? "新用户初始状态为 0 件装备。您可以添加私享装备、从内置 214+ 件经典装备库中挑选录入，或直接导入已有备份表格。"
               : "Initial inventory starts at 0 items. Begin by adding personal gear, selecting from our 214+ item curated catalog, or importing an existing backup spreadsheet."}
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
-            <button type="button" class="btn-primary" id="btn-empty-add-gear" style="padding:10px 20px; font-size:13px; font-weight:700;">
+          <div class="empty-state-actions">
+            <button type="button" class="btn-primary" id="btn-empty-add-gear">
               ${currentLang === "zh" ? "+ 添加第一件装备" : "+ Add First Gear Item"}
             </button>
-            <button type="button" class="btn-secondary" id="btn-empty-load-curated" style="padding:10px 18px; font-size:13px; font-weight:600;">
+            <button type="button" class="btn-secondary" id="btn-empty-load-curated">
               ${currentLang === "zh" ? "🎒 载入精选装备模板 (82件)" : "🎒 Load Curated Template (82 items)"}
             </button>
-            <button type="button" class="btn-secondary" id="btn-empty-import" style="padding:10px 18px; font-size:13px; font-weight:600;">
+            <button type="button" class="btn-secondary" id="btn-empty-import">
               ${currentLang === "zh" ? "📥 导入备份 / CSV" : "📥 Import Backup / CSV"}
             </button>
           </div>
