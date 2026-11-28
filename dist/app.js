@@ -2117,7 +2117,7 @@ function renderModalPackControls(item, trail) {
             <input type="number" class="modal-qty-input" data-id="${escapeHtml(item.id)}" value="${packedQty}" min="1" max="99" aria-label="${currentLang === "zh" ? "打包数量" : "Packed quantity"} for ${escapeHtml(item.name || item.itemType)}" />
             <span class="modal-stepper-unit">${currentLang === "zh" ? "件在包内" : "in pack"}</span>
           </div>
-          <button class="btn-modal-plus" data-id="${escapeHtml(item.id)}" type="button" aria-label="${currentLang === "zh" ? "增加打包数量" : "Increase quantity"}" title="${currentLang === "zh" ? "增加打包数量" : "Increase packed quantity"}>+</button>
+          <button class="btn-modal-plus" data-id="${escapeHtml(item.id)}" type="button" aria-label="${currentLang === "zh" ? "增加打包数量" : "Increase quantity"}" title="${currentLang === "zh" ? "增加打包数量" : "Increase packed quantity"}">+</button>
         </div>
         <button class="btn-modal-remove" data-id="${escapeHtml(item.id)}" type="button">${currentLang === "zh" ? "从当前路线背包中移除" : "Remove from active pack"}</button>
       </div>
