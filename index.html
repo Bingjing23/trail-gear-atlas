@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="A personal field guide to hiking gear, with recorded weights, prices, and ownership status." />
     <title>Trail Gear Atlas — A Personal Hiking Kit</title>
-    <link rel="stylesheet" href="./styles.css?v=20261129f" />
-    <script type="module" src="./app.js?v=20261129f"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261129g" />
+    <script type="module" src="./app.js?v=20261129g"></script>
   </head>
   <body>
     <a class="skip-link" href="#collection">Skip to the gear collection</a>
@@ -181,7 +181,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
               <input id="gear-search" type="search" data-i18n-placeholder="search.placeholder" placeholder="按装备名称、品牌或特点搜索..." autocomplete="off" />
             </label>
-            <label class="select-field" for="status-filter"><span data-i18n="status.label">状态</span><select id="status-filter"><option value="all" data-i18n="filter.allStatus">全部状态</option><option value="active" data-i18n="filter.activeStatus">仅现役可用</option><option value="wishlist" data-i18n="filter.wishlistStatus">✨ 仅想买心愿</option><option value="in_use" data-i18n="status.in_use">使用中 (现役)</option><option value="owned" data-i18n="status.owned">已拥有</option><option value="purchased" data-i18n="status.purchased">已购入</option><option value="gift" data-i18n="status.gift">礼品</option><option value="lost" data-i18n="status.lost">已丢失</option><option value="selling" data-i18n="status.selling">准备出掉</option><option value="returned" data-i18n="status.returned">已退货</option><option value="older" data-i18n="status.older">旧款 / 待确认</option><option value="review" data-i18n="status.review">需补充信息</option></select></label>
+            <label class="select-field" for="status-filter"><span data-i18n="status.label">状态</span><select id="status-filter"><option value="all" data-i18n="filter.allStatus">全部状态</option><option value="active" data-i18n="filter.activeStatus">仅现役可用</option><option value="owned" data-i18n="status.owned">已拥有 / 现役</option><option value="wishlist" data-i18n="status.wishlist">✨ 想买心愿</option><option value="lost" data-i18n="status.lost">已丢失</option><option value="retired" data-i18n="status.retired">已闲置 / 出掉</option></select></label>
             <label class="select-field" for="sort-order"><span data-i18n="sort.label">排序</span><select id="sort-order"><option value="original" data-i18n="sort.default">默认排序</option><option value="weight-asc" data-i18n="sort.weightAsc">重量：由轻到重</option><option value="weight-desc" data-i18n="sort.weightDesc">重量：由重到轻</option><option value="price-asc" data-i18n="sort.priceAsc">价格：由低到高</option><option value="price-desc" data-i18n="sort.priceDesc">价格：由高到低</option></select></label>
             <button class="toolbar-add-btn" id="btn-toolbar-add-gear" type="button" data-i18n="hero.addGear" title="添加新装备">+ 添加装备</button>
           </div>
@@ -663,16 +663,10 @@
             <div class="form-field">
               <label for="form-gear-status" data-i18n="modalGear.status">装备状态 *</label>
               <select id="form-gear-status">
-                <option value="使用中" data-i18n="status.in_use">使用中 (现役)</option>
-                <option value="想买" data-i18n="status.wishlist">✨ 想买 (心愿单)</option>
-                <option value="Owned" data-i18n="status.owned">已拥有</option>
-                <option value="Purchased · in inventory" data-i18n="status.purchased">已购入</option>
-                <option value="Gift" data-i18n="status.gift">礼品</option>
+                <option value="Owned" data-i18n="status.owned">已拥有 / 现役</option>
+                <option value="想买" data-i18n="status.wishlist">✨ 想买心愿</option>
                 <option value="lost" data-i18n="status.lost">已丢失</option>
-                <option value="不想要了准备卖掉" data-i18n="status.selling">准备出掉</option>
-                <option value="退货" data-i18n="status.returned">已退货</option>
-                <option value="Older gear · ownership to confirm" data-i18n="status.older">旧款 / 待确认</option>
-                <option value="Needs details" data-i18n="status.review">需补充信息</option>
+                <option value="已闲置" data-i18n="status.retired">已闲置 / 出掉</option>
               </select>
             </div>
 
