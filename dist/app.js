@@ -2246,6 +2246,20 @@ function openProductModal(item) {
   const statusKey = item.statusKey || normalizeStatus(item.status);
   const isWishlist = statusKey === "wishlist";
 
+  const hasMainContent = Boolean(tempCallout || rvalCallout || specsMarkup || featuresMarkup || notesMarkup);
+  const emptyMainFallback = !hasMainContent ? `
+    <div class="modal-notes-section">
+      <h4 class="modal-section-title">
+        <span class="section-title-icon">📋</span>
+        <span>${currentLang === "zh" ? "装备概要与来源" : "Overview & Provenance"}</span>
+      </h4>
+      <div class="modal-notes-card">
+        <p style="margin:0 0 8px;">${escapeHtml(item.summary || (currentLang === "zh" ? "暂无详细参数记录。" : "No detailed specifications recorded yet."))}</p>
+        <p style="margin:0; font-size:12px; color:#6b7c6e;">${currentLang === "zh" ? "提示：点击下方「编辑装备」可随时补充重量、参数、笔记与实物照片。" : "Tip: Click \"Edit Gear Item\" below to add weight, specs, notes, or a custom photo."}</p>
+      </div>
+    </div>
+  ` : "";
+
   elements.productModalContent.innerHTML = `
     <div class="product-detail-container" style="--section-color:${category.color}">
       <div class="product-modal-header">
@@ -2313,6 +2327,7 @@ function openProductModal(item) {
           ${specsMarkup}
           ${featuresMarkup}
           ${notesMarkup}
+          ${emptyMainFallback}
         </div>
       </div>
 
