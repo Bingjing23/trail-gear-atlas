@@ -3927,6 +3927,33 @@
     ]
   },
   {
+    "id": "cat-k2-la-sportiva-aequilibrium-hike-gtx-w",
+    "brand": "La Sportiva",
+    "name": "La Sportiva Aequilibrium Hike GTX Womens Hiking Boot",
+    "category": "Clothing & Footwear",
+    "itemType": "boots",
+    "unitWeightG": 760,
+    "unitPriceAud": 375.96,
+    "retailers": [
+      "K2 Base Camp"
+    ],
+    "websiteUrl": "https://k2.com.au/products/la-sportiva-aequilibrium-hike-gtx-womens-hiking-boot-carbon-everglade?variant=50418649301303",
+    "imagePath": "images/catalog-la-sportiva-aequilibrium-hike-gtx.webp",
+    "summary": "Agile, lightweight mid-cut waterproof hiking boot for mixed-terrain trails with 3D Flex System Evo™ ankle mobility, GORE-TEX Extended Comfort membrane, and resoleable tread.",
+    "specs": {
+      "Weight (Pair)": "760g (380g per boot)",
+      "Upper": "Lightweight breathable synthetic fabric with abrasion-resistant welt",
+      "Lining": "GORE-TEX Extended Comfort",
+      "Ankle System": "3D Flex System Evo™",
+      "Outsole": "Resoleable high-traction tread"
+    },
+    "features": [
+      "3D Flex System Evo™ ensures natural ankle flexibility, mobility, and secure traction on mixed terrain",
+      "100% waterproof and breathable GORE-TEX Extended Comfort membrane",
+      "Resoleable tread extends boot lifespan and maintains long-term outsole durability"
+    ]
+  },
+  {
     "id": "cat-k2-pp-cloth-15",
     "brand": "Salomon",
     "name": "Quest 4 GORE-TEX Backpacking Boots",
