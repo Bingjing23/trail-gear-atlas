@@ -664,8 +664,8 @@ const translations = {
     "modalProduct.metaType": "装备类型",
     "modalProduct.metaReceipt": "购买凭证 / 发票",
     "modalProduct.packTag": "路线打包",
-    "modalProduct.btnEdit": "✏️ 编辑装备",
-    "modalProduct.btnDelete": "🗑️ 删除装备",
+    "modalProduct.btnEdit": "编辑装备",
+    "modalProduct.btnDelete": "删除装备",
 
     // Gear Modal
     "modalGear.addTitle": "添加装备",
@@ -1035,8 +1035,8 @@ const translations = {
     "modalProduct.metaType": "Gear Type",
     "modalProduct.metaReceipt": "Receipt / Invoice",
     "modalProduct.packTag": "EXPEDITION PACK",
-    "modalProduct.btnEdit": "✏️ Edit Gear Item",
-    "modalProduct.btnDelete": "🗑️ Delete Item",
+    "modalProduct.btnEdit": "Edit Gear Item",
+    "modalProduct.btnDelete": "Delete Item",
 
     // Gear Modal
     "modalGear.addTitle": "Add Gear Item",
@@ -3134,8 +3134,8 @@ function render() {
           </h3>
           <p>
             ${currentLang === "zh"
-              ? "新用户初始状态为 0 件装备。您可以添加私享装备、从内置 214+ 件经典装备库中挑选录入，或直接导入已有备份表格。"
-              : "Initial inventory starts at 0 items. Begin by adding personal gear, selecting from our 214+ item curated catalog, or importing an existing backup spreadsheet."}
+              ? "当前装备库为空。您可以添加私享装备、从内置 260+ 件经典装备库中挑选录入，或直接导入已有备份表格。"
+              : "Your inventory is currently empty. Begin by adding personal gear, selecting from our 260+ item curated catalog, or importing an existing backup spreadsheet."}
           </p>
           <div class="empty-state-actions">
             <button type="button" class="btn-primary" id="btn-empty-add-gear">
