@@ -2796,5 +2796,59 @@
     ],
     "notes": "Available at Backpacking Light Australia (Regular price: $999.95 AUD). Sub-1kg double-wall 2-person shelter candidate for multi-day expeditions.",
     "invoiceEvidence": []
+  },
+  {
+    "id": "personal-items-75",
+    "name": "Sony Alpha 7 IV (A7M4 / ILCE-7M4) Full-Frame Mirrorless Body",
+    "brand": "Sony",
+    "category": "Personal Items",
+    "itemType": "camera",
+    "unitWeightG": 658,
+    "unitPriceAud": null,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "Chat · Personal Camera Gear",
+    "websiteUrl": "https://www.sony.com.au/electronics/interchangeable-lens-cameras/ilce-7m4",
+    "summary": "33MP full-frame Exmor R CMOS mirrorless camera body for backcountry landscape & trail photography (658g incl. NP-FZ100 battery & SD card).",
+    "specs": {
+      "Sensor": "33MP Full-Frame Exmor R CMOS",
+      "Weight (Body + Battery + Card)": "658 g",
+      "Lens Mount": "Sony E-mount",
+      "Battery": "NP-FZ100 (2280 mAh)",
+      "Weather Sealing": "Dust and moisture resistant magnesium alloy",
+      "Card Slots": "Dual (CFexpress Type A / UHS-II SDXC)"
+    },
+    "features": [
+      "658g trail weight including NP-FZ100 battery and memory card",
+      "5-axis in-body image stabilization (5.5 stops) for handheld alpine shots",
+      "Weather-sealed magnesium alloy chassis for rain and dust"
+    ]
+  },
+  {
+    "id": "personal-items-76",
+    "name": "Tamron 28-75mm F/2.8 Di III VXD G2 (Model A063, Sony E)",
+    "brand": "Tamron",
+    "category": "Personal Items",
+    "itemType": "camera lens",
+    "unitWeightG": 540,
+    "unitPriceAud": null,
+    "status": "Owned",
+    "statusKey": "owned",
+    "provenance": "Chat · Personal Camera Gear",
+    "websiteUrl": "https://www.tamron.com/global/consumer/lenses/a063/",
+    "summary": "Lightweight f/2.8 standard zoom lens for Sony E-mount (540g), ideal single-lens solution for alpine hiking & astrophotography.",
+    "specs": {
+      "Focal Length": "28-75 mm",
+      "Max Aperture": "f/2.8 constant",
+      "Weight": "540 g",
+      "Filter Size": "67 mm",
+      "Autofocus": "VXD linear motor focus mechanism",
+      "Weather Sealing": "Moisture-resistant construction & fluorine coating"
+    },
+    "features": [
+      "540g compact constant-f/2.8 zoom pairs with A7M4 for 1,198g total kit",
+      "0.18m minimum object distance at 28mm for trail flora close-ups",
+      "Moisture-resistant seals and fluorine front coating"
+    ]
   }
 ]
