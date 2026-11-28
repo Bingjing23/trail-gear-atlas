@@ -439,7 +439,7 @@ const translations = {
     // Hero
     "hero.tag": "极简轻量化装备库 · 背包负重分析",
     "hero.title": "Trail Gear Atlas",
-    "hero.desc": "精确记录每件装备的实际重量、价格与打包状态。支持随身穿戴扣减、心愿单试重与 LighterPack 格式同步。",
+    "hero.desc": "精确记录每件装备的实际重量、价格与打包状态。支持随身穿戴扣减、心愿单试重与表格同步。",
     "hero.addGear": "+ 添加装备",
     "hero.browse": "浏览装备库 ↓",
     "hero.planner": "背包负重分析 ↓",
@@ -504,7 +504,7 @@ const translations = {
     "packed.tip": "点击 <strong>👕 穿戴</strong> 可从基重中扣除，点击 <strong>👥 分摊</strong> 可均分队友重量。",
     "packed.browse": "在下方挑选添加 ↓",
     "packed.exportCsv": "📥 导出 LighterPack CSV",
-    "packed.importCsv": "📤 导入 LighterPack CSV",
+    "packed.importCsv": "📤 导入 CSV 表格",
     "packed.viewMd": "📋 查看 Markdown 清单",
     "packed.emptyTitle": "背包当前为空",
     "packed.emptyDesc": "你还没有为 {name} 选择任何装备。请在下方装备库中挑选，点击「+ 放入当前背包」即可打包！",
@@ -648,7 +648,7 @@ const translations = {
     "modalExport.title": "导出打包清单",
     "modalExport.desc": "复制格式化的装备负重清单，分享给队友或保存至出行笔记。",
     "modalExport.close": "关闭",
-    "modalExport.downloadCsv": "📥 下载 LighterPack CSV",
+    "modalExport.downloadCsv": "📥 下载 CSV 表格",
     "modalExport.copyMd": "复制 Markdown 文本",
 
     // Product Modal
@@ -677,7 +677,7 @@ const translations = {
     "modalGear.modeScraper": "<strong>方案 B</strong> 网址/规格智能抓取",
     "modalGear.modeManual": "<strong>手动新建</strong> 空白建档",
     "modalGear.catalogKicker": "热门品牌装备库秒级速填",
-    "modalGear.catalogBadge": "3,100+ 专业徒步装备库",
+    "modalGear.catalogBadge": "5,800+ 专业徒步与阿攀装备库",
     "modalGear.catalogSearchPh": "输入品牌或型号（如 ULA Circuit, Portal 2, Mariposa, Lunar Solo, Evernew, Torrid...）",
     "modalGear.brandPillsLabel": "户外专卖推荐:",
     "modalGear.autofillBanner": "已从 <strong>{name}</strong> 自动回填！可在下方继续调整尺码、价格或实测备注。",
@@ -749,14 +749,14 @@ const translations = {
     // User Profile & Onboarding
     "profile.editName": "修改称呼",
     "profile.exportBackup": "导出完整备份 (.json)",
-    "profile.exportCsvBaseline": "导出个人 CSV Baseline",
+    "profile.exportCsvBaseline": "导出个人基准表格 (CSV)",
     "profile.importBackup": "导入装备库备份",
     "profile.startBlank": "清空建全新空白库",
-    "profile.loadCsvBaseline": "导入个人 CSV Baseline (82件)",
+    "profile.loadCsvBaseline": "导入个人基准表格 (82件)",
     "profile.restoreStarter": "恢复推荐精选库 (82件)",
     "csvSync.link": "📂 导入 / 绑定本地 CSV",
     "csvSync.saveNew": "💾 新建并绑定 CSV",
-    "csvSync.update": "🔄 Update 更新表格",
+    "csvSync.update": "🔄 更新表格",
     "csvSync.reload": "↻ 读取最新",
     "profile.greeting": "Hi, {name} 👋",
     "profile.stats": "个人装备档案 · {count} 件装备",
@@ -768,9 +768,9 @@ const translations = {
     "onboarding.optCuratedTitle": "经典精选库起步 (82件常用尖货)",
     "onboarding.optCuratedDesc": "内置澳洲三大专业店与经典UL热门装备，适合快速挑选与增删",
     "onboarding.optBlankTitle": "从零建立全新空白库 (0件开始 · 默认)",
-    "onboarding.optBlankDesc": "干干净净，通过3,100+热门装备库或自定义录入，打造专属私享库",
+    "onboarding.optBlankDesc": "干干净净，通过5,800+热门装备库或自定义录入，打造专属私享库",
     "onboarding.optImportTitle": "导入已有备份 / 表格 (.json / .csv)",
-    "onboarding.optImportDesc": "导入之前导出的 Gear Atlas 完整备份或 LighterPack CSV 表格",
+    "onboarding.optImportDesc": "导入之前导出的完整 JSON 备份或 CSV 表格",
     "onboarding.btnStart": "开启我的徒步装备库 🚀",
     "onboarding.btnSkip": "先随意逛逛，稍后设置 →",
     "modalGear.or": "或",
@@ -789,7 +789,7 @@ const translations = {
     "toast.packCleared": "已清空路线背包。",
     "toast.trailSaved": "路线已保存。",
     "toast.mdCopied": "Markdown 清单已复制到剪贴板！",
-    "toast.csvExported": "已导出 LighterPack CSV 文件。",
+    "toast.csvExported": "已导出 CSV 表格文件。",
     "toast.csvImported": "成功导入 {count} 件装备！",
     "toast.convertedOwned": "🎉 已将 <strong>{name}</strong> 转为正式已拥有装备！",
     "toast.profileUpdated": "称呼已更新为：<strong>{name}</strong>！",
@@ -1049,7 +1049,7 @@ const translations = {
     "modalGear.modeScraper": "<strong>Mode B</strong> Smart Link / Specs",
     "modalGear.modeManual": "<strong>Manual</strong> Blank Form",
     "modalGear.catalogKicker": "POPULAR BRAND CATALOG QUICK-FILL",
-    "modalGear.catalogBadge": "3,100+ Pro Hiking Gear Catalog",
+    "modalGear.catalogBadge": "5,800+ Pro Hiking & Alpine Catalog",
     "modalGear.catalogSearchPh": "Type brand or model (e.g. ULA Circuit, Portal 2, Mariposa, Lunar Solo, Evernew...)",
     "modalGear.brandPillsLabel": "Featured Retailers:",
     "modalGear.autofillBanner": "Autofilled from <strong>{name}</strong>! You can customize weight, price or notes below.",
@@ -1140,7 +1140,7 @@ const translations = {
     "onboarding.optCuratedTitle": "Classic Curated Starter Kit (82 items)",
     "onboarding.optCuratedDesc": "Loaded with top gear from Paddy Pallin, K2 & BPL. Ideal for quick customization",
     "onboarding.optBlankTitle": "Start Fresh Blank Slate (0 items · Default)",
-    "onboarding.optBlankDesc": "Clean slate. Build your dream kit from our 3,100+ catalog or custom items",
+    "onboarding.optBlankDesc": "Clean slate. Build your dream kit from our 5,800+ catalog or custom items",
     "onboarding.optImportTitle": "Import Existing Backup / Sheet (.json / .csv)",
     "onboarding.optImportDesc": "Import a previously exported Gear Atlas backup or LighterPack CSV file",
     "onboarding.btnStart": "Launch My Gear Atlas 🚀",
@@ -3291,15 +3291,15 @@ function render() {
           </h3>
           <p>
             ${currentLang === "zh"
-              ? "当前装备库为空。您可以添加私享装备、从内置 3,000+ 件经典装备库中挑选录入，或直接导入已有备份表格。"
-              : "Your inventory is currently empty. Begin by adding personal gear, selecting from our 3,000+ item curated catalog, or importing an existing backup spreadsheet."}
+              ? "当前装备库为空。您可以添加私享装备、从内置 5,800+ 件经典装备库中挑选录入，或直接导入已有备份表格。"
+              : "Your inventory is currently empty. Begin by adding personal gear, selecting from our 5,800+ item curated catalog, or importing an existing backup spreadsheet."}
           </p>
           <div class="empty-state-actions">
             <button type="button" class="btn-primary" id="btn-empty-add-gear">
               ${currentLang === "zh" ? "+ 添加第一件装备" : "+ Add First Gear Item"}
             </button>
             <button type="button" class="btn-secondary" id="btn-empty-load-personal-csv">
-              ${currentLang === "zh" ? "📋 载入个人 CSV Baseline (82件)" : "📋 Load Personal CSV Baseline (82 items)"}
+              ${currentLang === "zh" ? "📋 载入个人基准表格 (82件)" : "📋 Load Personal CSV Baseline (82 items)"}
             </button>
             <button type="button" class="btn-secondary" id="btn-empty-load-curated">
               ${currentLang === "zh" ? "🎒 载入精选装备模板 (82件)" : "🎒 Load Curated Template (82 items)"}
@@ -3837,7 +3837,7 @@ function exportPersonalBaselineCsv() {
   csvSyncDirty = false;
   renderCsvSyncBar();
   showToast(currentLang === "zh"
-    ? `📊 已导出个人 CSV Baseline（共 <strong>${gear.length} 件装备</strong>），可直接用于表格查看或后续导入。`
+    ? `📊 已导出个人基准表格（共 <strong>${gear.length} 件装备</strong>），可直接用于表格查看或后续导入。`
     : `📊 Exported Personal CSV Baseline (<strong>${gear.length} items</strong>).`);
 }
 
@@ -3926,7 +3926,7 @@ function renderCsvSyncBar() {
     if (elements.csvSyncStatus) {
       elements.csvSyncStatus.className = "csv-sync-status";
       elements.csvSyncStatus.textContent = isZh
-        ? "首次选择本地 CSV 路径后，网页将记住该文件；修改装备后点击 Update 即可写回原表格"
+        ? "首次选择本地 CSV 路径后，网页将记住该文件；修改装备后点击「更新表格」即可写回原表格"
         : "Pick a local CSV once to remember its path; click Update after edits to write directly back";
     }
     if (elements.btnCsvLink) elements.btnCsvLink.hidden = false;
@@ -3952,7 +3952,7 @@ function renderCsvSyncBar() {
     } else if (csvSyncDirty) {
       elements.csvSyncStatus.className = "csv-sync-status is-dirty";
       elements.csvSyncStatus.textContent = isZh
-        ? "● 网页数据已修改 — 点击「Update 更新表格」写回本地文件"
+        ? "● 网页数据已修改 — 点击「更新表格」写回本地文件"
         : "● Unsaved changes — click 'Update Spreadsheet' to write back to disk";
     } else {
       elements.csvSyncStatus.className = "csv-sync-status is-synced";
