@@ -3134,8 +3134,8 @@ function render() {
           </h3>
           <p>
             ${currentLang === "zh"
-              ? "当前装备库为空。您可以添加私享装备、从内置 260+ 件经典装备库中挑选录入，或直接导入已有备份表格。"
-              : "Your inventory is currently empty. Begin by adding personal gear, selecting from our 260+ item curated catalog, or importing an existing backup spreadsheet."}
+              ? "当前装备库为空。您可以添加私享装备、从内置 3,000+ 件经典装备库中挑选录入，或直接导入已有备份表格。"
+              : "Your inventory is currently empty. Begin by adding personal gear, selecting from our 3,000+ item curated catalog, or importing an existing backup spreadsheet."}
           </p>
           <div class="empty-state-actions">
             <button type="button" class="btn-primary" id="btn-empty-add-gear">
