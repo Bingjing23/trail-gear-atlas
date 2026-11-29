@@ -3534,16 +3534,30 @@ function parseCsvLine(line) {
   return result;
 }
 
-function findKnownGearMeta(rawId, rawName) {
+function findKnownGearMeta(rawId, rawName, rawWebsiteUrl = "") {
   const nameLower = (rawName || "").trim().toLowerCase();
+  const urlBase = (rawWebsiteUrl || "").split("?")[0].trim().toLowerCase();
   const pool = [...defaultInventory, ...popularCatalog];
   if (rawId) {
     const byId = pool.find((d) => d.id === rawId && (d.imagePath || d.websiteUrl || d.imageSourceUrl));
     if (byId) return byId;
   }
+  if (urlBase) {
+    const byUrl = pool.find((d) => d.websiteUrl && d.websiteUrl.split("?")[0].trim().toLowerCase() === urlBase && d.imagePath);
+    if (byUrl) return byUrl;
+  }
   if (nameLower) {
     const byName = pool.find((d) => (d.name || "").trim().toLowerCase() === nameLower && (d.imagePath || d.websiteUrl || d.imageSourceUrl));
     if (byName) return byName;
+    const tokens = nameLower.split(/\s+/).filter((t) => t.length >= 2);
+    if (tokens.length >= 2) {
+      const byTokens = pool.find((d) => {
+        if (!d.imagePath) return false;
+        const hay = `${d.brand || ""} ${d.name || ""}`.toLowerCase();
+        return tokens.every((t) => hay.includes(t));
+      });
+      if (byTokens) return byTokens;
+    }
   }
   return null;
 }
@@ -4715,7 +4729,11 @@ function initScraper() {
             parsed.brand = ogSite;
           }
           if (ogImg) {
-            parsed.imagePath = ogImg;
+            try {
+              parsed.imagePath = new URL(ogImg, url).href;
+            } catch {
+              parsed.imagePath = ogImg;
+            }
           }
           if (ogDesc) {
             parsed.summary = ogDesc.slice(0, 200);
@@ -5811,8 +5829,15 @@ elements.gearForm?.addEventListener("submit", (e) => {
   const currency = elements.formGearCurrency.value;
 
   const status = elements.formGearStatus.value;
-  const websiteUrl = elements.formGearWebsite.value.trim();
-  const imagePath = elements.formGearImage.value.trim() || null;
+  let websiteUrl = elements.formGearWebsite.value.trim();
+  let imagePath = elements.formGearImage.value.trim() || null;
+  if (!imagePath) {
+    const matchedMeta = findKnownGearMeta(id, `${brand} ${name}`.trim(), websiteUrl) || findKnownGearMeta(id, name, websiteUrl);
+    if (matchedMeta?.imagePath) {
+      imagePath = matchedMeta.imagePath;
+      if (!websiteUrl && matchedMeta.websiteUrl) websiteUrl = matchedMeta.websiteUrl;
+    }
+  }
   const summary = elements.formGearSummary.value.trim();
   const notes = elements.formGearNotes.value.trim();
 
