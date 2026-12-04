@@ -5533,3 +5533,93 @@ body {
   accent-color: var(--forest);
   cursor: pointer;
 }
+
+/* Subcategory quick-pick chips in Add/Edit Gear modal */
+.subcat-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.subcat-label-row label {
+  margin-bottom: 0;
+}
+.subcat-auto-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2d7048;
+  background: #e8f3ec;
+  border: 1px solid #c5e0ce;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.subcat-auto-badge[hidden] {
+  display: none !important;
+}
+.subcat-chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.subcat-chip {
+  appearance: none;
+  border: 1px solid #cfd9cf;
+  background: #f6f8f5;
+  color: #364a3e;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.subcat-chip:hover {
+  background: #eaf0ea;
+  border-color: #9cb39f;
+}
+.subcat-chip.is-active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Section secondary subcategory filter bar */
+.section-subcat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -10px 0 22px;
+}
+.section-subcat-pill {
+  appearance: none;
+  border: 1px solid #ced7cd;
+  background: rgba(255, 255, 255, 0.72);
+  color: #3d5144;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.section-subcat-pill:hover {
+  background: #ffffff;
+  border-color: var(--section-color, var(--forest));
+}
+.section-subcat-pill.is-active {
+  background: var(--section-color, var(--forest));
+  border-color: var(--section-color, var(--forest));
+  color: #ffffff;
+  font-weight: 600;
+}
+.section-subcat-count {
+  font-size: 11px;
+  opacity: 0.78;
+}

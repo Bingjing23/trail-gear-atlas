@@ -1211,6 +1211,91 @@ try {
     `Header: ${csvImageTest.hasImageHeader}, CatalogResolved (${csvImageTest.catName}): ${csvImageTest.catalogImgResolved}, ExplicitPreserved: ${csvImageTest.explicitImgPreserved}, PackQtyAfter2xImport: ${csvImageTest.packQtyAfterDoubleImport}`
   );
 
+  // =========================================================================
+  // TEST 15: 6-Category Subcategory Chips, Auto-Guess & Section Subcategory Filter
+  // =========================================================================
+  console.log("\n--- TEST 15: 6-Category Subcategory Chips, Auto-Guess & Section Filter ---");
+  const subcatTest = await evalInPage(`
+    (() => {
+      // Load full baseline so all 6 categories have multiple subcategories
+      document.querySelector("#btn-load-personal-csv")?.click();
+      return true;
+    })()
+  `);
+  await new Promise((r) => setTimeout(r, 800));
+
+  const subcatCheck = await evalInPage(`
+    (() => {
+      // 1. Check section subcategory filter bars rendered for Clothing & Footwear
+      const clothingSection = document.querySelector('#clothing-footwear');
+      const clothingPills = clothingSection ? Array.from(clothingSection.querySelectorAll('.section-subcat-pill')) : [];
+      const initialCardCount = clothingSection ? clothingSection.querySelectorAll('.gear-card').length : 0;
+      const socksPill = clothingPills.find((p) => p.dataset.subcat === 'socks');
+      let socksCardCount = 0;
+      if (socksPill) {
+        socksPill.click();
+        socksCardCount = document.querySelector('#clothing-footwear')?.querySelectorAll('.gear-card').length || 0;
+      }
+
+      // 2. Open Add Gear modal & test all 6 categories' chips + auto-guess
+      window.openGearModal();
+      const catSelect = document.querySelector('#form-gear-category');
+      const nameInput = document.querySelector('#form-gear-name');
+      const typeInput = document.querySelector('#form-gear-type');
+
+      const cats = ['Sleep & Shelter', 'Packs & Essentials', 'Cooking & Hydration', 'Food & Nutrition', 'Clothing & Footwear', 'Personal Items'];
+      const chipCounts = {};
+      for (const c of cats) {
+        catSelect.value = c;
+        catSelect.dispatchEvent(new Event('change'));
+        chipCounts[c] = document.querySelectorAll('#form-gear-subcat-chips .subcat-chip').length;
+      }
+
+      // Test auto-guess on Clothing & Footwear
+      catSelect.value = 'Clothing & Footwear';
+      catSelect.dispatchEvent(new Event('change'));
+      nameInput.value = 'Merino Wool Crew Socks';
+      nameInput.dispatchEvent(new Event('input'));
+      const guessedType = typeInput.value;
+      const activeChip = document.querySelector('#form-gear-subcat-chips .subcat-chip.is-active')?.dataset.subcatId || '';
+      const autoBadgeVisible = !document.querySelector('#subcat-auto-badge')?.hidden;
+
+      // Test manual chip click overrides
+      const underwearChip = document.querySelector('#form-gear-subcat-chips .subcat-chip[data-subcat-id="underwear"]');
+      if (underwearChip) underwearChip.click();
+      const clickedType = typeInput.value;
+
+      window.closeGearModal();
+
+      return {
+        clothingPillCount: clothingPills.length,
+        initialCardCount,
+        socksCardCount,
+        chipCounts,
+        guessedType,
+        activeChip,
+        autoBadgeVisible,
+        clickedType
+      };
+    })()
+  `);
+
+  const allCatsHaveChips = subcatCheck.chipCounts && Object.values(subcatCheck.chipCounts).every((n) => n >= 3);
+  recordTest(
+    "6-category subcategory chips, auto-guess & section subcategory filter work cleanly",
+    Boolean(
+      subcatCheck.clothingPillCount >= 5 &&
+      subcatCheck.socksCardCount > 0 &&
+      subcatCheck.socksCardCount < subcatCheck.initialCardCount &&
+      allCatsHaveChips &&
+      subcatCheck.guessedType === "socks" &&
+      subcatCheck.activeChip === "socks" &&
+      subcatCheck.autoBadgeVisible &&
+      subcatCheck.clickedType === "underwear"
+    ),
+    `Pills: ${subcatCheck.clothingPillCount}, ClothingCards: ${subcatCheck.initialCardCount}->Socks:${subcatCheck.socksCardCount}, Guess: ${subcatCheck.guessedType}/${subcatCheck.activeChip}, Clicked: ${subcatCheck.clickedType}, Chips: ${JSON.stringify(subcatCheck.chipCounts)}`
+  );
+
 } catch (err) {
   console.error("Test Suite Runtime Error:", err);
   process.exitCode = 1;
