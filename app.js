@@ -78,6 +78,93 @@ const defaultTypeOrders = {
   ],
 };
 
+const SUBCATEGORY_TAXONOMY = {
+  "Sleep & Shelter": [
+    { id: "tent", zh: "帐篷 / 天幕", en: "Tent & Tarp", defaultType: "tent", aliases: ["tent", "tarp", "shelter", "bivy", "tent footprint"], keywords: /\b(tent|tarp|bivy|shelter|footprint|fly|groundsheet)\b/i },
+    { id: "sleep_bag", zh: "睡袋 / 羽绒被", en: "Sleeping Bag & Quilt", defaultType: "sleep bag", aliases: ["sleep bag", "sleeping bag", "quilt", "liner"], keywords: /\b(sleeping\s*bag|sleep\s*bag|quilt|liner)\b/i },
+    { id: "sleep_pad", zh: "防潮垫 / 睡垫", en: "Sleeping Pad", defaultType: "sleep pad", aliases: ["sleep pad", "sleeping pad", "pad", "mat"], keywords: /\b(sleeping\s*pad|sleep\s*pad|sleeping\s*mat|air\s*mat|foam\s*pad|tensor|neoair|z\s*lite)\b|防潮垫|睡垫/i },
+    { id: "pillow", zh: "枕头 / 配件", en: "Pillow & Accessories", defaultType: "pillow", aliases: ["pillow", "sleep accessory"], keywords: /\b(pillow|pump\s*sack|patch\s*kit)\b|枕头/i }
+  ],
+  "Packs & Essentials": [
+    { id: "backpack", zh: "徒步主包", en: "Hiking Backpack", defaultType: "backpack", aliases: ["backpack", "pack"], keywords: /\b(hiking\s*pack|backpack|rucksack|55l|60l|65l|45l|50l)\b/i },
+    { id: "daypack", zh: "冲顶包 / 日用包", en: "Daypack & Summit", defaultType: "daypack", aliases: ["daypack", "summit bag"], keywords: /\b(daypack|day\s*pack|summit\s*lite|summit\s*bag|8l|14l|20l|25l|26l)\b/i },
+    { id: "dry_bag", zh: "防水袋 / 收纳", en: "Dry Bag & Storage", defaultType: "dry bag", aliases: ["dry bag", "stuff sack"], keywords: /\b(dry\s*bag|stuff\s*sack|pack\s*liner|compression\s*sack|ultra-sil)\b/i },
+    { id: "poles", zh: "登山杖", en: "Trekking Poles", defaultType: "poles", aliases: ["poles", "trekking poles"], keywords: /\b(trekking\s*pole|hiking\s*pole|poles)\b|登山杖/i },
+    { id: "lighting", zh: "头灯 / 营地灯", en: "Headlamp & Light", defaultType: "head light", aliases: ["head light", "headlamp", "camp light", "lantern", "flashlight"], keywords: /\b(headlamp|head\s*light|lantern|camp\s*light|flashlight|ml6)\b|头灯|营地灯/i },
+    { id: "safety", zh: "急救 / 防护 / 工具", en: "First Aid & Safety", defaultType: "first aid", aliases: ["first aid", "first aid bag", "fire starter", "umbrella", "navigation"], keywords: /\b(first\s*aid|blister|medic|fire\s*starter|umbrella|whistle|compass)\b|急救|雨伞/i }
+  ],
+  "Cooking & Hydration": [
+    { id: "stove", zh: "炉头 / 气罐", en: "Stove & Fuel", defaultType: "stove", aliases: ["stove", "stove fuel", "stove accessory"], keywords: /\b(stove|burner|fuel|canister|isobutane|extension\s*tube|igniter)\b|炉|气罐|延长管/i },
+    { id: "cookware", zh: "锅具 / 水杯 / 餐具", en: "Cookware & Utensils", defaultType: "pot", aliases: ["pot", "titanium pot", "cup", "titanium cup", "mug", "cookset", "spoons and chopsticks", "spork", "spoon", "knife"], keywords: /\b(pot|cup|mug|kettle|cookset|spork|spoon|chopstick|knife|swiss\s*army)\b|钛锅|钛杯|筷|勺/i },
+    { id: "hydration", zh: "水袋 / 水壶", en: "Water Storage", defaultType: "water system", aliases: ["water system", "water bottle", "reservoir", "hydration", "thermo bottle"], keywords: /\b(reservoir|bladder|water\s*bottle|thermo\s*bottle|flask|bite\s*valve|hydraulics)\b|水壶|水袋|保温杯/i },
+    { id: "filter", zh: "净水器", en: "Water Filter", defaultType: "filter", aliases: ["filter", "water filter"], keywords: /\b(filter|filtration|squeeze|purifier|katadyn|sawyer|befree)\b|净水/i }
+  ],
+  "Food & Nutrition": [
+    { id: "main_meal", zh: "正餐主食", en: "Main Meals", defaultType: "freeze dried meal", aliases: ["freeze dried meal", "trail meal", "freeze dried protein", "freeze dried side", "freeze dried vegetables"], keywords: /\b(chicken|beef|lamb|curry|pasta|risotto|potato|vegetables|rice|mince|dices|dinner|meal)\b/i },
+    { id: "breakfast", zh: "早餐 / 麦片", en: "Breakfast", defaultType: "breakfast meal", aliases: ["breakfast meal", "freeze dried breakfast"], keywords: /\b(porridge|muesli|oats|oatmeal|granola|breakfast)\b/i },
+    { id: "snack_dessert", zh: "甜品 / 能量补给", en: "Snacks & Energy", defaultType: "trail dessert", aliases: ["trail dessert", "energy gel", "hydration tablets", "snack"], keywords: /\b(gel|electrolyte|hydration\s*tab|tabs|pudding|crumble|dessert|bar|bites|chew|chocolate)\b/i }
+  ],
+  "Clothing & Footwear": [
+    { id: "base_layer", zh: "打底 / 速干衣", en: "Base Layer & Tees", defaultType: "base layer", aliases: ["base layer", "base layer top", "sun hoody", "shirt"], keywords: /\b(base\s*layer|thermal|merino\s*(?:150|200|260)|tech\s*lite|oasis|sun\s*hoody|t-shirt|tee|short-sleeve|long\s*sleeve|crewe|legging)\b/i },
+    { id: "insulation", zh: "保暖层 (羽绒/抓绒)", en: "Insulation (Down/Fleece)", defaultType: "fleece jacket", aliases: ["downjacket", "down jacket", "fleece jacket", "fleece cardigan", "fleece"], keywords: /\b(down\s*jacket|down\s*hoody|puffer|fleece|cardigan|r1|covert|synthetic\s*insulated)\b|羽绒|抓绒/i },
+    { id: "shell", zh: "硬壳 / 冲锋衣裤", en: "Shell & Rainwear", defaultType: "waterproof jacket", aliases: ["hard shell", "waterproof jacket", "rain jacket", "wind jacket", "hard shell pants", "rain pants", "jacket"], keywords: /\b(gore-tex|ascentshell|torrentshell|triolet|hard\s*shell|rain\s*jacket|rain\s*pants|waterproof\s*jacket|wind\s*jacket|shell)\b|冲锋衣|雨衣|雨裤/i },
+    { id: "bottoms", zh: "徒步裤 / 短裤", en: "Pants & Shorts", defaultType: "pants", aliases: ["pants", "hiking shorts", "shorts"], keywords: /\b(pants|trousers|shorts|inseam|convertible\s*pants|ferrosi)\b|长裤|短裤/i },
+    { id: "underwear", zh: "内衣", en: "Underwear", defaultType: "underwear", aliases: ["underwear"], keywords: /\b(underwear|bikini|brief|boxer|bra|readydry|siren)\b|内衣|内裤/i },
+    { id: "socks", zh: "袜子", en: "Socks", defaultType: "socks", aliases: ["socks"], keywords: /\b(socks|sock|crew\s*socks)\b|袜/i },
+    { id: "footwear", zh: "鞋靴 / 雪套", en: "Footwear & Gaiters", defaultType: "hiking shoes", aliases: ["hiking shoes", "shoes", "boots", "camp shoes", "camp boots", "trail runners", "sandals", "gaiters", "shoe care"], keywords: /\b(boot|boots|shoe|shoes|trail\s*runner|approach|sandal|slipper|gaiter|waterproofing|cleaner)\b|鞋|靴|拖鞋|雪套/i },
+    { id: "accessories", zh: "帽 / 手套 / 墨镜", en: "Hats, Gloves & Eyewear", defaultType: "cap", aliases: ["cap", "beanie", "hat", "fleece gloves", "gloves", "neck gaiters", "neck gaiter", "sunglasses"], keywords: /\b(cap|beanie|hat|glove|gloves|mitt|neck\s*gaiter|chute|buff|sunglass|eyewear)\b|帽|手套|头巾|墨镜/i }
+  ],
+  "Personal Items": [
+    { id: "electronics", zh: "电子 / 通讯", en: "Electronics & Comms", defaultType: "power bank", aliases: ["power bank", "headphones", "satellite communicator", "electronics"], keywords: /\b(power\s*bank|mah|charger|cable|headphone|earbud|inreach|satellite|gps|watch|garmin)\b|充电宝|耳机/i },
+    { id: "camera", zh: "摄影器材", en: "Camera & Lenses", defaultType: "camera", aliases: ["camera", "camera lens"], keywords: /\b(camera|lens|sony|alpha|tamron|tripod|sd\s*card|battery)\b|相机|镜头/i },
+    { id: "hygiene", zh: "洗漱 / 个人护理", en: "Hygiene & Care", defaultType: "hygiene wipes", aliases: ["wet wipes", "hygiene wipes", "contact lenses", "toiletries"], keywords: /\b(wipe|wipes|towel|contact\s*lens|toothbrush|toothpaste|sunscreen|lip\s*balm|soap|tissue)\b|湿巾|纸巾|隐形眼镜/i }
+  ]
+};
+
+let activeSubcategoryByCategory = {};
+let isSubcatManuallyChosen = false;
+
+function getCategorySubcategories(categoryName) {
+  return SUBCATEGORY_TAXONOMY[categoryName] || [];
+}
+
+function resolveSubcategoryId(categoryName, itemType, itemName = "") {
+  const list = getCategorySubcategories(categoryName);
+  if (!list.length) return "other";
+  const normType = String(itemType || "").trim().toLowerCase().replace(/_/g, " ");
+  if (normType) {
+    for (const sub of list) {
+      if (sub.id === normType || sub.aliases.includes(normType)) return sub.id;
+    }
+    for (const sub of list) {
+      if (sub.keywords.test(normType)) return sub.id;
+    }
+  }
+  const text = `${itemName || ""} ${normType}`.trim();
+  if (text) {
+    for (const sub of list) {
+      if (sub.keywords.test(text)) return sub.id;
+    }
+  }
+  return "other";
+}
+
+function getSubcategoryDisplayName(categoryName, subcatId) {
+  if (subcatId === "other") return currentLang === "zh" ? "其他" : "Other";
+  const sub = getCategorySubcategories(categoryName).find((s) => s.id === subcatId);
+  if (!sub) return subcatId;
+  return currentLang === "zh" ? sub.zh : sub.en;
+}
+
+function guessSubcategoryFromText(categoryName, text) {
+  if (!text || !text.trim()) return null;
+  const list = getCategorySubcategories(categoryName);
+  for (const sub of list) {
+    if (sub.keywords.test(text)) return sub;
+  }
+  return null;
+}
+
 const STORAGE_KEY = "trail_gear_atlas_trails_v5";
 const UNIT_STORAGE_KEY = "trail_gear_atlas_unit";
 const CHART_TYPE_STORAGE_KEY = "trail_gear_atlas_chart_type";
@@ -299,6 +386,8 @@ const elements = {
   formGearBrand: document.querySelector("#form-gear-brand"),
   formGearCategory: document.querySelector("#form-gear-category"),
   formGearType: document.querySelector("#form-gear-type"),
+  formGearSubcatChips: document.querySelector("#form-gear-subcat-chips"),
+  subcatAutoBadge: document.querySelector("#subcat-auto-badge"),
   formGearSize: document.querySelector("#form-gear-size"),
   formGearWeight: document.querySelector("#form-gear-weight"),
   formGearPrice: document.querySelector("#form-gear-price"),
@@ -702,8 +791,8 @@ const translations = {
     "modalGear.brand": "品牌 / 制造方 *",
     "modalGear.brandPh": "例如：Nemo, Mont, Arc'teryx, Sea to Summit",
     "modalGear.category": "所属系统 *",
-    "modalGear.itemType": "物品类型",
-    "modalGear.itemTypePh": "例如：tent, sleeping_pad, pack, stove",
+    "modalGear.itemType": "细分小类 / 物品类型 (选填)",
+    "modalGear.itemTypePh": "点击上方小类标签，或直接输入名称自动识别（可留空）",
     "modalGear.size": "尺码 / 容量 (选填)",
     "modalGear.sizePh": "例如：Women's S, Regular Wide, 1100ml, 20L",
     "modalGear.weight": "单件重量 (克 / g)",
@@ -1074,8 +1163,8 @@ const translations = {
     "modalGear.brand": "Brand / Manufacturer *",
     "modalGear.brandPh": "e.g. Nemo, Mont, Arc'teryx, Sea to Summit",
     "modalGear.category": "Gear System / Category *",
-    "modalGear.itemType": "Item Type",
-    "modalGear.itemTypePh": "e.g. tent, sleeping_pad, pack, stove",
+    "modalGear.itemType": "Subcategory / Item Type (optional)",
+    "modalGear.itemTypePh": "Pick a quick tag above, or leave blank to auto-detect",
     "modalGear.size": "Size / Capacity (optional)",
     "modalGear.sizePh": "e.g. Women's S, Regular Wide, 1100ml, 20L",
     "modalGear.weight": "Unit Weight (grams / g)",
@@ -3391,11 +3480,47 @@ function render() {
   elements.sections.innerHTML = categories.map((category, index) => {
     const categoryItems = sortedItems(items.filter((item) => item.category === category.name));
     if (!categoryItems.length) return "";
+    const subcats = getCategorySubcategories(category.name);
+    const subcatCounts = new Map();
+    let otherCount = 0;
+    for (const item of categoryItems) {
+      const sid = resolveSubcategoryId(category.name, item.itemType, item.name);
+      if (sid === "other") otherCount += 1;
+      else subcatCounts.set(sid, (subcatCounts.get(sid) || 0) + 1);
+    }
+    let activeSub = activeSubcategoryByCategory[category.name] || "all";
+    if (activeSub !== "all" && activeSub !== "other" && !subcatCounts.has(activeSub)) activeSub = "all";
+    if (activeSub === "other" && !otherCount) activeSub = "all";
+    activeSubcategoryByCategory[category.name] = activeSub;
+
+    const visibleSubcats = subcats.filter((s) => (subcatCounts.get(s.id) || 0) > 0);
+    const showSubBar = visibleSubcats.length > 1 || (visibleSubcats.length === 1 && otherCount > 0);
+    const subBarHtml = showSubBar ? `<div class="section-subcat-bar" data-category="${escapeHtml(category.name)}">
+      <button type="button" class="section-subcat-pill ${activeSub === "all" ? "is-active" : ""}" data-subcat="all">${currentLang === "zh" ? "全部" : "All"} <span class="section-subcat-count">${categoryItems.length}</span></button>
+      ${visibleSubcats.map((s) => `<button type="button" class="section-subcat-pill ${activeSub === s.id ? "is-active" : ""}" data-subcat="${escapeHtml(s.id)}">${escapeHtml(currentLang === "zh" ? s.zh : s.en)} <span class="section-subcat-count">${subcatCounts.get(s.id)}</span></button>`).join("")}
+      ${otherCount > 0 ? `<button type="button" class="section-subcat-pill ${activeSub === "other" ? "is-active" : ""}" data-subcat="other">${currentLang === "zh" ? "其他" : "Other"} <span class="section-subcat-count">${otherCount}</span></button>` : ""}
+    </div>` : "";
+
+    const displayedItems = activeSub === "all"
+      ? categoryItems
+      : categoryItems.filter((item) => resolveSubcategoryId(category.name, item.itemType, item.name) === activeSub);
+
     return `<section class="gear-section" id="${category.id}" aria-labelledby="${category.id}-title" style="--section-color:${category.color}">
       <div class="section-heading"><div class="section-heading-left"><span class="section-number">${String(index + 1).padStart(2, "0")}</span><h3 id="${category.id}-title">${getCategoryDisplayName(category.name)}</h3></div><p>${getCategoryDescription(category.name)}</p></div>
-      <div class="gear-grid">${categoryItems.map((item) => renderCard(item, category)).join("")}</div>
+      ${subBarHtml}
+      <div class="gear-grid">${displayedItems.map((item) => renderCard(item, category)).join("")}</div>
     </section>`;
   }).join("");
+  for (const bar of elements.sections.querySelectorAll(".section-subcat-bar")) {
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".section-subcat-pill");
+      if (!btn) return;
+      const cat = bar.dataset.category;
+      const sub = btn.dataset.subcat || "all";
+      activeSubcategoryByCategory[cat] = sub;
+      render();
+    });
+  }
   for (const image of elements.sections.querySelectorAll(".product-image")) {
     image.addEventListener("error", () => {
       const item = gear.find((record) => image.closest(".gear-card")?.id === `item-${record.id}`);
@@ -4906,6 +5031,10 @@ function initCatalogSearch() {
       elements.formGearCategory.value = item.category;
     }
     elements.formGearType.value = item.itemType || "";
+    const resolvedCat = item.category || elements.formGearCategory.value;
+    isSubcatManuallyChosen = Boolean(item.itemType);
+    renderFormSubcategoryChips(resolvedCat, resolveSubcategoryId(resolvedCat, item.itemType, item.name));
+    setSubcatAutoBadge(false);
     elements.formGearWeight.value = Number.isFinite(item.unitWeightG) ? item.unitWeightG : "";
     if (Number.isFinite(item.unitPriceAud)) {
       elements.formGearPrice.value = item.unitPriceAud;
@@ -4934,6 +5063,46 @@ function initCatalogSearch() {
       : `✨ Auto-filled from <strong>${escapeHtml(item.name)}</strong>!<br/>Adjust size, purchase price, or personal notes below.`);
   });
 
+  elements.formGearCategory?.addEventListener("change", () => {
+    const cat = elements.formGearCategory.value;
+    if (!isSubcatManuallyChosen) {
+      maybeAutoGuessFormSubcategory();
+    } else {
+      renderFormSubcategoryChips(cat, resolveSubcategoryId(cat, elements.formGearType?.value, elements.formGearName?.value));
+    }
+  });
+
+  elements.formGearName?.addEventListener("input", () => {
+    maybeAutoGuessFormSubcategory();
+  });
+
+  elements.formGearType?.addEventListener("input", () => {
+    isSubcatManuallyChosen = Boolean(elements.formGearType.value.trim());
+    setSubcatAutoBadge(false);
+    const cat = elements.formGearCategory?.value || "Sleep & Shelter";
+    const subId = elements.formGearType.value.trim() ? resolveSubcategoryId(cat, elements.formGearType.value, "") : null;
+    renderFormSubcategoryChips(cat, subId);
+  });
+
+  elements.formGearSubcatChips?.addEventListener("click", (e) => {
+    const chip = e.target.closest(".subcat-chip");
+    if (!chip) return;
+    const cat = elements.formGearCategory?.value || "Sleep & Shelter";
+    const subId = chip.dataset.subcatId;
+    const defaultType = chip.dataset.defaultType || "";
+    const wasActive = chip.classList.contains("is-active");
+    if (wasActive) {
+      isSubcatManuallyChosen = false;
+      if (elements.formGearType) elements.formGearType.value = "";
+      renderFormSubcategoryChips(cat, null);
+    } else {
+      isSubcatManuallyChosen = true;
+      if (elements.formGearType) elements.formGearType.value = defaultType;
+      renderFormSubcategoryChips(cat, subId);
+    }
+    setSubcatAutoBadge(false);
+  });
+
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".catalog-quickfill-box")) {
       dropdown.hidden = true;
@@ -4960,9 +5129,51 @@ function setImagePreview(src, noteText) {
   }
 }
 
+function renderFormSubcategoryChips(categoryName, selectedSubId = null) {
+  if (!elements.formGearSubcatChips) return;
+  const list = getCategorySubcategories(categoryName);
+  const currentVal = elements.formGearType?.value || "";
+  const activeId = selectedSubId || (currentVal ? resolveSubcategoryId(categoryName, currentVal, "") : null);
+  elements.formGearSubcatChips.innerHTML = list.map((sub) => {
+    const label = currentLang === "zh" ? sub.zh : sub.en;
+    const isActive = activeId === sub.id;
+    return `<button type="button" class="subcat-chip ${isActive ? "is-active" : ""}" data-subcat-id="${escapeHtml(sub.id)}" data-default-type="${escapeHtml(sub.defaultType)}">${escapeHtml(label)}</button>`;
+  }).join("");
+}
+
+function setSubcatAutoBadge(isAuto, subObj = null) {
+  if (!elements.subcatAutoBadge) return;
+  if (isAuto && subObj) {
+    const label = currentLang === "zh" ? subObj.zh : subObj.en;
+    elements.subcatAutoBadge.textContent = currentLang === "zh" ? `✨ 自动匹配：${label}` : `✨ Auto-matched: ${label}`;
+    elements.subcatAutoBadge.hidden = false;
+  } else {
+    elements.subcatAutoBadge.textContent = "";
+    elements.subcatAutoBadge.hidden = true;
+  }
+}
+
+function maybeAutoGuessFormSubcategory() {
+  if (isSubcatManuallyChosen) return;
+  const cat = elements.formGearCategory?.value || "Sleep & Shelter";
+  const nameVal = elements.formGearName?.value || "";
+  const guessed = guessSubcategoryFromText(cat, nameVal);
+  if (guessed) {
+    if (elements.formGearType) elements.formGearType.value = guessed.defaultType;
+    renderFormSubcategoryChips(cat, guessed.id);
+    setSubcatAutoBadge(true, guessed);
+  } else {
+    if (elements.formGearType && !elements.formGearId?.value) elements.formGearType.value = "";
+    renderFormSubcategoryChips(cat, null);
+    setSubcatAutoBadge(false);
+  }
+}
+
 function openGearModal(item = null, defaultStatus = null) {
   if (!elements.gearModal || !elements.gearForm) return;
   elements.gearForm.reset();
+  isSubcatManuallyChosen = Boolean(item && item.itemType);
+  setSubcatAutoBadge(false);
   const autoPackWrap = document.querySelector("#form-gear-autopack-wrap");
   const autoPackLabel = document.querySelector("#form-gear-autopack-label");
   if (autoPackWrap) {
@@ -4983,6 +5194,10 @@ function openGearModal(item = null, defaultStatus = null) {
     elements.formGearBrand.value = item.brand || "";
     elements.formGearCategory.value = item.category || "Sleep & Shelter";
     elements.formGearType.value = item.itemType || "";
+    const resolvedCat = item.category || elements.formGearCategory.value;
+    isSubcatManuallyChosen = Boolean(item.itemType);
+    renderFormSubcategoryChips(resolvedCat, resolveSubcategoryId(resolvedCat, item.itemType, item.name));
+    setSubcatAutoBadge(false);
     if (elements.formGearSize) elements.formGearSize.value = item.size || "";
     elements.formGearWeight.value = Number.isFinite(item.unitWeightG) ? item.unitWeightG : "";
     if (Number.isFinite(item.unitPriceAud)) {
@@ -5046,6 +5261,7 @@ function openGearModal(item = null, defaultStatus = null) {
     elements.formGearCurrency.value = "AUD";
     elements.formGearStatus.value = isWishlistAdd ? "想买" : "使用中";
     elements.formGearCategory.value = "Sleep & Shelter";
+    renderFormSubcategoryChips("Sleep & Shelter", null);
     if (elements.formGearSize) elements.formGearSize.value = "";
     elements.btnSubmitGear.textContent = isWishlistAdd ? (currentLang === "zh" ? "添加至想买清单" : "Add to Wishlist") : (currentLang === "zh" ? "添加至装备库" : "Add to Inventory");
   }
@@ -5819,7 +6035,11 @@ elements.gearForm?.addEventListener("submit", (e) => {
 
   const brand = elements.formGearBrand.value.trim();
   const category = elements.formGearCategory.value;
-  const itemType = elements.formGearType.value.trim() || "Gear";
+  let itemType = elements.formGearType.value.trim();
+  if (!itemType) {
+    const guessed = guessSubcategoryFromText(category, `${brand} ${name}`);
+    itemType = guessed ? guessed.defaultType : "Gear";
+  }
   const size = elements.formGearSize ? elements.formGearSize.value.trim() : null;
   const rawWeight = elements.formGearWeight.value.trim();
   const unitWeightG = rawWeight !== "" && !isNaN(rawWeight) ? parseFloat(rawWeight) : null;

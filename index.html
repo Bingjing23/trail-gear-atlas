@@ -646,9 +646,13 @@
               </select>
             </div>
 
-            <div class="form-field">
-              <label for="form-gear-type" data-i18n="modalGear.itemType">物品类型</label>
-              <input type="text" id="form-gear-type" data-i18n-placeholder="modalGear.itemTypePh" placeholder="例如：tent, sleeping_pad, pack, stove" />
+            <div class="form-field full">
+              <div class="subcat-label-row">
+                <label for="form-gear-type" data-i18n="modalGear.itemType">细分小类 / 物品类型 (选填)</label>
+                <span class="subcat-auto-badge" id="subcat-auto-badge" hidden></span>
+              </div>
+              <div class="subcat-chips-bar" id="form-gear-subcat-chips" role="group" aria-label="Subcategory quick pick"></div>
+              <input type="text" id="form-gear-type" data-i18n-placeholder="modalGear.itemTypePh" placeholder="点击上方小类标签，或直接输入名称自动识别（可留空）" />
             </div>
 
             <div class="form-field">
