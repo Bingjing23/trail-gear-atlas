@@ -2995,5 +2995,417 @@
       "Anti-slip TPU outsole & cushioned EVA flat footbed",
       "Drawcord heel/collar toggle"
     ]
+  },
+  {
+    "id": "cooking-hydration-81",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Cooking & Hydration",
+    "itemType": "freeze dried breakfast",
+    "brand": "Back Country Cuisine",
+    "name": "Freeze Dried Cinnamon Rice Porridge (Regular)",
+    "quantity": 1,
+    "unitWeightG": 175,
+    "totalWeightG": 175,
+    "unitPriceAud": 19.99,
+    "totalPriceAud": 19.99,
+    "status": "Owned",
+    "notes": "Freeze-dried regular serve breakfast porridge. Consumable.",
+    "provenance": "K2 Base Camp tax invoice 26-00029748 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "K2 Base Camp tax invoice 26-00029748"
+    ],
+    "websiteUrl": "https://k2.com.au/products/back-country-cuisine-freeze-dried-food-cinnamon-rice-porridge",
+    "summary": "Warm, comforting freeze-dried cinnamon rice porridge with apple pieces and sultanas — just add boiling water in the pouch.",
+    "specs": {
+      "Net Dry Weight": "175 g",
+      "Serve Size": "Regular (1 serve)",
+      "Dietary": "Gluten Free"
+    },
+    "features": [
+      "Ready in 10 minutes directly in the stand-up pouch",
+      "High-carbohydrate trail breakfast"
+    ],
+    "size": "Regular (175 g)",
+    "imagePath": "images/cooking-hydration-81.webp",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "clothing-footwear-82",
+    "category": "Clothing & Footwear",
+    "sourceCategory": "Clothing & Footwear",
+    "itemType": "hiking shorts",
+    "brand": "Outdoor Research",
+    "name": "Ferrosi Women's Shorts - 7\" Inseam, Balsam (W 2 US)",
+    "quantity": 1,
+    "unitWeightG": 154,
+    "totalWeightG": 154,
+    "unitPriceAud": 89.0,
+    "totalPriceAud": 89.0,
+    "status": "Owned",
+    "notes": "Colour: Balsam, Size: W 2 US.",
+    "provenance": "K2 Base Camp tax invoice 26-00029748 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "K2 Base Camp tax invoice 26-00029748"
+    ],
+    "websiteUrl": "https://www.outdoorresearch.com",
+    "summary": "Breathable, abrasion-resistant 7-inch softshell hiking shorts built from stretchy nylon/spandex with UPF 50+ sun protection.",
+    "specs": {
+      "Inseam": "7 in (17.8 cm)",
+      "Colour": "Balsam",
+      "Size": "Women's 2 US",
+      "Weight": "154 g (5.44 oz)"
+    },
+    "features": [
+      "46% recycled nylon ripstop with movement-mirroring stretch",
+      "Quick-drying, wind- and water-resistant with UPF 50+"
+    ],
+    "size": "W 2 US",
+    "imagePath": "images/clothing-footwear-82.webp",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "packs-essentials-83",
+    "category": "Packs & Essentials",
+    "sourceCategory": "Packs & Essentials",
+    "itemType": "Daypack",
+    "brand": "Exped",
+    "name": "Summit Lite 25 Litre Daypack, Sage",
+    "quantity": 1,
+    "unitWeightG": 340,
+    "totalWeightG": 340,
+    "unitPriceAud": 99.95,
+    "totalPriceAud": 99.95,
+    "status": "Owned",
+    "notes": "Colour: Sage, Volume: 25L. Packable summit/daypack.",
+    "provenance": "K2 Base Camp tax invoice 26-00029748 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "K2 Base Camp tax invoice 26-00029748"
+    ],
+    "websiteUrl": "https://k2.com.au/products/exped-summit-lite-25-litre-daypack",
+    "summary": "Ultralight 340g packable 25L summit and daypack that stuffs into its own lid pocket for side trips or travel.",
+    "specs": {
+      "Volume": "25 L",
+      "Colour": "Sage",
+      "Weight": "340 g",
+      "Material": "100D triple ripstop nylon"
+    },
+    "features": [
+      "Packs into its own zippered lid pocket",
+      "Stretch side mesh pocket, daisy chain, and removable hip webbing"
+    ],
+    "size": "25L",
+    "imagePath": "images/packs-essentials-83.webp",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "clothing-footwear-84",
+    "category": "Clothing & Footwear",
+    "sourceCategory": "Clothing & Footwear",
+    "itemType": "base layer top",
+    "brand": "Icebreaker",
+    "name": "Merino 150 Tech Lite III T-Shirt Women's, Ecru Heather (S)",
+    "quantity": 1,
+    "unitWeightG": 117,
+    "totalWeightG": 117,
+    "unitPriceAud": 95.99,
+    "totalPriceAud": 95.99,
+    "status": "Owned",
+    "notes": "Colour: Ecru Heather, Size: Small.",
+    "provenance": "Paddy Pallin tax invoice 1000910831 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000910831"
+    ],
+    "websiteUrl": "https://www.icebreaker.com",
+    "summary": "100% pure merino wool 150gsm short-sleeve tech tee offering natural odor resistance and temperature regulation across multi-day hikes.",
+    "specs": {
+      "Fabric": "100% Merino Wool (150 g/m2)",
+      "Colour": "Ecru Heather",
+      "Size": "Women's S",
+      "Weight": "117 g"
+    },
+    "features": [
+      "Naturally odor-resistant and breathable for multi-day wear",
+      "Offset shoulder seams to prevent pack-strap chafing"
+    ],
+    "size": "S",
+    "imagePath": "images/clothing-footwear-84.webp",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "cooking-hydration-85",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Cooking & Hydration",
+    "itemType": "freeze dried protein",
+    "brand": "Back Country Cuisine",
+    "name": "Freeze Dried Chicken Dices (3 Serve)",
+    "quantity": 1,
+    "unitWeightG": 90,
+    "totalWeightG": 90,
+    "unitPriceAud": 19.96,
+    "totalPriceAud": 19.96,
+    "status": "Owned",
+    "notes": "Freeze-dried chicken dices meal complement (3 serve). Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000910831 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000910831"
+    ],
+    "websiteUrl": "https://backcountrycuisine.co.nz",
+    "summary": "100% freeze-dried cooked chicken breast dices to boost protein in trail meals, soups, or pasta.",
+    "specs": {
+      "Net Dry Weight": "90 g",
+      "Serves": "3 Serve",
+      "Dietary": "Gluten Free, High Protein"
+    },
+    "features": [
+      "Rehydrates in 10 minutes with boiling water",
+      "Easy protein booster for custom backcountry meals"
+    ],
+    "size": "3 Serve (90 g)",
+    "imagePath": "images/cooking-hydration-85.jpg",
+    "imageSourceUrl": "https://www.backpackinglight.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "packs-essentials-86",
+    "category": "Packs & Essentials",
+    "sourceCategory": "Packs & Essentials",
+    "itemType": "First Aid",
+    "brand": "Adventure Medical Kits",
+    "name": "Blister Medic Kit",
+    "quantity": 1,
+    "unitWeightG": 54,
+    "totalWeightG": 54,
+    "unitPriceAud": 24.26,
+    "totalPriceAud": 24.26,
+    "status": "Owned",
+    "notes": "Dedicated ultralight blister prevention & treatment kit.",
+    "provenance": "Paddy Pallin tax invoice 1000910831 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000910831"
+    ],
+    "websiteUrl": "https://www.adventuremedicalkits.com",
+    "summary": "Compact 54g foot-care kit stocked with GlacierGel dressings, die-cut moleskin, and antiseptic wipes to prevent and treat trail blisters.",
+    "specs": {
+      "Weight": "54 g (1.9 oz)",
+      "Contents": "GlacierGel dressings, die-cut moleskin, alcohol & benzalkonium swabs"
+    },
+    "features": [
+      "Pre-cut moleskin shapes fit heels, toes, and arches without scissors",
+      "Hydrogel GlacierGel pads cool and cushion active blisters"
+    ],
+    "size": "Pocket Kit",
+    "imagePath": "images/packs-essentials-86.jpg",
+    "imageSourceUrl": "https://www.backpackinglight.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "cooking-hydration-87",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Cooking & Hydration",
+    "itemType": "freeze dried vegetables",
+    "brand": "Back Country Cuisine",
+    "name": "Instant Mixed Vegetables (5 Serve)",
+    "quantity": 1,
+    "unitWeightG": 90,
+    "totalWeightG": 90,
+    "unitPriceAud": 11.96,
+    "totalPriceAud": 11.96,
+    "status": "Owned",
+    "notes": "Freeze-dried peas, corn, and carrots (5 serve). Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000910831 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000910831"
+    ],
+    "websiteUrl": "https://backcountrycuisine.co.nz",
+    "summary": "Freeze-dried sweetcorn, peas, and diced carrots to add fresh-tasting vegetables and fiber to trail dinners.",
+    "specs": {
+      "Net Dry Weight": "90 g",
+      "Serves": "5 Serve",
+      "Dietary": "Vegan, Gluten Free"
+    },
+    "features": [
+      "Rehydrates quickly in hot water",
+      "Adds vitamins and crunch to dehydrated meals"
+    ],
+    "size": "5 Serve (90 g)",
+    "imagePath": "images/cooking-hydration-87.jpg",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "cooking-hydration-88",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Cooking & Hydration",
+    "itemType": "freeze dried side",
+    "brand": "Back Country Cuisine",
+    "name": "Instant Mashed Potato (5 Serve)",
+    "quantity": 1,
+    "unitWeightG": 160,
+    "totalWeightG": 160,
+    "unitPriceAud": 7.96,
+    "totalPriceAud": 7.96,
+    "status": "Owned",
+    "notes": "Freeze-dried instant mashed potato (5 serve). Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000910831 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000910831"
+    ],
+    "websiteUrl": "https://backcountrycuisine.co.nz",
+    "summary": "Creamy, calorie-dense instant mashed potato with chives — pairs with freeze-dried meats or vegetables for a hearty camp meal.",
+    "specs": {
+      "Net Dry Weight": "160 g",
+      "Serves": "5 Serve",
+      "Dietary": "Vegetarian, Gluten Free"
+    },
+    "features": [
+      "High-energy trail carbohydrate base",
+      "Mixes smooth with boiling water in seconds"
+    ],
+    "size": "5 Serve (160 g)",
+    "imagePath": "images/cooking-hydration-88.webp",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "packs-essentials-89",
+    "category": "Packs & Essentials",
+    "sourceCategory": "Packs & Essentials",
+    "itemType": "Dry bag",
+    "brand": "Sea To Summit",
+    "name": "Ultra-Sil Dry Bag 13L, Spicy Orange",
+    "quantity": 1,
+    "unitWeightG": 47,
+    "totalWeightG": 47,
+    "unitPriceAud": 27.96,
+    "totalPriceAud": 27.96,
+    "status": "Owned",
+    "notes": "Colour: Spicy Orange, Volume: 13 Litres.",
+    "provenance": "Paddy Pallin tax invoice 1000910831 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000910831"
+    ],
+    "websiteUrl": "https://seatosummit.com.au/products/ultra-sil-dry-bag",
+    "summary": "Ultralight 47g 13L siliconized 30D Cordura dry bag in high-vis Spicy Orange for organizing clothing or sleep layers.",
+    "specs": {
+      "Volume": "13 L",
+      "Colour": "Spicy Orange",
+      "Weight": "47 g",
+      "Waterhead": "2,000 mm"
+    },
+    "features": [
+      "Slippery Ultra-Sil finish slides easily into packed backpacks",
+      "Double-stitched and seam-taped waterproof construction"
+    ],
+    "size": "13 Litres",
+    "imagePath": "images/packs-essentials-89.jpg",
+    "imageSourceUrl": "https://www.backpackinglight.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "packs-essentials-90",
+    "category": "Packs & Essentials",
+    "sourceCategory": "Packs & Essentials",
+    "itemType": "Dry bag",
+    "brand": "Sea To Summit",
+    "name": "Ultra-Sil Dry Bag 8L, Blue Atoll",
+    "quantity": 1,
+    "unitWeightG": 39,
+    "totalWeightG": 39,
+    "unitPriceAud": 23.96,
+    "totalPriceAud": 23.96,
+    "status": "Owned",
+    "notes": "Colour: Blue Atoll, Volume: 8 Litres.",
+    "provenance": "Paddy Pallin tax invoice 1000910831 (30 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000910831"
+    ],
+    "websiteUrl": "https://seatosummit.com.au/products/ultra-sil-dry-bag",
+    "summary": "Ultralight 39g 8L siliconized 30D Cordura dry bag in Blue Atoll for electronics, base layers, or food organization.",
+    "specs": {
+      "Volume": "8 L",
+      "Colour": "Blue Atoll",
+      "Weight": "39 g",
+      "Waterhead": "2,000 mm"
+    },
+    "features": [
+      "Non-wicking Hypalon roll-top closure",
+      "Translucent 30D Cordura lets you spot contents quickly"
+    ],
+    "size": "8 Litres",
+    "imagePath": "images/packs-essentials-89.jpg",
+    "imageSourceUrl": "https://www.backpackinglight.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "personal-items-91",
+    "category": "Personal Items",
+    "sourceCategory": "Personal Items",
+    "itemType": "hygiene wipes",
+    "brand": "Sea To Summit",
+    "name": "Wilderness Wipes Compact (12 Pack)",
+    "quantity": 3,
+    "unitWeightG": 93,
+    "totalWeightG": 279,
+    "unitPriceAud": 3.96,
+    "totalPriceAud": 11.88,
+    "status": "Owned",
+    "notes": "3 packs of 12 compact compostable wipes (20 x 16 cm). Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000901593 (9 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000901593"
+    ],
+    "websiteUrl": "https://seatosummit.com.au",
+    "summary": "Extra-thick, pH-balanced, compostable viscose trail wipes with aloe vera and vitamin E — 12 compact wipes per pack.",
+    "specs": {
+      "Pack Size": "12 Wipes (20 x 16 cm)",
+      "Unit Weight": "93 g per pack",
+      "Material": "100% Viscose (Compostable)"
+    },
+    "features": [
+      "No-rinse formula removes salt and trail grime",
+      "Alcohol- and fragrance-free, gentle on skin"
+    ],
+    "size": "Compact (12 Pack)",
+    "imagePath": "images/personal-items-91.jpg",
+    "imageSourceUrl": "https://seatosummit.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "personal-items-92",
+    "category": "Personal Items",
+    "sourceCategory": "Personal Items",
+    "itemType": "hygiene wipes",
+    "brand": "Sea To Summit",
+    "name": "Wilderness Wipes Xlarge (8 Pack)",
+    "quantity": 3,
+    "unitWeightG": 122,
+    "totalWeightG": 366,
+    "unitPriceAud": 4.76,
+    "totalPriceAud": 14.28,
+    "status": "Owned",
+    "notes": "3 packs of 8 XL compostable bath wipes (30 x 20 cm). Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000901593 (9 Nov 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000901593"
+    ],
+    "websiteUrl": "https://seatosummit.com.au",
+    "summary": "Extra-large 30 x 20 cm compostable viscose bath wipes with aloe vera and vitamin E for full-body camp cleanups.",
+    "specs": {
+      "Pack Size": "8 Wipes (30 x 20 cm)",
+      "Unit Weight": "122 g per pack",
+      "Material": "100% Viscose (Compostable)"
+    },
+    "features": [
+      "Large towel-sized sheets for full-body freshening",
+      "Gentle, pH-balanced, alcohol-free formula"
+    ],
+    "size": "Xlarge (8 Pack)",
+    "imagePath": "images/personal-items-92.jpg",
+    "imageSourceUrl": "https://www.wildearth.com.au",
+    "imageMatchQuality": "exact"
   }
 ]
