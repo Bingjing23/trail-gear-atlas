@@ -3407,5 +3407,301 @@
     "imagePath": "images/personal-items-92.jpg",
     "imageSourceUrl": "https://www.wildearth.com.au",
     "imageMatchQuality": "exact"
+  },
+  {
+    "id": "clothing-footwear-93",
+    "category": "Clothing & Footwear",
+    "sourceCategory": "Clothing & Footwear",
+    "itemType": "waterproof jacket",
+    "brand": "3F UL GEAR",
+    "name": "15D Silnylon Sleeved Rain Poncho, Vibrant Orange (L)",
+    "quantity": 1,
+    "unitWeightG": 213,
+    "totalWeightG": 213,
+    "unitPriceAud": null,
+    "totalPriceAud": null,
+    "status": "Owned",
+    "notes": "15D涂硅尼龙超轻带袖款雨衣（活力橙 L 码，建议身高 170-190cm，收纳 8x15cm）。",
+    "provenance": "User spec screenshot (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Screenshot 2026-12-09 at 16.16.45.png"
+    ],
+    "websiteUrl": "https://www.3fulgear.com",
+    "summary": "Ultralight 213g 15D siliconized nylon sleeved rain poncho covering both hiker and backpack.",
+    "specs": {
+      "Material": "15D Silnylon",
+      "Weight": "213 g",
+      "Dimensions": "Sleeve 85 cm / Length 132 cm / Packed 8 x 15 cm",
+      "Size": "L (170-190 cm)"
+    },
+    "features": [
+      "Sleeved design keeps wind-driven rain out while covering pack",
+      "Packs down to 8 x 15 cm stuff sack"
+    ],
+    "size": "L",
+    "imagePath": "images/clothing-footwear-93.png",
+    "imageSourceUrl": "local-screenshot",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "sleep-shelter-94",
+    "category": "Sleep & Shelter",
+    "sourceCategory": "Sleep & Shelter",
+    "itemType": "sleeping pad",
+    "brand": "NEMO Equipment",
+    "name": "Eclipse All-Season Sleeping Mat (Regular Wide / RW)",
+    "quantity": 1,
+    "unitWeightG": 560,
+    "totalWeightG": 560,
+    "unitPriceAud": 287.96,
+    "totalPriceAud": 287.96,
+    "status": "Owned",
+    "notes": "Colour: Birch Bud / Stormy Night, Size: Regular Wide.",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://www.nemoequipment.com",
+    "summary": "Plush 10.2 cm all-season insulated sleeping pad in Regular Wide (183 x 64 cm) with ASTM R-6.2 rating.",
+    "specs": {
+      "R-Value": "6.2 (ASTM)",
+      "Size": "Regular Wide (183 x 64 cm)",
+      "Weight": "560 g minimum"
+    },
+    "features": [
+      "Dual-layer suspended Thermal Mirror film for 4-season warmth",
+      "Laylow zero-profile micro-adjust valve"
+    ],
+    "size": "Regular Wide",
+    "imagePath": "images/cat-nemo-eclipse-rw.webp",
+    "imageSourceUrl": "https://www.paddypallin.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "packs-essentials-95",
+    "category": "Packs & Essentials",
+    "sourceCategory": "Packs & Essentials",
+    "itemType": "dry bag",
+    "brand": "Osprey",
+    "name": "Ultralight Pack Liner, Black (Medium)",
+    "quantity": 1,
+    "unitWeightG": 116,
+    "totalWeightG": 116,
+    "unitPriceAud": 62.96,
+    "totalPriceAud": 62.96,
+    "status": "Owned",
+    "notes": "Colour: Black, Size: Medium (50-70L packs).",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://www.osprey.com",
+    "summary": "Waterproof roll-top pack liner shaped to fit inside 50-70L backpacks and keep sleep systems dry.",
+    "specs": {
+      "Size": "Medium (50-70L)",
+      "Colour": "Black",
+      "Weight": "116 g"
+    },
+    "features": [
+      "Shaped bottom fits cleanly inside backpack main compartment",
+      "Taped seams and roll-top waterproof closure"
+    ],
+    "size": "Medium",
+    "imagePath": "images/packs-essentials-95.jpg",
+    "imageSourceUrl": "https://www.paddypallin.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "food-nutrition-96",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Food & Nutrition",
+    "itemType": "snack",
+    "brand": "Clif Bar",
+    "name": "Energy Bar - Crunchy Peanut Butter",
+    "quantity": 2,
+    "unitWeightG": 68,
+    "totalWeightG": 136,
+    "unitPriceAud": 3.56,
+    "totalPriceAud": 7.12,
+    "status": "Owned",
+    "notes": "2 bars. Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://www.clifbar.com",
+    "summary": "Organic rolled-oat energy bar with crunchy peanut butter for sustained trail energy.",
+    "specs": {
+      "Weight": "68 g per bar",
+      "Calories": "260 kcal"
+    },
+    "features": [
+      "Plant-based protein and slow-release carbs"
+    ],
+    "size": "68 g",
+    "imagePath": "images/food-nutrition-96.jpg",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "food-nutrition-97",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Food & Nutrition",
+    "itemType": "snack",
+    "brand": "Clif Bar",
+    "name": "Energy Bar - Chocolate Chip",
+    "quantity": 2,
+    "unitWeightG": 68,
+    "totalWeightG": 136,
+    "unitPriceAud": 3.56,
+    "totalPriceAud": 7.12,
+    "status": "Owned",
+    "notes": "2 bars. Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://www.clifbar.com",
+    "summary": "Classic chocolate chip organic rolled-oat energy bar for trail snacks.",
+    "specs": {
+      "Weight": "68 g per bar",
+      "Calories": "250 kcal"
+    },
+    "features": [
+      "Balanced carbs, protein, and fiber"
+    ],
+    "size": "68 g",
+    "imagePath": "images/food-nutrition-96.jpg",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "food-nutrition-98",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Food & Nutrition",
+    "itemType": "snack",
+    "brand": "Clif Bar",
+    "name": "Energy Bar - Chocolate Brownie",
+    "quantity": 2,
+    "unitWeightG": 68,
+    "totalWeightG": 136,
+    "unitPriceAud": 3.56,
+    "totalPriceAud": 7.12,
+    "status": "Owned",
+    "notes": "2 bars. Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://www.clifbar.com",
+    "summary": "Rich chocolate brownie organic rolled-oat energy bar for backcountry fuel.",
+    "specs": {
+      "Weight": "68 g per bar",
+      "Calories": "250 kcal"
+    },
+    "features": [
+      "Organic rolled oats and cocoa"
+    ],
+    "size": "68 g",
+    "imagePath": "images/food-nutrition-96.jpg",
+    "imageSourceUrl": "https://k2.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "food-nutrition-99",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Food & Nutrition",
+    "itemType": "energy gel",
+    "brand": "GU Energy",
+    "name": "Energy Gel, Lemon Sublime (Dec 2026 Batch)",
+    "quantity": 2,
+    "unitWeightG": 34,
+    "totalWeightG": 68,
+    "unitPriceAud": 4.46,
+    "totalPriceAud": 8.92,
+    "status": "Owned",
+    "notes": "2 sachets (32g net / 34g gross). Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://guenergy.com",
+    "summary": "Fast-absorbing dual-source carbohydrate energy gel with amino acids and electrolytes.",
+    "specs": {
+      "Net Weight": "32 g (Gross: 34 g)",
+      "Calories": "100 kcal"
+    },
+    "features": [
+      "Caffeine-free Lemon Sublime flavour"
+    ],
+    "size": "32 g",
+    "imagePath": "images/cooking-hydration-56.webp",
+    "imageSourceUrl": "https://www.paddypallin.com.au",
+    "imageMatchQuality": "exact"
+  },
+  {
+    "id": "food-nutrition-100",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Food & Nutrition",
+    "itemType": "energy gel",
+    "brand": "Pure Sports Nutrition",
+    "name": "Energy Gel 35g, Orange Lemon and Lime",
+    "quantity": 3,
+    "unitWeightG": 38,
+    "totalWeightG": 114,
+    "unitPriceAud": 3.56,
+    "totalPriceAud": 10.68,
+    "status": "Owned",
+    "notes": "3 sachets (35g net / 38g gross). Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://puresportsnutrition.com.au",
+    "summary": "Real-fruit energy gel made in New Zealand with natural fruit juice and fast carbohydrates.",
+    "specs": {
+      "Net Weight": "35 g (Gross: 38 g)",
+      "Flavour": "Orange Lemon and Lime"
+    },
+    "features": [
+      "Easy on the stomach with natural fruit flavours"
+    ],
+    "size": "35 g",
+    "imagePath": "images/cooking-hydration-56.webp",
+    "imageSourceUrl": "https://puresportsnutrition.com.au",
+    "imageMatchQuality": "model"
+  },
+  {
+    "id": "food-nutrition-101",
+    "category": "Food & Nutrition",
+    "sourceCategory": "Food & Nutrition",
+    "itemType": "energy gel",
+    "brand": "Pure Sports Nutrition",
+    "name": "Fluid Energy Gel, Orange",
+    "quantity": 2,
+    "unitWeightG": 58,
+    "totalWeightG": 116,
+    "unitPriceAud": 4.46,
+    "totalPriceAud": 8.92,
+    "status": "Owned",
+    "notes": "2 sachets (58g). Drinkable fluid gel consistency. Consumable.",
+    "provenance": "Paddy Pallin tax invoice 1000915334 (9 Dec 2026)",
+    "invoiceEvidence": [
+      "Paddy Pallin tax invoice 1000915334"
+    ],
+    "websiteUrl": "https://puresportsnutrition.com.au",
+    "summary": "Smooth, drinkable fluid energy gel delivering 30g carbohydrates per 58g sachet.",
+    "specs": {
+      "Weight": "58 g",
+      "Carbs": "30 g",
+      "Flavour": "Orange"
+    },
+    "features": [
+      "Fluid consistency goes down easily without chasing water"
+    ],
+    "size": "58 g",
+    "imagePath": "images/cooking-hydration-56.webp",
+    "imageSourceUrl": "https://puresportsnutrition.com.au",
+    "imageMatchQuality": "model"
   }
 ]
